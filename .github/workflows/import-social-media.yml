@@ -6,6 +6,7 @@ on:
     paths:
       - '.github/workflows/import-social-media.yml'
       - 'scripts/import-social-media.cjs'
+      - 'index.html'
 permissions:
   contents: write
 concurrency:
