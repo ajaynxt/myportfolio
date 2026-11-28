@@ -4,10 +4,20 @@ const fs = require("node:fs/promises");
 const sharp = require("sharp");
 const {load} = require("cheerio");
 const dir = "assets/social-media";
-const items = [
-["reel","DgPDFX9h240"],["reel","DfRI-RZyx7I"],["reel","De61V3ZTwM8"],["reel","De9IvY1zz9e"],["reel","De3z-KDhHGA"],["reel","De_CPNDyiNb"],
-["p","DbhaRAjzwR8"],["p","DcP0FKvzbcN"],["p","DbW8dI9Tbas"],["p","DbaX88bzEFX"]
-];
+async function getItems(){
+  const html=await fs.readFile("index.html","utf8");
+  const seen=new Set(),items=[];
+  for(const m of html.matchAll(/data-reel-id="([A-Za-z0-9_-]{11})"[^>]*data-instagram-kind="(reel|p)"/g)){
+    const id=m[1],kind=m[2],key=kind+":"+id;
+    if(!seen.has(key)){seen.add(key);items.push([kind,id]);}
+  }
+  // Also support attributes in the opposite order.
+  for(const m of html.matchAll(/data-instagram-kind="(reel|p)"[^>]*data-reel-id="([A-Za-z0-9_-]{11})"/g)){
+    const kind=m[1],id=m[2],key=kind+":"+id;
+    if(!seen.has(key)){seen.add(key);items.push([kind,id]);}
+  }
+  return items;
+}
 function safeMedia(url) {
   try { const u=new URL(url); return u.protocol==="https:" && /(^|\.)(cdninstagram\.com|fbcdn\.net)$/.test(u.hostname) && !u.username && !u.password; }catch{return false;}
 }
@@ -23,6 +33,7 @@ async function getMedia(url,limit,type){
 (async()=>{
   await fs.mkdir(dir,{recursive:true});
   const manifest=JSON.parse(await fs.readFile(dir+"/manifest.json","utf8"));
+  const items=await getItems();
   for(const [kind,id] of items){
     const existing=manifest[id]||{};
     if(existing.poster&&(kind==="p"||existing.video))continue;
@@ -51,5 +62,5 @@ async function getMedia(url,limit,type){
     await new Promise(r=>setTimeout(r,1000));
   }
   await fs.writeFile(dir+"/manifest.json",JSON.stringify(manifest,null,2)+"\n");
-  console.log("Local media entries:",Object.keys(manifest).length,"/ 10");
+  console.log("Local media entries:",Object.keys(manifest).length,"/ "+items.length);
 })().catch(e=>{console.error(e);process.exitCode=1;});
