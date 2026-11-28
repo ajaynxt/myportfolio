@@ -298,5 +298,11 @@
     "captureVersion": 3,
     "score": 3.61,
     "capturedAtMs": 15500
+  },
+  "design-rocket-certificates": {
+    "path": "/assets/showcase-first-frames/design-rocket-certificates.webp",
+    "captureVersion": 3,
+    "score": 7.08,
+    "capturedAtMs": 15500
   }
 }
