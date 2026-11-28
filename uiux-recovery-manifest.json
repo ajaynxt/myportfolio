@@ -2,8 +2,8 @@
   "generated_at": "2026-11-28",
   "source_summary": "Recovered from 75 user-provided pasted prompt files dated 2026-11-27 to 2026-11-28.",
   "current_showcase": {
-    "all_cards": 78,
-    "interactive_uiux": 49
+    "all_cards": 79,
+    "interactive_uiux": 50
   },
   "recovered_prompt_designs": {
     "unique": 53,
@@ -11,8 +11,8 @@
     "missing_from_interactive": 29
   },
   "target_after_recovery": {
-    "interactive_uiux": 78,
-    "all_cards": 107
+    "interactive_uiux": 79,
+    "all_cards": 108
   },
   "missing_designs": [
     {
@@ -181,6 +181,16 @@
       "path": "nadia-depot.html",
       "status": "added",
       "order": "newest-first"
+    }
+  ],
+  "added_new_designs": [
+    {
+      "name": "Design Rocket Certificates",
+      "path": "design-rocket-certificates.html",
+      "source_path": "projects/design-rocket-certificates",
+      "status": "added",
+      "order": "newest-first",
+      "stack": "React + TypeScript + Vite + Tailwind CSS"
     }
   ]
 }
