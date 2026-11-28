@@ -2,13 +2,13 @@
   "generated_at": "2026-11-28",
   "source_summary": "Recovered from 75 user-provided pasted prompt files dated 2026-11-27 to 2026-11-28.",
   "current_showcase": {
-    "all_cards": 77,
-    "interactive_uiux": 48
+    "all_cards": 78,
+    "interactive_uiux": 49
   },
   "recovered_prompt_designs": {
     "unique": 53,
-    "already_present_in_interactive": 23,
-    "missing_from_interactive": 30
+    "already_present_in_interactive": 24,
+    "missing_from_interactive": 29
   },
   "target_after_recovery": {
     "interactive_uiux": 78,
@@ -108,7 +108,7 @@
     {
       "index": 19,
       "name": "Nadia's Depot",
-      "status": "pending"
+      "status": "added"
     },
     {
       "index": 20,
@@ -174,5 +174,13 @@
       "reason": "The exact 520ms ink start, 1250ms radius animation to 720, 2.4s loop stop, 850ms close animation, cursor/play-ring hiding, and <=767px responsive rules are already implemented."
     }
   ],
-  "showcase_order_rule": "Newest user-provided UI/UX/design/link goes first in the showcase. Existing cards follow. Do not create a duplicate card when the same design already exists."
+  "showcase_order_rule": "Newest user-provided UI/UX/design/link goes first in the showcase. Existing cards follow. Do not create a duplicate card when the same design already exists.",
+  "added_recovered_designs": [
+    {
+      "name": "Nadia's Depot",
+      "path": "nadia-depot.html",
+      "status": "added",
+      "order": "newest-first"
+    }
+  ]
 }
