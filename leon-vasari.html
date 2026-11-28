@@ -10,7 +10,7 @@
 @font-face{font-family:"Newsreader";src:url("https://fonts.gstatic.com/s/newsreader/v24/cY9VfjOCX1hbuyalUrK4zQ.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:"Newsreader";src:url("https://fonts.gstatic.com/s/newsreader/v24/cY9XfjOCX1hbuyalUrK43Itz.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap}
 @font-face{font-family:"Noto Sans JP";src:url("https://fonts.gstatic.com/s/notosansjp/v54/-F62fjtqLzI2JPCgQBnw7HFowwII2lcnk-AFfrgQrvWXpdFg3KXxAMsKMbdN.119.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
-:root{--paper:#EDEBE6;--sheet:#F4F2ED;--ink:#141414;--muted:#6D6A63;--cobalt:#1F3FB0;--rule:rgba(20,20,20,.9);--ease:cubic-bezier(.2,.8,.2,1);--H:min(46vh,31vw);--ws:60px;--d:190px}
+:root{--paper:#EDEBE6;--sheet:#F4F2ED;--ink:#141414;--muted:#6D6A63;--cobalt:#1F3FB0;--rule:rgba(20,20,20,.9);--ease:cubic-bezier(.2,.8,.2,1);--H:min(40vh,27vw);--ws:60px;--d:190px}
 *{box-sizing:border-box}
 html,body{width:100%;height:100%;margin:0;overflow:hidden;background:var(--paper);color:var(--ink);font-family:"Inter Tight","Noto Sans JP",system-ui,sans-serif;-webkit-font-smoothing:antialiased;user-select:none}
 button,a{font:inherit;color:inherit}
@@ -58,14 +58,14 @@ a{text-decoration:none}
 .detail-sub{color:var(--cobalt)}.detail-title{font:400 clamp(44px,5.4vw,84px)/1 "Newsreader",Georgia,serif;letter-spacing:-.025em}.detail-meta{color:var(--muted)}
 .detail-synopsis{font:400 17px/1.5 "Newsreader",Georgia,serif;max-width:42ch}.detail-credit{font:italic 400 15px/1.4 "Newsreader",Georgia,serif;color:var(--muted)}
 .watch{height:44px;border:1px solid var(--cobalt);color:var(--cobalt);padding:0 20px;margin-top:10px;display:inline-flex;align-items:center;width:max-content}
-.poster-wrap{height:min(100%,78vh);aspect-ratio:474/900;justify-self:center;align-self:center;max-width:100%}.poster-wrap svg{display:block;width:100%;height:100%}
+.poster-wrap{height:min(100%,70vh);aspect-ratio:474/900;justify-self:center;align-self:center;max-width:100%}.poster-wrap svg{display:block;width:100%;height:100%}
 @media(pointer:fine){html,body,button,a{cursor:none}.cursor{display:block}}
 @media(max-width:767px){
-:root{--H:min(60vw,40svh)}
+:root{--H:min(52vw,34svh)}
 .topbar{height:64px;padding:0 16px}.logo{gap:3px}.logo .jp{font-size:17px}.logo .en{font-size:7.5px}.topbar .lbl{font-size:9px}.career{display:none}
 .tabs{top:calc(50% - var(--H)/2 - 70px)}.tabs button{padding:0 7px;font-size:9px}
 .caption .title{font-size:24px}.arrow.prev{left:6px}.arrow.next{right:6px}.footer{left:16px;right:16px;bottom:18px}.footer .lbl{font-size:9px}
-.detail{overflow:auto}.detail-grid{height:auto;min-height:100%;display:flex;flex-direction:column;padding:84px 22px 40px;gap:24px}.poster-wrap{order:-1;height:46svh;flex:none}.detail-copy{align-self:stretch}.detail-title{font-size:42px}.detail-synopsis{font-size:16px}.detail .close{left:16px;top:21px}.detail .dlogo{height:64px}
+.detail{overflow:auto}.detail-grid{height:auto;min-height:100%;display:flex;flex-direction:column;padding:84px 22px 40px;gap:24px}.poster-wrap{order:-1;height:40svh;flex:none}.detail-copy{align-self:stretch}.detail-title{font-size:42px}.detail-synopsis{font-size:16px}.detail .close{left:16px;top:21px}.detail .dlogo{height:64px}
 }
 @media(prefers-reduced-motion:reduce){.tabs::before{transition:none}.cursor *{transition:none!important}}
 </style>
