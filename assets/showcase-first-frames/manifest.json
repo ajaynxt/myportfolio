@@ -292,5 +292,11 @@
     "captureVersion": 3,
     "score": 10.2,
     "capturedAtMs": 5000
+  },
+  "nadia-depot": {
+    "path": "/assets/showcase-first-frames/nadia-depot.webp",
+    "captureVersion": 3,
+    "score": 3.61,
+    "capturedAtMs": 15500
   }
 }
