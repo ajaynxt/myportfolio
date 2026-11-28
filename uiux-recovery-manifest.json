@@ -173,5 +173,6 @@
       "mapped_to": "leon-vasari.html",
       "reason": "The exact 520ms ink start, 1250ms radius animation to 720, 2.4s loop stop, 850ms close animation, cursor/play-ring hiding, and <=767px responsive rules are already implemented."
     }
-  ]
+  ],
+  "showcase_order_rule": "Newest user-provided UI/UX/design/link goes first in the showcase. Existing cards follow. Do not create a duplicate card when the same design already exists."
 }
