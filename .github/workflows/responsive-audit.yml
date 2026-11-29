@@ -1,0 +1,39 @@
+name: Responsive portfolio audit
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/audit-responsive.cjs'
+      - '.github/workflows/responsive-audit.yml'
+permissions:
+  contents: read
+concurrency:
+  group: responsive-audit
+  cancel-in-progress: true
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Chromium audit tools
+        run: |
+          npm install --prefix "$RUNNER_TEMP/responsive" --no-save --no-package-lock playwright
+          "$RUNNER_TEMP/responsive/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Test all public HTML routes at eight viewport sizes
+        env:
+          NODE_PATH: ${{ runner.temp }}/responsive/node_modules
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/responsive-server.log 2>&1 &
+          for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
+          node scripts/audit-responsive.cjs
+      - name: Upload detailed responsive report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: responsive-audit
+          path: responsive-audit.json
