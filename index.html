@@ -1073,6 +1073,16 @@ body.compact-flow .nx-black-social-strip .media-slider,body.compact-flow .nx-bla
 .nx-black-social-footer button{background:none;border:0;padding:3px 6px;cursor:pointer;font:inherit}
 @media(max-width:700px){.nx-black-social-inner{grid-template-columns:minmax(0,1fr);gap:12px}body.compact-flow .nx-black-social-strip #ugc #reel-slider .compact-media-card,body.compact-flow .nx-black-social-strip #social-posts #post-slider .nx-social-photo-card{flex-basis:120px!important;width:120px!important;min-width:120px!important;max-width:120px!important}body.compact-flow .nx-black-social-strip #ugc #reel-slider .compact-open[data-media-ready],body.compact-flow .nx-black-social-strip #social-posts .nx-social-post-image{height:120px!important;min-height:120px!important;max-height:120px!important}body.compact-flow .nx-black-social-strip #ugc #reel-slider .compact-open img,body.compact-flow .nx-black-social-strip #social-posts .nx-social-post-image img{max-height:120px!important}.nx-black-social-strip{padding-block:12px!important}}
 </style>
+<style id="nx-hero-scroll-css">
+#home .nx-hero-track{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:auto;overscroll-behavior-x:contain;min-width:0}
+#home .nx-hero-track::-webkit-scrollbar{display:none}
+#home .nx-hero-track .project-slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always}
+#home .nx-hero-track .project-slide img{animation:none!important;object-fit:contain!important;aspect-ratio:16/10}
+#home .project-preview .nx-hero-motion{display:flex;justify-content:center;gap:12px;padding:0 6px 5px}
+#home .nx-hero-motion button{border:0;background:transparent;color:inherit;font:inherit;font-size:12px;min-width:44px;min-height:30px;cursor:pointer}
+#home .nx-hero-motion button:hover{color:#248298}
+@media(prefers-reduced-motion:reduce){#home .nx-hero-track{scroll-behavior:auto}}
+</style>
 </head>
 <body id="top" class="compact-flow">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -1094,17 +1104,18 @@ body.compact-flow .nx-black-social-strip .media-slider,body.compact-flow .nx-bla
       <div class="hero-actions"><a class="btn" href="#work">View client work ↓</a><a class="btn secondary" href="#contact">Discuss a project ↗</a></div>
       <a class="nx-hero-pricing-link" href="#pricing">Services &amp; pricing ↗</a>
     </div>
-    <div class="project-preview" aria-label="Featured client websites">
+    <div class="project-preview" aria-label="Featured client websites"><div class="nx-hero-track" tabindex="0" role="region" aria-label="Featured projects — swipe or use arrows">
       <article class="project-slide">
         <a href="/case-studies/diamond-restaurants/"><img src="/assets/client-previews/diamond-home.webp" width="960" height="600" alt="Diamond Restaurants website preview" fetchpriority="high" decoding="async"><span class="project-caption"><span><small>Restaurant website</small><strong>Diamond Restaurants</strong></span><span aria-hidden="true">↗</span></span></a>
       </article>
-      <article class="project-slide" hidden>
+      <article class="project-slide">
         <a href="/case-studies/wedding-shedding/"><img src="/assets/client-previews/wedding-shedding-home.webp" width="960" height="600" alt="Wedding Shedding website preview" loading="lazy" decoding="async"><span class="project-caption"><span><small>Wedding film portfolio</small><strong>Wedding Shedding</strong></span><span aria-hidden="true">↗</span></span></a>
       </article>
-      <article class="project-slide" hidden>
+      <article class="project-slide">
         <a href="/case-studies/safar-sathi/"><img src="/assets/client-previews/safar-sathi-home.webp" width="960" height="600" alt="Safar Sathi website preview" loading="lazy" decoding="async"><span class="project-caption"><span><small>Travel website</small><strong>Safar Sathi</strong></span><span aria-hidden="true">↗</span></span></a>
       </article>
-      <div class="project-controls" hidden aria-label="Choose a project"><button type="button" aria-pressed="true">Diamond Restaurants</button><button type="button" aria-pressed="false">Wedding Shedding</button><button type="button" aria-pressed="false">Safar Sathi</button></div>
+      </div>
+      <div class="project-controls" hidden aria-label="Choose a project"><button type="button" aria-pressed="true">Diamond Restaurants</button><button type="button" aria-pressed="false">Wedding Shedding</button><button type="button" aria-pressed="false">Safar Sathi</button></div><div class="nx-hero-motion" hidden><button type="button" data-hero-prev aria-label="Previous project">←</button><button type="button" data-hero-pause aria-pressed="false">Pause</button><button type="button" data-hero-next aria-label="Next project">→</button></div>
     </div>
   </div>
   <div class="editorial-bottom"><a href="#work" class="scroll-link"><span aria-hidden="true">↓</span> Explore selected work</a><div class="editorial-stat"><strong>03</strong> Client websites</div><a class="editorial-stat" href="#industry-showcase">Browse concept demos ↗</a><a class="editorial-lab" href="/3d.html">Explore 3D experience ↗</a></div>
@@ -1314,18 +1325,14 @@ if(!fine.matches)return;const items=[...document.querySelectorAll("#home .hero-a
 </script>
 <script src="/social-creative-loop.js?v=1" defer></script>
 
-<script>
-(() => {
-  const preview = document.querySelector('#home .project-preview');
-  const slides = preview.querySelectorAll('.project-slide');
-  const controls = preview.querySelector('.project-controls');
-  const buttons = controls.querySelectorAll('button');
-  buttons.forEach((button, index) => button.addEventListener('click', () => {
-    slides.forEach((slide, i) => { slide.hidden = i !== index; });
-    buttons.forEach((item, i) => item.setAttribute('aria-pressed', String(i === index)));
-  }));
-  controls.hidden = false;
-})();
+<script id="nx-hero-scroll-js">
+(()=>{"use strict";const root=document.querySelector("#home .project-preview"),track=root?.querySelector(".nx-hero-track"),controls=root?.querySelector(".project-controls"),motion=root?.querySelector(".nx-hero-motion");if(!track||!controls||!motion)return;const slides=[...track.querySelectorAll(".project-slide")],buttons=[...controls.querySelectorAll("button")],pause=motion.querySelector("[data-hero-pause]"),reduce=matchMedia("(prefers-reduced-motion: reduce)");if(slides.length<2)return;
+let index=0,paused=reduce.matches,visible=false,hover=false,hold=0,settle=0,timer=0,animating=false;
+const width=()=>track.clientWidth;const sync=()=>buttons.forEach((b,i)=>b.setAttribute("aria-pressed",String(i===index)));
+const syncPause=()=>{pause.textContent=paused?"Play":"Pause";pause.setAttribute("aria-pressed",String(paused));pause.setAttribute("aria-label",paused?"Resume hero scrolling":"Pause hero scrolling")};
+function go(i,manual=false){index=(i+slides.length)%slides.length;if(manual)hold=performance.now()+7000;const w=width();if(!w)return;animating=true;clearTimeout(settle);track.scrollTo({left:index*w,behavior:reduce.matches||document.body.classList.contains("nx-motion-off")?"auto":"smooth"});sync();settle=setTimeout(()=>{animating=false},750)}
+track.addEventListener("scroll",()=>{if(animating)return;clearTimeout(settle);settle=setTimeout(()=>{const w=width();if(w){index=Math.max(0,Math.min(slides.length-1,Math.round(track.scrollLeft/w)));sync()}},100)},{passive:true});track.addEventListener("pointerdown",()=>{animating=false;hold=performance.now()+7000},{passive:true});track.addEventListener("wheel",()=>{hold=performance.now()+7000},{passive:true});root.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse")hover=true});root.addEventListener("pointerleave",()=>{hover=false});track.addEventListener("keydown",e=>{if(e.target!==track)return;if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();go(index+(e.key==="ArrowLeft"?-1:1),true)}});
+buttons.forEach((b,i)=>b.addEventListener("click",()=>go(i,true)));motion.querySelector("[data-hero-prev]").onclick=()=>go(index-1,true);motion.querySelector("[data-hero-next]").onclick=()=>go(index+1,true);pause.onclick=()=>{paused=!paused;syncPause();pause.blur()};reduce.addEventListener?.("change",()=>{paused=reduce.matches;syncPause()});function schedule(){clearInterval(timer);timer=0;if(visible&&!document.hidden)timer=setInterval(()=>{if(!paused&&!hover&&!root.contains(document.activeElement)&&performance.now()>hold&&!document.body.classList.contains("nx-motion-off"))go(index-1)},3800)}if("IntersectionObserver"in window)new IntersectionObserver(([e])=>{visible=e.isIntersecting;schedule()},{threshold:.25}).observe(root);else{visible=true;schedule()}document.addEventListener("visibilitychange",schedule);if("ResizeObserver"in window)new ResizeObserver(()=>{track.scrollLeft=index*width()}).observe(track);controls.hidden=false;motion.hidden=false;sync();syncPause()})();
 </script>
 <script id="nx-strip-scroll">
 (()=>{"use strict";const root=document.querySelector(".nx-black-social-strip"),btn=document.getElementById("nx-strip-motion");if(!root||!btn)return;const reduce=matchMedia("(prefers-reduced-motion: reduce)");let paused=reduce.matches,visible=false,hover=false,drag=false,hold=0,raf=0,last=0;const tracks=[];
