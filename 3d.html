@@ -5,7 +5,7 @@
 <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f1e8">
-  <meta name="description" content="Explore Ajay Saini’s interactive 3D web portfolio, built with Three.js and WebGL, featuring creative web development and motion design.">
+  <meta name="description" content="Explore AJAYNXT's interactive 3D websites, product experiences, motion design concepts and selected client projects.">
   <meta name="author" content="Ajay Saini">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <meta name="google-site-verification" content="wyo8PmaT23urkmXtbwdu7GLX1V2DEs0DcLSnlYD9HO8">
@@ -14,22 +14,21 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_IN">
   <meta property="og:site_name" content="AJAYNXT">
-  <meta property="og:title" content="Interactive 3D Website Portfolio | Ajay Saini, AJAYNXT">
-  <meta property="og:description" content="Explore Ajay Saini’s interactive 3D web portfolio, built with Three.js and WebGL, featuring creative web development and motion design.">
+  <meta property="og:title" content="3D Web Experiences & Motion Design | AJAYNXT">
+  <meta property="og:description" content="Explore AJAYNXT's interactive 3D websites, product experiences, motion design concepts and selected client projects.">
   <meta property="og:url" content="https://ajaynxt.com/3d.html">
   <meta property="og:image" content="https://ajaynxt.com/assets/brand/ajay-saini-og.jpg">
   <meta property="og:image:alt" content="Ajay Saini — web developer and video editor">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Interactive 3D Website Portfolio | Ajay Saini, AJAYNXT">
-  <meta name="twitter:description" content="Explore Ajay Saini’s interactive 3D web portfolio, built with Three.js and WebGL, featuring creative web development and motion design.">
+  <meta name="twitter:title" content="3D Web Experiences & Motion Design | AJAYNXT">
+  <meta name="twitter:description" content="Explore AJAYNXT's interactive 3D websites, product experiences, motion design concepts and selected client projects.">
   <meta name="twitter:image" content="https://ajaynxt.com/assets/brand/ajay-saini-og.jpg">
   <meta name="twitter:image:alt" content="Ajay Saini — web developer and video editor">
   <link rel="icon" href="assets/brand/logo.png" type="image/png">
   <link rel="apple-touch-icon" href="assets/brand/logo.png">
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="preload" as="image" href="assets/brand/ajay-portrait.webp" type="image/webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Italiana&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
@@ -39,8 +38,8 @@
   "@type": "WebPage",
   "@id": "https://ajaynxt.com/3d.html#webpage",
   "url": "https://ajaynxt.com/3d.html",
-  "name": "Interactive 3D Website Portfolio | Ajay Saini, AJAYNXT",
-  "description": "Explore Ajay Saini’s interactive 3D web portfolio, built with Three.js and WebGL, featuring creative web development and motion design.",
+  "name": "3D Web Experiences & Motion Design | AJAYNXT",
+  "description": "Explore AJAYNXT's interactive 3D websites, product experiences, motion design concepts and selected client projects.",
   "isPartOf": {
     "@id": "https://ajaynxt.com/#website"
   },
@@ -80,284 +79,35 @@
 }
 </script>
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="mst-premium.css">
   <link rel="stylesheet" href="brand-system.css">
-  <title>Interactive 3D Website Portfolio | Ajay Saini, AJAYNXT</title>
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  <title>3D Web Experiences & Motion Design | AJAYNXT</title>
 
-    html { scroll-behavior: smooth; background: var(--bg-primary, #f7f1e8); }
-    body.three-page {
-      min-width: 320px;
-      overflow: hidden;
-      background-color: var(--bg-primary, #f7f1e8);
-      background-image:
-        linear-gradient(rgba(24, 24, 24, 0.05) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(24, 24, 24, 0.05) 1px, transparent 1px),
-        radial-gradient(circle at 75% 25%, rgba(185, 146, 87, 0.16), transparent 32%),
-        radial-gradient(circle at 25% 75%, rgba(128, 83, 51, 0.1), transparent 28%);
-      background-size: 64px 64px, 64px 64px, auto, auto;
-      color: var(--text-primary, #30241d);
-      font-family: var(--body, "Plus Jakarta Sans", sans-serif);
-      font-size: 16px;
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-      text-rendering: optimizeLegibility;
-    }
-
-    #canvas-container {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-    }
-
-    .three-page .overlay {
-      position: fixed;
-      inset: 0;
-      top: calc(var(--header-height, 82px) + 12px);
-      bottom: 78px;
-      z-index: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      padding: 24px;
-      pointer-events: none;
-      overflow-y: auto;
-    }
-
-    .three-portrait {
-      display: block;
-      width: 78px;
-      height: 98px;
-      margin: 0 auto 16px;
-      object-fit: cover;
-      object-position: 50% 31%;
-      border: 3px solid var(--border-color, #69412b);
-      border-radius: 14px;
-      box-shadow: 5px 5px 0 var(--border-color, #69412b);
-      background: var(--bg-card, #fffdf9);
-      pointer-events: auto;
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
-    }
-
-    .three-portrait:hover {
-      transform: translate(-2px, -2px);
-      box-shadow: 7px 7px 0 var(--gold, #805333);
-    }
-
-    .three-page .hero-title {
-      font-family: var(--display, "Syne", sans-serif);
-      font-size: clamp(2.8rem, 7.5vw, 5.8rem);
-      font-weight: 700;
-      letter-spacing: -0.05em;
-      line-height: 0.98;
-      color: var(--text-primary, #30241d);
-      margin-bottom: 12px;
-      filter: none;
-      text-shadow: none;
-      -webkit-text-fill-color: initial;
-      background: none;
-    }
-
-    .three-page .hero-sub {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 16px;
-      background: linear-gradient(145deg, #fffdf9, #efe1d2);
-      border: 2px solid var(--border-color, #69412b);
-      border-radius: 999px;
-      box-shadow: 3px 3px 0 var(--border-color, #69412b);
-      font-family: var(--body, "Plus Jakarta Sans", sans-serif);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--gold, #805333);
-      margin-bottom: 30px;
-    }
-
-    .three-page .hero-stats {
-      display: flex;
-      gap: clamp(16px, 4vw, 42px);
-      padding: 18px 34px;
-      background: linear-gradient(145deg, rgba(255, 253, 248, 0.94), rgba(238, 229, 214, 0.94));
-      backdrop-filter: blur(10px);
-      border: 3px solid var(--border-color, #69412b);
-      border-radius: 16px;
-      box-shadow: 6px 6px 0 var(--border-color, #69412b);
-      margin-bottom: 32px;
-      pointer-events: auto;
-    }
-
-    .three-page .hero-stats div {
-      text-align: center;
-    }
-
-    .three-page .hero-stats strong {
-      display: block;
-      font-family: var(--display, "Syne", sans-serif);
-      font-size: clamp(2.2rem, 4.5vw, 3.4rem);
-      font-weight: 700;
-      color: var(--gold, #805333);
-      line-height: 1;
-    }
-
-    .three-page .hero-stats span {
-      display: block;
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--text-muted, #716359);
-      margin-top: 6px;
-    }
-
-    .three-page .cta-row {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      justify-content: center;
-      pointer-events: auto;
-    }
-
-    .three-page .btn {
-      min-height: 48px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      padding: 0 24px;
-      border: 2px solid var(--border-color, #69412b);
-      border-radius: 9px;
-      font-family: var(--body, "Plus Jakarta Sans", sans-serif);
-      font-size: 11.5px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      text-decoration: none;
-      box-shadow: 4px 4px 0 var(--border-color, #69412b);
-      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
-    }
-
-    .three-page .btn-solid {
-      background: var(--gold, #805333);
-      color: #fff;
-    }
-
-    .three-page .btn-solid:hover {
-      background: var(--gold-dark, #69412b);
-      color: #fff;
-      transform: translate(-2px, -2px);
-      box-shadow: 6px 6px 0 var(--border-color, #69412b);
-    }
-
-    .three-page .btn-ghost {
-      background: #fff;
-      color: var(--text-primary, #30241d);
-      backdrop-filter: none;
-    }
-
-    .three-page .btn-ghost:hover {
-      background: var(--bg-card-hover, #fffaf4);
-      color: var(--gold, #805333);
-      border-color: var(--border-color, #69412b);
-      transform: translate(-2px, -2px);
-      box-shadow: 6px 6px 0 var(--border-color, #69412b);
-    }
-
-    .three-page .btn svg {
-      width: 16px;
-      height: 16px;
-      fill: none;
-      stroke: currentColor;
-      stroke-width: 2.2;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    .bottom-bar {
-      position: fixed;
-      bottom: 22px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 2;
-      display: flex;
-      gap: 12px;
-      align-items: center;
-      pointer-events: auto;
-    }
-
-    .bottom-bar a {
-      position: relative;
-      display: grid;
-      place-items: center;
-      width: 44px;
-      height: 44px;
-      border-radius: 11px;
-      background: #fff;
-      border: 2px solid var(--border-color, #69412b);
-      box-shadow: 3px 3px 0 var(--border-color, #69412b);
-      color: var(--text-primary, #30241d);
-      text-decoration: none;
-      transition: all 0.2s ease;
-      font-size: 14px;
-    }
-
-    .bottom-bar a:hover {
-      background: var(--bg-card-hover, #fffaf4);
-      color: var(--gold, #805333);
-      transform: translate(-2px, -2px);
-      box-shadow: 5px 5px 0 var(--border-color, #69412b);
-    }
-
-    .bottom-bar a svg {
-      width: 18px;
-      height: 18px;
-      fill: none;
-      stroke: currentColor;
-      stroke-width: 2;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    .status-dot {
-      position: absolute;
-      top: -3px;
-      right: -3px;
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: #22c55e;
-      border: 2px solid #fff;
-      box-shadow: 0 0 0 1.5px var(--border-color, #69412b);
-    }
-
-    @media (max-width: 620px) {
-      .three-page .hero-stats {
-        gap: 12px 20px;
-        padding: 14px 20px;
-        box-shadow: 4px 4px 0 var(--border-color, #69412b);
-      }
-      .three-page .hero-stats div { min-width: 65px; }
-      .three-page .hero-stats strong { font-size: 1.8rem; }
-      .bottom-bar { gap: 8px; bottom: 14px; }
-      .bottom-bar a { width: 38px; height: 38px; border-radius: 9px; }
-      .three-page .btn { min-height: 44px; padding: 0 18px; font-size: 10px; }
-    }
-  </style>
-<script src="/ga4.js" defer></script>
-
+<style>
+html{scroll-behavior:smooth;background:#f7f1e8}
+body.nx-three-page{margin:0;background:#f7f1e8;color:#30241d;overflow-x:hidden;overflow-y:auto;font-family:"Plus Jakarta Sans",Arial,sans-serif}
+.nx-three-page *{box-sizing:border-box}
+.nx-three-page .site-header{background:#fffaf4;color:#30241d}
+.nx3{--paper:#f7f1e8;--ink:#30241d;--muted:#735f51;--line:#dacabb;--accent:#845a3d;max-width:1440px;margin:auto;padding:clamp(22px,4.5vw,72px);color:var(--ink)}
+.nx3 a{color:inherit}.nx3 h1,.nx3 h2,.nx3 h3,.nx3 p{margin:0}.nx3 a:focus-visible,.nx3 button:focus-visible{outline:3px solid #aa754b;outline-offset:4px}.nx3 button{font:inherit;cursor:pointer}
+.nx3-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:0 0 16px;font-size:11px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+.nx3-hero{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.1fr);gap:clamp(24px,5vw,84px);align-items:center;padding:clamp(30px,5vw,72px) 0}
+.nx3-kicker{font-size:11px;font-weight:800;color:var(--accent);letter-spacing:.14em;text-transform:uppercase}.nx3 h1{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(54px,7vw,110px);font-weight:600;letter-spacing:-.065em;line-height:.88;margin:22px 0 24px}.nx3 h1 em{font-weight:500;color:var(--accent)}.nx3-intro{max-width:470px;color:var(--muted);font-size:clamp(15px,1.5vw,18px);line-height:1.8}
+.nx3-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}.nx3-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 20px;border:1px solid var(--accent);border-radius:8px;background:#69412b;color:#fffaf3!important;font-size:13px;font-weight:700;text-decoration:none}.nx3-btn.secondary{background:transparent;color:var(--ink)!important}.nx3-btn:hover{filter:brightness(1.1)}
+.nx3-founder{display:flex;align-items:center;gap:12px;margin-top:30px;font-size:12px;color:var(--muted)}.nx3-founder img{width:44px;height:52px;object-fit:cover;border-radius:9px}.nx3-founder strong{display:block;color:var(--ink);font-size:13px}
+.nx3-stage{min-width:0;border:1px solid var(--line);border-radius:22px;background:#ece0d1;overflow:hidden;position:relative;isolation:isolate}.nx3-stage-top,.nx3-stage-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 16px;font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#69412b}.nx3-stage-top{border-bottom:1px solid #d8c5b1}.nx3-stage-bottom{border-top:1px solid #d8c5b1;flex-wrap:wrap}.nx3-status::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#805333;margin-right:6px}
+.nx3-viewport{position:relative;min-height:300px;aspect-ratio:1.14;overflow:hidden;background:radial-gradient(ellipse at 50% 38%,#fff9ed 0,#efe2d1 50%,#c9a98b 100%);touch-action:pan-y}.nx3-viewport:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#74523c13 1px,transparent 1px),linear-gradient(90deg,#74523c13 1px,transparent 1px);background-size:32px 32px;mask-image:radial-gradient(ellipse,#000,transparent 80%);pointer-events:none}.nx3-fallback{position:absolute;inset:0;width:100%;height:100%;transition:opacity .25s}.nx3-viewport.is-live .nx3-fallback{opacity:0}.nx3-viewport canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+.nx3-caption{position:absolute;bottom:12px;left:15px;color:#654a38;font-size:10px;letter-spacing:.1em;pointer-events:none}.nx3-controls{display:flex;gap:5px;flex-wrap:wrap}.nx3-controls button{border:1px solid #bfa48d;background:#fff9ed;color:#69412b;padding:7px 10px;border-radius:7px;min-height:36px;font-size:11px;font-weight:700}.nx3-controls button[aria-pressed=true]{background:#69412b;color:white}.nx3-controls button:disabled{opacity:.5;cursor:default}.nx3-instruction{font-size:11px;color:#735f51;padding:0 16px 13px}
+.nx3-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:60px}.nx3-strip div{padding:20px 16px;border-right:1px solid var(--line)}.nx3-strip div:last-child{border-right:0}.nx3-strip small{font-size:10px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}.nx3-strip strong{display:block;font-size:clamp(15px,2vw,23px);font-weight:600;margin-top:6px}
+.nx3-section{padding:18px 0 52px;scroll-margin-top:105px}.nx3-section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:22px}.nx3 h2{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(38px,5vw,68px);letter-spacing:-.05em;line-height:1;font-weight:600;margin-top:8px}.nx3-section-head>p{max-width:340px;color:var(--muted);font-size:14px;line-height:1.6}.nx3-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.nx3-grid.clients{grid-template-columns:repeat(3,minmax(0,1fr))}.nx3-card{display:block;text-decoration:none;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fffcf7;transition:box-shadow .2s}.nx3-card:hover{box-shadow:0 12px 30px #56361e13}.nx3-media{aspect-ratio:16/10;background:#e9ddcf;overflow:hidden}.nx3-media img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;transition:transform .35s}.nx3-card:hover img{transform:scale(1.025)}.nx3-card-info{padding:17px;display:flex;align-items:center;justify-content:space-between;gap:12px}.nx3-card-info small{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}.nx3-card-info h3{font-size:clamp(17px,2vw,23px);margin-top:5px;font-weight:700}.nx3-arrow{font-size:24px;color:var(--accent)}
+.nx3-end{border-radius:18px;background:#69412b;color:#fffaf3;padding:clamp(25px,5vw,55px);display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}.nx3-end h2{color:#fffaf3}.nx3-end p{margin-top:12px;color:#f0e1d1}.nx3-end .nx3-btn{background:#fffaf3;color:#69412b!important;border-color:#fffaf3}.nx3-footer{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:26px 0 8px;font-size:12px;color:var(--muted)}.nx3-footer nav{display:flex;flex-wrap:wrap;gap:12px}.nx3-footer a{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:800px){.nx3-hero{grid-template-columns:1fr;gap:26px}.nx3 h1{font-size:clamp(56px,12vw,86px)}.nx3-grid.clients{grid-template-columns:1fr}.nx3-section-head{align-items:start;flex-direction:column}.nx3-strip{margin-bottom:35px}.nx3-viewport{min-height:260px}.nx3-founder{margin-top:20px}}
+@media(max-width:520px){.nx3{padding:20px 16px 34px}.nx3-grid{grid-template-columns:1fr}.nx3-strip div{padding:14px 8px}.nx3-strip strong{font-size:14px}.nx3-top{font-size:9px}.nx3-stage-top,.nx3-stage-bottom{padding:10px}.nx3-viewport{min-height:240px;aspect-ratio:1.05}.nx3-actions .nx3-btn{flex:1;min-width:135px}.nx3-end{padding:24px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.nx3 *{transition:none!important;animation:none!important}}
+</style>
 <link rel="stylesheet" href="/pinterest-consent.css">
-<script src="/pinterest-consent.js" defer></script>
-<style id="nx-three-warm">body.three-page{--brand-paper:#f7f1e8;--brand-ink:#30241d;--brand-muted:#716359;--brand-accent:#805333;--brand-line:#e3d6c7;--bg-primary:#f7f1e8;--bg-card:#fffdf9;--bg-card-hover:#f1e4d5;--text-primary:#30241d;--text-secondary:#66564a;--text-muted:#716359;--border-color:#c9ad92;--border-hover:#805333;--gold:#805333;--gold-dark:#69412b;--gold-light:#f4d6a0;background-color:#f7f1e8;color:#30241d}.three-page .site-header{background:#fffaf4f5;border-color:#e3d6c7}.three-page .site-header .header-cta:hover{background:#69412b}.three-page .mobile-nav{background:#fffaf4}.three-page .mobile-nav a:hover,.three-page .mobile-nav a[aria-current="page"]{background:#f1e4d5;color:#69412b}.three-page .hero-stats,.three-page .hero-sub{background:linear-gradient(145deg,#fffdf9,#efe1d2)}.three-page .hero-title{color:#30241d}.three-page .bottom-bar a,.three-page .btn-ghost{background:#fffdf9;color:#30241d}.three-page .btn-solid{background:#805333;color:#fffdf9}</style>
-<style id="nx-desktop-density">@media(min-width:761px){.three-page .overlay{padding:16px;justify-content:safe center}.three-page .hero-title{font-size:clamp(38px,5.2vw,66px);margin-bottom:10px}.three-page .hero-sub{margin-bottom:18px}.three-page .hero-stats{padding:14px 22px;gap:clamp(14px,3vw,30px);margin-bottom:20px}.three-page .hero-stats strong{font-size:clamp(26px,3vw,38px)}.three-page .three-portrait{width:66px;height:84px;margin-bottom:12px}}</style>
-<style id="nx-back-home-style">#nx-back-home{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));z-index:2147483000;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 14px;background:#faf6ef;color:#422d20;border:1px solid #bc7953;border-radius:12px;box-shadow:0 3px 16px #0002;text-decoration:none;font:750 12px/1.25 system-ui,sans-serif;letter-spacing:0;text-transform:none;white-space:nowrap;box-sizing:border-box;isolation:isolate}#nx-back-home:hover,#nx-back-home:focus-visible{background:#fff;outline:2px solid #bc7953;outline-offset:2px}</style>
-</head>
-<body class="three-page">
-  <header class="site-header">
+<script src="/ga4.js" defer></script><script src="/pinterest-consent.js" defer></script>
+</head><body class="nx-three-page">
+<header class="site-header">
   <div class="header-inner">
     <a class="brand" href="/" aria-label="Ajay Saini home">
       <span class="brand-mark" aria-hidden="true"><img src="assets/brand/logo.png" alt="Ajay Saini Logo" width="1024" height="1024"></span>
@@ -375,239 +125,49 @@
     <a href="/#work">Work</a><a href="/projects.html">Projects</a><a href="/services/social-media/">Creative</a><a href="/#services">Services</a><a href="/#about">About</a><a href="/case-studies/">Case studies</a><a href="/#contact">Discuss your project</a>
   </nav>
 </header>
-  <div id="canvas-container"></div>
-
-  <div class="overlay">
-    <img class="three-portrait" src="assets/brand/ajay-portrait.webp" alt="Portrait of Ajay Saini, web developer and video editor" width="1122" height="1402" fetchpriority="high">
-    <h1 class="hero-title">Ajay Saini</h1>
-    <p class="hero-sub">Interactive 3D web development · Three.js &amp; WebGL</p>
-    <div class="hero-stats">
-      <div><strong>28</strong><span>Projects</span></div>
-      <div><strong>10+</strong><span>Industries</span></div>
-      <div><strong>09</strong><span>Films</span></div>
-      <div><strong>03</strong><span>Client websites</span></div>
-    </div>
-    <div class="cta-row">
-      <a class="btn btn-solid" href="/">
-        <svg aria-hidden="true"><use href="#i-arrow"/></svg>
-        Back to Portfolio
-      </a>
-      <a class="btn btn-ghost" href="https://wa.me/919929562585?text=Hello%20Ajay%20ji%21%20I%20saw%20your%203D%20portfolio%20and%20want%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer">
-        <svg aria-hidden="true"><use href="#i-whatsapp"/></svg>
-        Chat on WhatsApp
-      </a>
-    </div>
-  </div>
-
-  <div class="bottom-bar">
-    <a href="https://www.instagram.com/ajay_nxt_/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-      <svg aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg>
-    </a>
-    <a href="https://www.linkedin.com/in/ajaynxt/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-      <svg aria-hidden="true"><rect x="3" y="9" width="4" height="12"/><path d="M5 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z"/><path d="M11 21V9h4v2a5 5 0 0 1 4-2c2 0 2 2 2 5v7h-4v-7c0-1-.5-2-1.5-2S15 13 15 14v7h-4Z"/></svg>
-    </a>
-    <a href="https://github.com/ajaynxt" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-      <svg aria-hidden="true"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489c.5.092.682-.217.682-.482c0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.338-3.369-1.338c-.454-1.154-1.11-1.462-1.11-1.462c-.908-.62.069-.608.069-.608c1.127.071 1.737 1.13 1.737 1.13c.647 1.73 2.443 1.748 3.104.843c.092-.648.35-1.078.636-1.336c-.436-.087-.884-.188-1.35-.235c.714.099 1.488.234 2.256.369c.856.136 1.726.283 2.596.429c1.932.675 3.863 1.348 5.748 1.994c1.25-.13 2.434-.37 3.54-.675c.385.147.756.283 1.146.416c.682-.217 1.25-.562 1.706-1.017c.385.147.756.283 1.146.416c.385.147.756.283 1.146.416c.371.385.608.875.675 1.474c.136-.625.37-1.178.682-1.625c1.932-.675 3.863-1.348 5.748-1.994c.87-.146 1.74-.283 2.596-.429c.768-.135 1.542-.27 2.256-.369c-.466.047-.914.148-1.35.235c.286.258.546.588.636 1.336c.5.092.682.217 1.146.416c.49-.554.963-1.135 1.706-1.017c.39.133.761.269 1.146.416c.385.147.756.283 1.146.416c.682-.217 1.25-.562 1.706-1.017c.385.147.756.283 1.146.416c.371.385.608.875.675 1.474c.136-.625.37-1.178.682-1.625c1.932-.675 3.863-1.348 5.748-1.994c.87-.146 1.74-.283 2.596-.429c.768-.135 1.542-.27 2.256-.369c-.466.047-.914.148-1.35.235c.286.258.546.588.636 1.336c.5.092.682.217 1.146.416c.49-.554.963-1.135 1.706-1.017M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489c.5.092.682-.217.682-.482c0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.338-3.369-1.338c-.454-1.154-1.11-1.462-1.11-1.462c-.908-.62.069-.608.069-.608c1.127.071 1.737 1.13 1.737 1.13c.647 1.73 2.443 1.748 3.104.843c.092-.648.35-1.078.636-1.336c-.436-.087-.884-.188-1.35-.235c.714.099 1.488.234 2.256.369c.856.136 1.726.283 2.596.429c1.932.675 3.863 1.348 5.748 1.994c1.25-.13 2.434-.37 3.54-.675c.385.147.756.283 1.146.416c.682-.217 1.25-.562 1.706-1.017"/></svg>
-    </a>
-    <a href="mailto:ajayx3neha@gmail.com" aria-label="Email">
-      <svg aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-      <span class="status-dot"></span>
-    </a>
-  </div>
-
-  <svg class="icon-sprite" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden;">
-    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
-    <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M20 11.5a8 8 0 0 1-11.8 7L3 20l1.5-5.1A8 8 0 1 1 20 11.5Z"/><path d="M8.5 7.5c.3-.4.7-.3 1 0l1 2c.2.4-.2.8-.6 1 .7 1.5 1.8 2.6 3.3 3.3.2-.4.6-.8 1-.6l2 1c.4.2.4.7 0 1-1 1-2.1 1.2-3.5.7-3.2-1.1-5.6-3.5-6.7-6.7-.4-1.4-.2-2.6.8-3.5Z"/></symbol>
-  </svg>
-
-  <script type="importmap">
-  {
-    "imports": {
-      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
-    }
-  }
-  </script>
-
-  <script type="module">
-    import * as THREE from 'three';
-
-    const container = document.getElementById('canvas-container');
-    const scene = new THREE.Scene();
-
-    const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
-    camera.position.set(0, 0, 10);
-
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-    renderer.setSize(window.innerWidth, window.innerHeight);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.2;
-    container.appendChild(renderer.domElement);
-
-    // Lights - Warm Champagne Gold, Ruby Wine & Amber
-    const ambient = new THREE.AmbientLight(0xfff5ea, 1.2);
-    scene.add(ambient);
-
-    const keyLight = new THREE.DirectionalLight(0xd4a84b, 3.5);
-    keyLight.position.set(5, 7, 8);
-    scene.add(keyLight);
-
-    const fillLight = new THREE.DirectionalLight(0x9f2638, 2.4);
-    fillLight.position.set(-6, -4, 6);
-    scene.add(fillLight);
-
-    const rimLight = new THREE.DirectionalLight(0xc8794a, 2.2);
-    rimLight.position.set(0, -6, -4);
-    scene.add(rimLight);
-
-    const pointLight = new THREE.PointLight(0xe8c77b, 4, 25);
-    pointLight.position.set(0, 0, 4);
-    scene.add(pointLight);
-
-    // Main 3D Object - Polished Champagne Gold Torus Knot
-    const geo = new THREE.TorusKnotGeometry(1.8, 0.55, 220, 32);
-    const mat = new THREE.MeshPhysicalMaterial({
-      color: 0xd4a84b,
-      metalness: 0.85,
-      roughness: 0.16,
-      clearcoat: 1.0,
-      clearcoatRoughness: 0.2,
-      emissive: 0x5a3415,
-      emissiveIntensity: 0.35,
-      envMapIntensity: 1.2,
-    });
-    const knot = new THREE.Mesh(geo, mat);
-    scene.add(knot);
-
-    // Wireframe ring - Luxury Wine accent
-    const wireGeo = new THREE.TorusKnotGeometry(1.85, 0.58, 64, 16);
-    const wireMat = new THREE.MeshBasicMaterial({
-      color: 0x9f2638,
-      wireframe: true,
-      transparent: true,
-      opacity: 0.22,
-    });
-    const wire = new THREE.Mesh(wireGeo, wireMat);
-    scene.add(wire);
-
-    // Outer glow ring - Warm champagne
-    const glowGeo = new THREE.RingGeometry(2.3, 2.8, 64);
-    const glowMat = new THREE.MeshBasicMaterial({
-      color: 0xd4a84b,
-      transparent: true,
-      opacity: 0.14,
-      side: THREE.DoubleSide,
-    });
-    const glow = new THREE.Mesh(glowGeo, glowMat);
-    glow.position.z = -1;
-    scene.add(glow);
-
-    // Secondary small knot - Royal Wine
-    const smallGeo = new THREE.TorusKnotGeometry(0.6, 0.2, 80, 12);
-    const smallMat = new THREE.MeshPhysicalMaterial({
-      color: 0x9f2638,
-      metalness: 0.8,
-      roughness: 0.2,
-      emissive: 0x5a121f,
-      emissiveIntensity: 0.4,
-    });
-    const smallKnot = new THREE.Mesh(smallGeo, smallMat);
-    smallKnot.position.set(3.2, 1.5, 1);
-    scene.add(smallKnot);
-
-    // Particles - Warm Champagne Gold & Amber Stardust
-    const particleCount = 700;
-    const positions = new Float32Array(particleCount * 3);
-    const sizes = new Float32Array(particleCount);
-    const colors = new Float32Array(particleCount * 3);
-    for (let i = 0; i < particleCount; i++) {
-      const r = 5 + Math.random() * 20;
-      const theta = Math.random() * Math.PI * 2;
-      const phi = Math.acos(2 * Math.random() - 1);
-      positions[i * 3] = r * Math.sin(phi) * Math.cos(theta);
-      positions[i * 3 + 1] = r * Math.cos(phi);
-      positions[i * 3 + 2] = r * Math.sin(phi) * Math.sin(theta);
-      sizes[i] = 0.02 + Math.random() * 0.07;
-      const c = new THREE.Color().setHSL(0.08 + Math.random() * 0.06, 0.85, 0.45 + Math.random() * 0.35);
-      colors[i * 3] = c.r;
-      colors[i * 3 + 1] = c.g;
-      colors[i * 3 + 2] = c.b;
-    }
-    const particleGeo = new THREE.BufferGeometry();
-    particleGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-    particleGeo.setAttribute('size', new THREE.BufferAttribute(sizes, 1));
-    particleGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
-    const particleMat = new THREE.PointsMaterial({
-      size: 0.065,
-      vertexColors: true,
-      transparent: true,
-      opacity: 0.85,
-      blending: THREE.NormalBlending,
-      sizeAttenuation: true,
-    });
-    const particles = new THREE.Points(particleGeo, particleMat);
-    scene.add(particles);
-
-    // Mouse tracking
-    let mouseX = 0, mouseY = 0;
-    let targetRotX = 0, targetRotY = 0;
-    document.addEventListener('mousemove', (e) => {
-      mouseX = (e.clientX / window.innerWidth) * 2 - 1;
-      mouseY = -(e.clientY / window.innerHeight) * 2 + 1;
-    });
-    document.addEventListener('touchmove', (e) => {
-      if (e.touches.length > 0) {
-        mouseX = (e.touches[0].clientX / window.innerWidth) * 2 - 1;
-        mouseY = -(e.touches[0].clientY / window.innerHeight) * 2 + 1;
-      }
-    }, { passive: true });
-
-    // Resize
-    window.addEventListener('resize', () => {
-      camera.aspect = window.innerWidth / window.innerHeight;
-      camera.updateProjectionMatrix();
-      renderer.setSize(window.innerWidth, window.innerHeight);
-    });
-
-    // Animation
-    const clock = new THREE.Clock();
-    function animate() {
-      requestAnimationFrame(animate);
-      const t = clock.getElapsedTime();
-
-      targetRotX += (mouseY - targetRotX) * 0.04;
-      targetRotY += (mouseX - targetRotY) * 0.04;
-
-      knot.rotation.x = t * 0.15 + targetRotX * 0.6;
-      knot.rotation.y = t * 0.25 + targetRotY * 0.8;
-      wire.rotation.copy(knot.rotation);
-      glow.rotation.x = knot.rotation.x;
-      glow.rotation.y = knot.rotation.y;
-      glow.rotation.z = t * 0.1;
-
-      smallKnot.rotation.x = t * 0.4;
-      smallKnot.rotation.y = t * 0.5;
-      smallKnot.position.y = 1.5 + Math.sin(t * 0.8) * 0.4;
-      smallKnot.position.x = 3.2 + Math.cos(t * 0.6) * 0.3;
-
-      pointLight.position.x = Math.sin(t * 0.5) * 3;
-      pointLight.position.y = Math.cos(t * 0.7) * 2;
-      pointLight.intensity = 3 + Math.sin(t * 1.2) * 1.2;
-
-      particles.rotation.y = t * 0.015;
-      particles.rotation.x = Math.sin(t * 0.05) * 0.05;
-
-      camera.position.x = Math.sin(t * 0.08) * 0.8 + targetRotY * 0.3;
-      camera.position.y = Math.cos(t * 0.1) * 0.5 + targetRotX * 0.2;
-      camera.lookAt(0, 0, 0);
-
-      renderer.render(scene, camera);
-    }
-    animate();
-  </script>
-  <script src="brand-navigation.js" defer></script>
-  <script src="mst-flow.js" defer></script>
-  <script src="analytics.js" defer></script>
-<a id="nx-back-home" href="https://ajaynxt.com/" target="_top" aria-label="Back to AJAYNXT homepage">← Back to AJAYNXT</a>
-</body>
-</html>
+<main class="nx3" id="main-content">
+<div class="nx3-top"><span>AJAYNXT / Interactive studio</span><span>Design · Code · Motion / India · Worldwide</span></div>
+<section class="nx3-hero" aria-labelledby="nx3-title">
+<div><p class="nx3-kicker">01 / Digital experiences in motion</p><h1 id="nx3-title">Beyond<br>the <em>flat screen.</em></h1><p class="nx3-intro">Interactive websites, immersive product experiences and purposeful motion. We combine design and creative development to make digital experiences feel more alive.</p><div class="nx3-actions"><a class="nx3-btn" href="#nx3-concepts" data-track-id="three_explore">Explore experiences ↘</a><a class="nx3-btn secondary" href="/#contact" data-track-id="three_enquire">Discuss a project ↗</a></div><div class="nx3-founder"><img src="/assets/brand/ajay-portrait.webp" width="44" height="52" alt="Ajay Saini"><div><strong>Ajay Saini / Founder & project lead</strong>Direct communication · Specialist collaboration</div></div></div>
+<div class="nx3-stage" id="nx3-stage"><div class="nx3-stage-top"><span>Interactive material study</span><span class="nx3-status" id="nx3-status" role="status">Preview</span></div><div class="nx3-viewport" id="nx3-viewport"><svg class="nx3-fallback" viewBox="0 0 600 500" aria-hidden="true"><defs><linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#6c4630"/><stop offset=".24" stop-color="#f9e4bc"/><stop offset=".46" stop-color="#a87348"/><stop offset=".65" stop-color="#fff0d2"/><stop offset="1" stop-color="#7e4b30"/></linearGradient><radialGradient id="shade"><stop stop-color="#5a361e" stop-opacity=".35"/><stop offset="1" stop-color="#5a361e" stop-opacity="0"/></radialGradient></defs><ellipse cx="300" cy="407" rx="180" ry="25" fill="url(#shade)"/><g fill="none" transform="rotate(-23 300 240)"><ellipse cx="300" cy="240" rx="145" ry="105" stroke="#805333" stroke-width="65"/><ellipse cx="300" cy="240" rx="145" ry="105" stroke="url(#metal)" stroke-width="59"/><ellipse cx="300" cy="240" rx="103" ry="145" stroke="url(#metal)" stroke-width="48" transform="rotate(62 300 240)"/><ellipse cx="300" cy="240" rx="145" ry="105" stroke="#fff6e3" stroke-opacity=".45" stroke-width="2"/></g><circle cx="300" cy="240" r="200" fill="none" stroke="#a67e58" stroke-dasharray="3 9" opacity=".5"/></svg><span class="nx3-caption">FIG. 01 / SCULPTURAL FORMS</span></div><div class="nx3-stage-bottom"><div class="nx3-controls" role="group" aria-label="Select 3D material study"><button type="button" data-form="knot" aria-pressed="true" disabled>Knot</button><button type="button" data-form="orbit" aria-pressed="false" disabled>Orbit</button><button type="button" data-form="facet" aria-pressed="false" disabled>Facet</button></div><div class="nx3-controls"><button type="button" id="nx3-motion" aria-pressed="false" disabled>Pause</button></div></div><p class="nx3-instruction" id="nx3-help">Loading interactive 3D preview. The static artwork remains available without WebGL.</p></div>
+</section>
+<div class="nx3-strip"><div><small>01 / Technology</small><strong>Three.js · WebGL</strong></div><div><small>02 / Design</small><strong>UI/UX · Motion</strong></div><div><small>03 / Delivery</small><strong>Founder-led studio</strong></div></div>
+<section class="nx3-section" id="nx3-concepts"><div class="nx3-section-head"><div><p class="nx3-kicker">02 / Interactive lab</p><h2>Explore the concepts.</h2></div><p>Working design explorations, separate from commissioned client work.</p></div><div class="nx3-grid"><a class="nx3-card" href="/spin-product.html" data-track-id="three_spin_product"><div class="nx3-media"><img src="/assets/showcase-first-frames/spin-product.webp" width="960" height="600" loading="lazy" decoding="async" alt="OKTA/9 website preview"></div><div class="nx3-card-info"><div><small>360° product exploration</small><h3>OKTA/9</h3></div><span class="nx3-arrow" aria-hidden="true">↗</span></div></a><a class="nx3-card" href="/savarra.html" data-track-id="three_savarra"><div class="nx3-media"><img src="/assets/showcase-first-frames/savarra.webp" width="960" height="600" loading="lazy" decoding="async" alt="Savarra website preview"></div><div class="nx3-card-info"><div><small>Scroll-driven WebGL concept</small><h3>Savarra</h3></div><span class="nx3-arrow" aria-hidden="true">↗</span></div></a></div><div class="nx3-actions"><a class="nx3-btn secondary" href="/showcase.html">See all UI/UX experiences ↗</a></div></section>
+<section class="nx3-section" id="nx3-client-work"><div class="nx3-section-head"><div><p class="nx3-kicker">03 / Selected client work</p><h2>Real projects. Real brands.</h2></div><p>Explore client websites and the thinking behind each project.</p></div><div class="nx3-grid clients"><a class="nx3-card" href="/case-studies/diamond-restaurants/" data-track-id="three_diamond_home"><div class="nx3-media"><img src="/assets/client-previews/diamond-home-800w.webp" width="800" height="500" loading="lazy" decoding="async" alt="Diamond Restaurants website preview"></div><div class="nx3-card-info"><div><small>Hospitality & retail</small><h3>Diamond Restaurants</h3></div><span class="nx3-arrow" aria-hidden="true">↗</span></div></a><a class="nx3-card" href="/case-studies/wedding-shedding/" data-track-id="three_wedding_shedding_home"><div class="nx3-media"><img src="/assets/client-previews/wedding-shedding-home-800w.webp" width="800" height="500" loading="lazy" decoding="async" alt="Wedding Shedding website preview"></div><div class="nx3-card-info"><div><small>Wedding & media</small><h3>Wedding Shedding</h3></div><span class="nx3-arrow" aria-hidden="true">↗</span></div></a><a class="nx3-card" href="/case-studies/safar-sathi/" data-track-id="three_safar_sathi_home"><div class="nx3-media"><img src="/assets/client-previews/safar-sathi-home-800w.webp" width="800" height="500" loading="lazy" decoding="async" alt="Safar Sathi website preview"></div><div class="nx3-card-info"><div><small>Travel & tourism</small><h3>Safar Sathi</h3></div><span class="nx3-arrow" aria-hidden="true">↗</span></div></a></div></section>
+<section class="nx3-end"><div><p class="nx3-kicker" style="color:#f1d9c0">04 / Work with us</p><h2>Have something in mind?</h2><p>Tell us about your project, timeline and goals.</p></div><a class="nx3-btn" href="https://wa.me/919929562585?text=Hi%20AJAYNXT%2C%20I%27d%20like%20to%20discuss%20a%203D%20website%20project." target="_blank" rel="noopener noreferrer" data-track-id="three_whatsapp">Start a conversation ↗</a></section>
+<footer class="nx3-footer"><span>AJAYNXT · Digital studio · <a href="/">Home</a> · <a href="/privacy/">Privacy</a></span><nav aria-label="Social profiles"><a href="https://www.instagram.com/ajay_nxt_/" target="_blank" rel="noopener noreferrer" data-track-id="three_instagram">Instagram</a><a href="https://www.facebook.com/867715263098526/" target="_blank" rel="noopener noreferrer" data-track-id="three_facebook">Facebook</a><a href="https://www.linkedin.com/company/144176695/" target="_blank" rel="noopener noreferrer" data-track-id="three_linkedin">LinkedIn</a><a href="https://www.pinterest.com/ajay_nxt_/" target="_blank" rel="noopener noreferrer" data-track-id="three_pinterest">Pinterest</a><a href="https://www.youtube.com/channel/UCuTOkJkaK2b8m9KVCbM_lmA" target="_blank" rel="noopener noreferrer" data-track-id="three_youtube">YouTube</a><a href="https://www.threads.net/@ajay_nxt_" target="_blank" rel="noopener noreferrer" data-track-id="three_threads">Threads</a><a href="https://github.com/ajaynxt" target="_blank" rel="noopener noreferrer" data-track-id="three_github">GitHub</a><a href="mailto:ajayx3neha@gmail.com">Email</a></nav></footer>
+</main>
+<script type="module">
+const viewport=document.querySelector("#nx3-viewport"),stage=document.querySelector("#nx3-stage"),status=document.querySelector("#nx3-status"),help=document.querySelector("#nx3-help"),motion=document.querySelector("#nx3-motion"),buttons=[...document.querySelectorAll("[data-form]")];
+const reduced=matchMedia("(prefers-reduced-motion: reduce)");
+async function init(){
+try{
+const THREE=await import("https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js");
+const renderer=new THREE.WebGLRenderer({alpha:true,antialias:true,powerPreference:"low-power"});
+renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));renderer.setClearColor(0,0);renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.25;renderer.domElement.setAttribute("aria-hidden","true");viewport.prepend(renderer.domElement);
+const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(36,1,.1,100);camera.position.set(0,0,11);
+const light=(color,power,x,y,z)=>{const l=new THREE.DirectionalLight(color,power);l.position.set(x,y,z);scene.add(l)};scene.add(new THREE.HemisphereLight(0xfff2dd,0x896349,2.2));light(0xffedd2,4.8,4,5,7);light(0xf7c58c,2.5,-5,1,3);light(0xffffff,3.2,0,4,-4);
+const group=new THREE.Group();scene.add(group);
+const brass=new THREE.MeshPhysicalMaterial({color:0xb88b58,metalness:.52,roughness:.25,clearcoat:.8,clearcoatRoughness:.2});
+const cream=new THREE.MeshPhysicalMaterial({color:0xf7dfbd,metalness:.23,roughness:.26,clearcoat:.5});
+const copper=new THREE.MeshPhysicalMaterial({color:0x8c4f31,metalness:.5,roughness:.28,clearcoat:.7});
+let objects=[],mode="knot",paused=reduced.matches,visible=true,raf=0,prev=0,angle=.4,tilt=.25,drag=null;
+function model(name){for(const o of objects){group.remove(o);o.geometry.dispose()}objects=[];const add=(geo,mat,rx=0,ry=0)=>{const o=new THREE.Mesh(geo,mat);o.rotation.set(rx,ry,0);group.add(o);objects.push(o)};if(name==="knot"){add(new THREE.TorusKnotGeometry(1.35,.43,144,24,2,3),brass)}else if(name==="orbit"){add(new THREE.TorusGeometry(1.55,.23,20,100),brass,.8,.2);add(new THREE.TorusGeometry(1.55,.2,20,100),cream,-.8,1.1);add(new THREE.TorusGeometry(1.55,.16,16,100),copper,.4,2.2);add(new THREE.SphereGeometry(.48,32,20),brass)}else{add(new THREE.IcosahedronGeometry(1.55,0),brass);add(new THREE.TorusGeometry(1.9,.065,12,80),cream,.7,.9)}mode=name;buttons.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.form===mode)));draw()}
+function draw(){group.rotation.set(tilt,angle,.08);renderer.render(scene,camera)}
+function resize(){const w=viewport.clientWidth,h=viewport.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();draw()}
+function stop(){if(raf)cancelAnimationFrame(raf);raf=0;prev=0}
+function tick(t){raf=0;if(paused||!visible||document.hidden)return;const dt=prev?Math.min((t-prev)/1000,.05):0;prev=t;angle+=dt*.25;draw();raf=requestAnimationFrame(tick)}
+function sync(){stop();motion.textContent=paused?"Play":"Pause";motion.setAttribute("aria-pressed",String(paused));if(!paused&&visible&&!document.hidden)raf=requestAnimationFrame(tick)}
+buttons.forEach(b=>{b.disabled=false;b.addEventListener("click",()=>model(b.dataset.form))});motion.disabled=false;motion.addEventListener("click",()=>{paused=!paused;sync()});
+viewport.addEventListener("pointerdown",e=>{if(e.pointerType==="touch")return;drag={x:e.clientX,y:e.clientY};viewport.setPointerCapture(e.pointerId)});
+viewport.addEventListener("pointermove",e=>{if(!drag)return;angle+=(e.clientX-drag.x)*.012;tilt=Math.max(-1.2,Math.min(1.2,tilt+(e.clientY-drag.y)*.009));drag={x:e.clientX,y:e.clientY};draw()});
+for(const n of ["pointerup","pointercancel","lostpointercapture"])viewport.addEventListener(n,()=>drag=null);
+new ResizeObserver(resize).observe(viewport);new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync()}).observe(stage);document.addEventListener("visibilitychange",sync);reduced.addEventListener("change",()=>{paused=reduced.matches;sync()});
+renderer.domElement.addEventListener("webglcontextlost",e=>{e.preventDefault();stop();paused=true;viewport.classList.remove("is-live");renderer.domElement.hidden=true;status.textContent="Static preview";help.textContent="3D rendering is unavailable on this device.";buttons.forEach(b=>b.disabled=true);motion.disabled=true});
+model("knot");resize();viewport.classList.add("is-live");status.textContent="Live WebGL";help.textContent="Choose a form or drag with a mouse to rotate. On mobile, use the form buttons.";sync();
+}catch(e){viewport.querySelector("canvas")?.remove();status.textContent="Static preview";help.textContent="3D rendering is unavailable on this device. Explore the projects below."}
+}
+if("requestIdleCallback" in window)requestIdleCallback(init,{timeout:1500});else setTimeout(init,100);
+</script>
+<script src="/brand-navigation.js" defer></script><script src="/site-navigation.js" defer></script><script src="/analytics.js" defer></script>
+</body></html>
