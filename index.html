@@ -1009,51 +1009,43 @@ body.compact-flow #work .work-card .work-image.site-shot img{display:block!impor
 body.compact-flow #work .shot-bar{min-height:26px}
 body.compact-flow .nx-gallery .native-demo-preview,body.compact-flow #industry-showcase .native-demo-preview{object-fit:contain!important;object-position:center!important}
 </style>
-<style id="nx-hero-exhibit">
-body.compact-flow #home .editorial-grid{grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);gap:clamp(24px,3vw,52px);align-items:center}
-body.compact-flow #home .nx-hero-exhibit{box-sizing:border-box;min-width:0;width:100%;max-width:690px;justify-self:center;margin:0;padding:15px;background:#eee2d3;color:#30241d;border:1px solid #c9b094;border-radius:18px;box-shadow:0 12px 30px #39291f12;overflow:hidden}
-#home .nx-hero-exhibit *{box-sizing:border-box}
-#home .nx-exhibit-top{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#62432f!important;font:750 10px/1.4 "DM Sans",Arial,sans-serif;letter-spacing:.1em;padding:2px 3px 13px}
-#home .nx-exhibit-top>span:first-child{display:flex;align-items:center;gap:7px}
-#home .nx-exhibit-top i{width:7px;height:7px;background:#64824a;border-radius:50%;flex:none}
-#home .nx-exhibit-canvas{isolation:isolate;position:relative;display:grid;place-items:center;aspect-ratio:1.38;overflow:hidden;border-radius:12px;background:linear-gradient(155deg,#3b2b22 0%,#6a4834 55%,#34241c 100%);border:1px solid #987456}
-#home .nx-exhibit-type{position:absolute;left:50%;top:5%;transform:translateX(-50%);white-space:nowrap;color:#f6e4cc!important;font:850 clamp(94px,18vw,260px)/.8 Manrope,Arial,sans-serif;letter-spacing:-.13em;opacity:.12;pointer-events:none}
-#home .nx-exhibit-orbit{position:absolute;inset:12% -14%;border:1px solid #e7c39d4d;border-radius:50%;transform:rotate(-22deg);pointer-events:none}
-#home .nx-exhibit-orbit-two{inset:20% -9%;transform:rotate(25deg);border-color:#e7c39d30}
-#home .nx-exhibit-piece{position:relative;display:block;width:85%;aspect-ratio:16/10;border-radius:8px;background:#e9dfd3;border:5px solid #fff7ed;box-shadow:0 18px 40px #160f0b55;text-decoration:none!important;transform:rotate(-3deg);transition:transform .22s ease-out;z-index:1}
-#home .nx-exhibit-piece img{display:block!important;width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important;border-radius:3px}
-#home .nx-exhibit-launch{position:absolute;right:-11px;bottom:-11px;width:43px;height:43px;display:grid;place-items:center;border:1px solid #dfbc95;background:#fffaf4;color:#69412b!important;border-radius:50%;font:700 24px/1 Arial,sans-serif;box-shadow:0 4px 12px #21150f30;transform:rotate(3deg)}
-#home .nx-exhibit-edition{position:absolute;bottom:10px;left:13px;color:#f5e2c9!important;font:700 9px/1.4 "DM Sans",Arial,sans-serif;letter-spacing:.1em}
-#home .nx-exhibit-caption{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 3px 12px;color:#30241d!important}
-#home .nx-exhibit-label{display:block;color:#795436!important;font:750 9px/1.4 "DM Sans",Arial,sans-serif;letter-spacing:.09em}
-#home .nx-exhibit-caption strong{display:block;color:#30241d!important;font:800 clamp(14px,1.5vw,19px)/1.3 Manrope,Arial,sans-serif;letter-spacing:-.025em;margin-top:4px}
-#home .nx-exhibit-caption>a{display:inline-flex;align-items:center;flex:none;min-height:42px;padding:9px 12px;border-radius:8px;background:#69412b!important;color:#fffaf4!important;text-decoration:none!important;font:750 12px/1.3 "DM Sans",Arial,sans-serif}
-#home .nx-exhibit-navigation{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;border-top:1px solid #d3bba2;padding-top:10px}
-#home .nx-exhibit-navigation a{display:flex;align-items:center;justify-content:space-between;gap:4px;min-height:42px;padding:8px 9px;border:1px solid #d1b99f;border-radius:7px;background:#fffaf4!important;color:#593622!important;text-decoration:none!important;font:700 11px/1.3 "DM Sans",Arial,sans-serif}
-#home .nx-exhibit-navigation a span{color:inherit!important}
-#home .nx-hero-exhibit :focus-visible{outline:3px solid #ad774b;outline-offset:3px}
-@media(hover:hover) and (prefers-reduced-motion:no-preference){#home .nx-exhibit-piece:hover,#home .nx-exhibit-piece:focus-visible{transform:rotate(0) translateY(-3px)}}
-@media(max-width:760px){body.compact-flow #home .editorial-grid{grid-template-columns:minmax(0,1fr)!important;gap:16px}body.compact-flow #home .nx-hero-exhibit{max-width:none;padding:10px;border-radius:13px}#home .nx-exhibit-top{font-size:9px;padding-bottom:9px}#home .nx-exhibit-canvas{aspect-ratio:1.4;border-radius:9px}#home .nx-exhibit-type{font-size:clamp(105px,35vw,190px)}#home .nx-exhibit-piece{width:84%;border-width:3px;transform:rotate(0)}#home .nx-exhibit-launch{width:36px;height:36px;right:-7px;bottom:-7px;font-size:19px;transform:none}#home .nx-exhibit-caption{padding:10px 2px;gap:7px}#home .nx-exhibit-caption>a{font-size:11px;min-height:44px;padding:8px 10px}#home .nx-exhibit-navigation a{font-size:10px;min-height:44px;padding:7px}}
-@media(prefers-reduced-motion:reduce){#home .nx-exhibit-piece{transition:none;transform:none}}
-
-/* Kinetic Aperture: four offset shutters reveal the existing local image.
-   Transform-only, one shot, no ongoing rendering loop or extra network resources. */
-#home .nx-exhibit-piece{transform:none;border-width:4px;width:86%;isolation:isolate}
-#home .nx-exhibit-piece img{transform:none}
-#home .nx-aperture{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-radius:3px;overflow:hidden;pointer-events:none;z-index:2}
-#home .nx-aperture-blade{display:block;min-width:0;height:100%;background:linear-gradient(160deg,#ae865f,#4c3326 72%);border-right:1px solid #f2d6ae7a;transform:translateY(0);animation:nx-aperture-up 850ms cubic-bezier(.22,.75,.22,1) both;animation-delay:calc(var(--blade,0)*65ms)}
-#home .nx-aperture-blade:nth-child(2){--blade:1;background:linear-gradient(160deg,#d0ad82,#775237);animation-name:nx-aperture-down}
-#home .nx-aperture-blade:nth-child(3){--blade:2;background:linear-gradient(160deg,#a77c56,#53382a)}
-#home .nx-aperture-blade:nth-child(4){--blade:3;background:linear-gradient(160deg,#d0ad82,#775237);animation-name:nx-aperture-down}
-@keyframes nx-aperture-up{0%{transform:translateY(0)}100%{transform:translateY(-102%)}}
-@keyframes nx-aperture-down{0%{transform:translateY(0)}100%{transform:translateY(102%)}}
-#home .nx-exhibit-launch{z-index:3;transform:none}
-#home .nx-exhibit-replay{min-height:34px;padding:5px 10px;display:inline-flex;align-items:center;border:1px solid #bba18a;border-radius:999px;background:#fffaf4;color:#593622!important;font:750 11px/1.2 "DM Sans",Arial,sans-serif;cursor:pointer;letter-spacing:0}
-#home .nx-exhibit-replay[hidden]{display:none!important}
-@media(hover:hover) and (prefers-reduced-motion:no-preference){#home .nx-exhibit-piece:hover,#home .nx-exhibit-piece:focus-visible{transform:translateY(-3px) scale(1.018)}}
-@media(max-width:760px){#home .nx-exhibit-piece{width:85%;border-width:3px}#home .nx-exhibit-replay{min-height:44px}}
-@media(prefers-reduced-motion:reduce){#home .nx-aperture{display:none!important}#home .nx-exhibit-replay{display:none!important}#home .nx-exhibit-piece{transform:none!important;transition:none!important}}
-
+<style id="nx-brand-intro-css">
+body.compact-flow #home .editorial-grid{grid-template-columns:minmax(0,.96fr) minmax(0,1.04fr);gap:clamp(22px,3.7vw,60px);align-items:center}
+body.compact-flow #home .nx-brand-intro{box-sizing:border-box;width:100%;max-width:690px;min-width:0;margin:0;justify-self:center;border:1px solid #c3a98d;border-radius:18px;background:#fffaf4;color:#30241d;overflow:hidden;box-shadow:0 12px 32px #38291f12}
+#home .nx-brand-intro *{box-sizing:border-box}
+#home .nx-bi-top{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:12px 15px;background:#eee1d2;color:#593622!important;font:750 9px/1.4 "DM Sans",Arial,sans-serif;letter-spacing:.09em}
+#home .nx-bi-stage{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:220px;aspect-ratio:2.05;overflow:hidden;background:radial-gradient(ellipse at 50% 36%,#755239,#3b2b22 72%);color:#fffaf4!important;padding:24px 12px}
+#home .nx-bi-traces{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.7;z-index:-1}
+#home .nx-bi-wordmark{display:flex;align-items:baseline;justify-content:center;white-space:nowrap;gap:0;font:850 clamp(45px,6vw,98px)/.92 Manrope,Arial,sans-serif;letter-spacing:-.08em;color:#fffaf4!important}
+#home .nx-bi-wordmark>span{display:block;color:#fffaf4!important}
+#home .nx-bi-wordmark>span:nth-child(2){color:#e5b989!important}
+#home .nx-bi-period{color:#e5b989!important}
+#home .nx-bi-tag{display:flex;justify-content:center;align-items:center;gap:9px;color:#f4e6d5!important;font:700 10px/1.4 "DM Sans",Arial,sans-serif;letter-spacing:.12em;margin:15px 0 0!important}
+#home .nx-bi-tag i{width:4px;height:4px;background:#e5b989;border-radius:50%}
+#home .nx-bi-capabilities{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;background:#fffaf4}
+#home .nx-bi-capabilities a{display:flex;align-items:flex-start;gap:10px;min-width:0;padding:13px 14px;min-height:74px;border-bottom:1px solid #e3d6c7;color:#30241d!important;text-decoration:none!important}
+#home .nx-bi-capabilities a:nth-child(odd){border-right:1px solid #e3d6c7}
+#home .nx-bi-capabilities a>span:nth-child(2){flex:1;min-width:0}
+#home .nx-bi-capabilities a>span:last-child{color:#69412b!important;font-size:16px;line-height:1.2}
+#home .nx-bi-num{color:#805333!important;font:750 10px/1.5 "DM Sans",Arial,sans-serif}
+#home .nx-bi-capabilities strong{display:block;color:#30241d!important;font:750 14px/1.3 Manrope,Arial,sans-serif;letter-spacing:-.015em}
+#home .nx-bi-capabilities small{display:block;color:#59483d!important;font:400 11px/1.45 "DM Sans",Arial,sans-serif;margin-top:4px}
+#home .nx-bi-capabilities a:hover{background:#f1e3d3}
+#home .nx-bi-proof{display:flex;align-items:center;gap:10px;padding:12px 14px;background:#f0e4d5;margin:0}
+#home .nx-bi-shot{display:block;flex:0 0 77px;aspect-ratio:16/10;border:1px solid #cbb397;border-radius:6px;overflow:hidden;background:#fffaf4}
+#home .nx-bi-shot img{display:block;width:100%!important;height:100%!important;object-fit:contain!important}
+#home .nx-bi-proof>span{flex:1;min-width:0}
+#home .nx-bi-proof small{display:block;font:750 9px/1.4 "DM Sans",Arial,sans-serif;letter-spacing:.06em;color:#795436!important}
+#home .nx-bi-proof strong{display:block;font:750 13px/1.35 Manrope,Arial,sans-serif;color:#30241d!important}
+#home .nx-bi-work{display:inline-flex;align-items:center;min-height:42px;white-space:nowrap;padding:9px 11px;border-radius:7px;background:#69412b!important;color:#fffaf4!important;font:750 12px/1.3 "DM Sans",Arial,sans-serif;text-decoration:none!important}
+#home .nx-brand-intro :focus-visible{outline:3px solid #a7764c;outline-offset:-3px}
+#home .nx-hero-pricing-link{display:inline-block;margin:3px 0 0;color:#69412b!important;font:700 13px/1.4 "DM Sans",Arial,sans-serif;text-decoration:underline;text-underline-offset:3px}
+@media(prefers-reduced-motion:no-preference){#home .nx-bi-wordmark>span{animation:nx-brand-arrive .75s cubic-bezier(.2,.8,.2,1) both}#home .nx-bi-wordmark>span:nth-child(2){animation-delay:.12s}#home .nx-bi-traces path{stroke-dasharray:1;stroke-dashoffset:1;animation:nx-brand-connect 1s .12s ease-out both}}
+@keyframes nx-brand-arrive{from{opacity:.35;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes nx-brand-connect{to{stroke-dashoffset:0}}
+@media(max-width:760px){body.compact-flow #home .editorial-grid{grid-template-columns:minmax(0,1fr)!important;gap:16px}body.compact-flow #home .nx-brand-intro{max-width:none;border-radius:13px}#home .nx-bi-top{padding:10px;font-size:8px}#home .nx-bi-stage{min-height:165px;aspect-ratio:2.05;padding:16px 8px}#home .nx-bi-wordmark{font-size:clamp(50px,13vw,82px)}#home .nx-bi-tag{font-size:9px;gap:6px;margin-top:10px!important}#home .nx-bi-capabilities a{padding:11px 9px;gap:6px;min-height:76px}#home .nx-bi-capabilities strong{font-size:12px}#home .nx-bi-capabilities small{font-size:10px}#home .nx-bi-proof{padding:10px;gap:7px}#home .nx-bi-shot{flex-basis:55px}#home .nx-bi-proof strong{font-size:11px}#home .nx-bi-proof small{font-size:8px}#home .nx-bi-work{font-size:11px;min-height:44px;padding:8px}}
+@media(prefers-reduced-motion:reduce){#home .nx-brand-intro *{animation:none!important;transition:none!important}}
+body.nx-motion-off #home .nx-brand-intro *{animation:none!important;transition:none!important}
 </style>
 </head>
 <body id="top" class="compact-flow">
@@ -1071,20 +1063,26 @@ body.compact-flow #home .nx-hero-exhibit{box-sizing:border-box;min-width:0;width
   <div class="editorial-grid">
     <div class="editorial-copy">
       <p class="editorial-name">AJAYNXT <span aria-hidden="true">/</span> CREATIVE STUDIO</p>
-      <h1 id="hero-title">Build your brand.<br><em>Grow your business.</em></h1>
-      <p class="hero-copy">Website design, digital marketing, Google &amp; Meta Ads, SEO keyword research, AI content, UGC and video editing — for businesses in India and worldwide.</p>
-<p class="nx-type-line" id="nx-hero-typing"><span class="nx-type-prefix">Studio focus</span><span class="nx-type-word" aria-hidden="true">Website design</span><span class="nx-type-caret" aria-hidden="true"></span><span class="nx-type-accessible">Website design, SEO, advertising and creative content.</span></p>
-      <div class="hero-expertise" aria-label="Marketing services"><a href="/services/google-ads/">Google Ads</a><a href="/services/meta-ads/">Meta Ads</a><a href="/services/pinterest-marketing/">Pinterest</a><a href="/services/seo-keyword-research/">SEO Keywords</a><a href="/services/ai-content/">AI Content</a><a href="/services/video-editing/">UGC &amp; Video Editing</a></div><div class="hero-price"><span>Website development starting from</span><strong>₹4,999</strong><small>UGC videos from <strong class="nx-ugc-price">₹1,499/video</strong> · Digital marketing from ₹5,999/month. <a href="#pricing">View pricing ↗</a> · <a href="/blog/website-cost-india/">Website cost guide ↗</a></small></div>
+      <h1 id="hero-title">We build digital experiences.<br><em>Made for growth.</em></h1>
+      <p class="hero-copy">AJAYNXT is a founder-led digital studio helping businesses and agencies build their online presence, reach the right audience and turn attention into enquiries. We bring websites, UI/UX, SEO, advertising, AI content and video production together.</p>
+
+      <div class="hero-expertise" aria-label="Marketing services"><a href="/services/google-ads/">Google Ads</a><a href="/services/meta-ads/">Meta Ads</a><a href="/services/pinterest-marketing/">Pinterest</a><a href="/services/seo-keyword-research/">SEO Keywords</a><a href="/services/ai-content/">AI Content</a><a href="/services/video-editing/">UGC &amp; Video Editing</a></div><a class="nx-hero-pricing-link" href="#pricing">Explore services &amp; pricing ↗</a>
       <div class="hero-actions"><a class="btn" href="#contact">Free project discussion <span aria-hidden="true">↗</span></a><a class="btn secondary" href="#work">Explore selected work <span aria-hidden="true">↓</span></a></div>
     </div>
-    <figure class="nx-hero-exhibit" aria-label="Featured interactive design by AJAYNXT" data-nx-aperture>
-<div class="nx-exhibit-top"><span><i aria-hidden="true"></i> DESIGN IN MOTION</span><button type="button" class="nx-exhibit-replay" data-nx-replay hidden aria-label="Replay hero reveal">↻ Replay</button></div>
-<div class="nx-exhibit-canvas">
-<span class="nx-exhibit-type" aria-hidden="true">NXT.</span><span class="nx-exhibit-orbit" aria-hidden="true"></span><span class="nx-exhibit-orbit nx-exhibit-orbit-two" aria-hidden="true"></span>
-<a href="/spin-product.html" class="nx-exhibit-piece" data-track-id="hero_featured_okta"><img src="/assets/showcase-first-frames/spin-product.webp?v=3" alt="OKTA/9 interactive 360-degree product design concept" width="960" height="600" decoding="async" fetchpriority="high"><span class="nx-aperture" aria-hidden="true"><i class="nx-aperture-blade"></i><i class="nx-aperture-blade"></i><i class="nx-aperture-blade"></i><i class="nx-aperture-blade"></i></span><span class="nx-exhibit-launch" aria-hidden="true">↗</span></a>
-<span class="nx-exhibit-edition" aria-hidden="true">01 — KINETIC APERTURE</span></div>
-<figcaption class="nx-exhibit-caption"><div><span class="nx-exhibit-label">FEATURED DESIGN CONCEPT</span><strong>OKTA/9 — Product in motion.</strong></div><a href="/spin-product.html" data-track-id="hero_open_experience">Experience it ↗</a></figcaption>
-<div class="nx-exhibit-navigation" aria-label="Explore AJAYNXT work"><a href="/projects.html" data-track-id="hero_client_work">Real client work <span>↗</span></a><a href="/showcase.html" data-track-id="hero_uiux">UI/UX &amp; 3D <span>↗</span></a><a href="/#films" data-track-id="hero_motion">Motion &amp; films <span>↗</span></a></div>
+    <figure class="nx-brand-intro" aria-label="AJAYNXT studio identity and capabilities">
+<div class="nx-bi-top"><span>INDEPENDENT THINKING. CONNECTED DELIVERY.</span><span>INDIA / WORLDWIDE</span></div>
+<div class="nx-bi-stage">
+<svg class="nx-bi-traces" viewBox="0 0 600 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 150H104L146 108H232M600 150H496L454 108H368M300 0V57M300 243V300M0 232H146L190 188H232M600 232H454L410 188H368" fill="none" stroke="#dfbb97" stroke-width="1.1" pathLength="1"/><circle cx="104" cy="150" r="3" fill="#f5e2c8"/><circle cx="496" cy="150" r="3" fill="#f5e2c8"/><circle cx="190" cy="188" r="3" fill="#f5e2c8"/><circle cx="410" cy="188" r="3" fill="#f5e2c8"/></svg>
+<div class="nx-bi-wordmark" aria-hidden="true"><span>AJAY</span><span>NXT<span class="nx-bi-period">.</span></span></div>
+<p class="nx-bi-tag">DESIGN <i></i> TECHNOLOGY <i></i> GROWTH</p>
+</div>
+<div class="nx-bi-capabilities" aria-label="Studio capabilities">
+<a href="/services/website-design/" data-track-id="hero_cap_web"><span class="nx-bi-num">01</span><span><strong>Design &amp; build</strong><small>Websites · UI/UX · E-commerce</small></span><span aria-hidden="true">↗</span></a>
+<a href="/services/seo/" data-track-id="hero_cap_seo"><span class="nx-bi-num">02</span><span><strong>Get discovered</strong><small>SEO · Search strategy</small></span><span aria-hidden="true">↗</span></a>
+<a href="/services/digital-marketing/" data-track-id="hero_cap_ads"><span class="nx-bi-num">03</span><span><strong>Reach customers</strong><small>Google Ads · Meta Ads · Pinterest</small></span><span aria-hidden="true">↗</span></a>
+<a href="/services/video-editing/" data-track-id="hero_cap_creative"><span class="nx-bi-num">04</span><span><strong>Make an impression</strong><small>Motion · UGC · Video · AI content</small></span><span aria-hidden="true">↗</span></a>
+</div>
+<figcaption class="nx-bi-proof"><a class="nx-bi-shot" href="/case-studies/diamond-restaurants/" aria-label="View Diamond Restaurants client project"><img src="/assets/client-previews/diamond-home.webp" alt="Diamond Restaurants client website" width="960" height="600" loading="lazy" decoding="async"></a><span><small>REAL WORK / REAL BUSINESSES</small><strong>Explore our client projects.</strong></span><a class="nx-bi-work" href="/projects.html" data-track-id="hero_client_work">View work ↗</a></figcaption>
 </figure>
   </div>
   <div class="editorial-bottom"><a href="#work" class="scroll-link"><span aria-hidden="true">↓</span> Explore selected work</a><div class="editorial-stat"><strong>03</strong> Client websites</div><div class="editorial-stat"><strong>25</strong> Concept demos</div><a class="editorial-lab" href="/3d.html">Explore 3D experience ↗</a></div>
@@ -1292,7 +1290,4 @@ if(!fine.matches)return;const items=[...document.querySelectorAll("#home .hero-a
 </script>
 <script src="/social-creative-loop.js?v=1" defer></script>
 <script>document.getElementById("reel-view-all").addEventListener("click",function(){const track=document.getElementById("reel-slider"),rail=track.closest("[data-nx-social-loop]"),toggle=rail.querySelector("[data-slide-toggle]"),expanded=this.getAttribute("aria-expanded")==="true";if(!expanded){this.dataset.resume=String(toggle.getAttribute("aria-pressed")==="false");if(this.dataset.resume==="true")toggle.click();track.scrollLeft=0;track.classList.add("reel-expanded");}else{track.classList.remove("reel-expanded");track.scrollLeft=0;if(this.dataset.resume==="true"&&toggle.getAttribute("aria-pressed")==="true")toggle.click();}this.setAttribute("aria-expanded",String(!expanded));this.textContent=expanded?"View all 14 reels":"Back to reel slider";});</script>
-<script>
-(()=>{"use strict";const root=document.querySelector("[data-nx-aperture]"),button=root?.querySelector("[data-nx-replay]");if(!root||!button||typeof Element.prototype.getAnimations!=="function")return;const reduced=matchMedia("(prefers-reduced-motion: reduce)");button.hidden=reduced.matches;button.addEventListener("click",()=>{if(reduced.matches)return;for(const blade of root.querySelectorAll(".nx-aperture-blade")){for(const animation of blade.getAnimations()){animation.cancel();animation.play()}}});reduced.addEventListener?.("change",()=>{button.hidden=reduced.matches})})();
-</script>
 </body></html>
