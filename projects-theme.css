@@ -55,3 +55,10 @@ body[data-page="projects"] .site-footer .footer-book{color:#e8c2a5!important}
 body[data-page="projects"] .site-footer .nx-consent-manage{margin:12px auto 0}
 body[data-page="projects"] .site-footer{padding-bottom:20px}
 @media(max-width:760px){body[data-page="projects"] .site-footer .footer-bottom{align-items:flex-start;gap:12px}}
+
+/* Permanent contrast for dark project navigation and calls to action. */
+body.editorial-archive :is(.site-header .header-cta,.archive-cta .button,.archive-empty .button,.go-top,.ai-trigger){color:#fffdf9!important;-webkit-text-fill-color:#fffdf9!important}
+body.editorial-archive .filter-list button[aria-pressed=true]{color:#fffdf9!important;-webkit-text-fill-color:#fffdf9!important}
+body.editorial-archive .site-footer :is(h2,h3,p,a,span,strong,small){color:#fffaf4!important}
+body.editorial-archive .nx-project-motion-showcase :is(h2,h2 em,.nx-pms-copy p){color:#fffaf4!important;-webkit-text-fill-color:#fffaf4!important}
+body.editorial-archive .nx-project-motion-showcase a.nx-pms-link{background:#fffaf4!important;color:#593622!important;-webkit-text-fill-color:#593622!important}
