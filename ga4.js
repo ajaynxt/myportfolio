@@ -26,7 +26,7 @@ const referrer=()=>{try{const u=new URL(document.referrer);return u.origin===loc
 const socialHosts={instagram:["instagram.com"],facebook:["facebook.com","fb.com","fb.watch"],linkedin:["linkedin.com"],pinterest:["pinterest.com","pin.it"],youtube:["youtube.com","youtu.be"],threads:["threads.net","threads.com"],x:["x.com","twitter.com"],tiktok:["tiktok.com"],behance:["behance.net"],dribbble:["dribbble.com"]};
 const socialEvents=Object.keys(socialHosts).map(k=>k+"_click");
 function socialPlatform(host){const h=host.toLowerCase();return Object.keys(socialHosts).find(k=>socialHosts[k].some(d=>h===d||h.endsWith("."+d)))||"";}
-const types=new Set([...socialEvents,"whatsapp_click","phone_click","email_click","enquiry_handoff","showcase_prompt_request","navigation_click","portfolio_item_click","ui_click","section_view","scroll_depth"]);
+const types=new Set([...socialEvents,"whatsapp_click","phone_click","email_click","enquiry_handoff","showcase_prompt_request","navigation_click","portfolio_item_click","related_service_click","enquiry_cta_click","ui_click","section_view","scroll_depth"]);
 const contactMethods=new Set(["whatsapp","email","phone"]);
 const services=new Map([
  ["Website design & development","website_design"],["E-commerce website","ecommerce"],
@@ -108,8 +108,10 @@ document.addEventListener("click",event=>{
  else if(u.protocol==="tel:"&&u.pathname.replace(/[^0-9]/g,"").endsWith("9929562585"))emit("phone_click",{...p,contact_method:"phone"});
  else if(u.protocol==="mailto:"&&u.pathname.toLowerCase()==="ajayx3neha@gmail.com")emit("email_click",{...p,contact_method:"email"});
  else if(socialPlatform(u.hostname)&&["http:","https:"].includes(u.protocol))emit(socialPlatform(u.hostname)+"_click",p);
- else if(el.closest("nav,header,.nx-mac-dock"))emit("navigation_click",p);
- else if(el.closest(".project-card,.design-card,.work-card,[data-project-item]"))emit("portfolio_item_click",p);
+ else if(el.closest(".nx-j-card"))emit("related_service_click",p);
+ else if(u.origin===location.origin&&u.pathname==="/"&&u.hash==="#contact")emit("enquiry_cta_click",p);
+ else if(el.closest("nav,header,.nx-mac-dock,.nx-j-actions,.nx-return-home,.nx-pp-links"))emit("navigation_click",p);
+ else if(el.closest(".project-card,.design-card,.work-card,.nx-pp-card,.nx-market-card,[data-project-item]"))emit("portfolio_item_click",p);
  else emit("ui_click",p);
 },{capture:true,passive:true});
 function onScroll(){
@@ -124,8 +126,8 @@ function onScroll(){
 }
 window.addEventListener("scroll",onScroll,{passive:true});
 function observeSections(){
- if(observer||!("IntersectionObserver" in window))return;
- observer=new IntersectionObserver(entries=>{
+ if(!enabled()||!("IntersectionObserver" in window))return;
+ if(!observer)observer=new IntersectionObserver(entries=>{
    if(!enabled())return;
    for(const e of entries){const s=token(e.target.id);if(e.isIntersecting&&s&&!visibleSections.has(s)){visibleSections.add(s);emit("section_view",{ui_section:s});}}
  },{rootMargin:"0px 0px -25% 0px",threshold:0});
@@ -140,6 +142,7 @@ function start(){
  const tag=document.createElement("script");tag.async=true;tag.src="https://www.googletagmanager.com/gtag/js?id="+id;document.head.appendChild(tag);
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",observeSections,{once:true});else observeSections();
 }
+window.addEventListener("ajaynxt-content-ready",observeSections);
 window.addEventListener("ajaynxt-analytics-consent",event=>{
  choice=event.detail==="allow"?"allow":"deny";
  if(choice==="allow"){if(started){window.gtag("consent","update",consent("granted"));observeSections();}else start();}
