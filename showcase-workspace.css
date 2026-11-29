@@ -133,3 +133,9 @@
 /* Persistent readable labels on dark gallery controls. */
 body .nx-showcase-workspace :is(.nx-ws-enquire,.nx-ws-preview-actions .nx-ws-primary,.nx-ws-save[aria-pressed=true],.nx-motion-play[aria-pressed=true],#nx-ws-next,#nx-ws-bottom-next),body .nx-ws-preview .nx-ws-primary{color:#fffdf9!important;-webkit-text-fill-color:#fffdf9!important}
 body .nx-ws-save[aria-pressed=true] span{color:#fffdf9!important;-webkit-text-fill-color:#fffdf9!important}
+
+/* Stable landscape preview frames; separate portrait social artwork. */
+body .nx-showcase-workspace .nx-ws-cover{display:block!important;position:relative;width:100%;height:auto!important;max-height:none!important;min-height:0!important;aspect-ratio:16/10!important;background:#f0e7dc!important;overflow:hidden}
+body .nx-showcase-workspace .nx-ws-cover img{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important;object-position:center!important;transform:none!important}
+body .nx-showcase-workspace .nx-social-card .nx-ws-cover{aspect-ratio:4/5!important;background:#eae0d4!important}
+body .nx-showcase-workspace .nx-ws-card{min-width:0}
