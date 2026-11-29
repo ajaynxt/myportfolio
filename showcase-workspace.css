@@ -129,3 +129,7 @@
 .nx-social-iframe{width:100%;height:100%;border:0;background:#fff}
 .nx-social-player:has(.nx-social-iframe){aspect-ratio:16/10;min-height:300px}
 @media(max-width:600px){.nx-social-player:has(.nx-social-iframe){aspect-ratio:4/5;min-height:300px}}
+
+/* Persistent readable labels on dark gallery controls. */
+body .nx-showcase-workspace :is(.nx-ws-enquire,.nx-ws-preview-actions .nx-ws-primary,.nx-ws-save[aria-pressed=true],.nx-motion-play[aria-pressed=true],#nx-ws-next,#nx-ws-bottom-next),body .nx-ws-preview .nx-ws-primary{color:#fffdf9!important;-webkit-text-fill-color:#fffdf9!important}
+body .nx-ws-save[aria-pressed=true] span{color:#fffdf9!important;-webkit-text-fill-color:#fffdf9!important}
