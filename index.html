@@ -1448,6 +1448,32 @@ body.compact-flow #industry-showcase #nx-logo-formation{position:relative;isolat
 @media(max-width:760px){body.compact-flow #industry-showcase #nx-logo-formation{grid-template-columns:1fr;text-align:center;padding:18px!important}#nx-logo-formation .nx-brand-stage{min-height:195px}}
 @media(prefers-reduced-motion:reduce){#industry-showcase .nx-brand-type span,#nx-logo-formation *{animation:none!important}}
 </style>
+<style id="nx-background-contrast-guard">
+/* Preserve foreground readability through every background transition. */
+body.compact-flow #main section[data-nx-bg]:not(#contact){color:#30241d!important}
+body.compact-flow #main section[data-nx-bg]:not(#contact)>.wrap>.section-head :is(h1,h2,h3){color:#30241d!important;-webkit-text-fill-color:#30241d!important}
+body.compact-flow #main section[data-nx-bg]:not(#contact)>.wrap>.section-head :is(p,.eyebrow){color:#594538!important;-webkit-text-fill-color:#594538!important}
+body.compact-flow #main section[data-nx-bg]>.nx-section-backdrop:after{background:linear-gradient(105deg,#fffaf4d9 0%,#fffaf4a8 42%,#f7f1e87d 100%)}
+body.compact-flow #main section[data-nx-bg]>.nx-section-backdrop img.is-active{opacity:.22!important}
+body.compact-flow #main section[data-nx-bg]>.nx-section-backdrop .nx-section-video.is-playing{opacity:.22}
+body.compact-flow #main #contact[data-nx-bg]{background:#211b17!important;color:#fffaf4!important}
+body.compact-flow #main #contact[data-nx-bg]>.nx-section-backdrop{background:#211b17!important}
+body.compact-flow #main #contact[data-nx-bg]>.nx-section-backdrop:after{background:linear-gradient(90deg,#211b17eb,#211b17b8)}
+body.compact-flow #main #contact[data-nx-bg]>.wrap :is(h2,h3,.eyebrow,.contact-links a){color:#fffaf4!important;-webkit-text-fill-color:#fffaf4!important}
+body.compact-flow #main #contact[data-nx-bg]>.wrap p{color:#f4e6d5!important}
+body.compact-flow #home .editorial-copy{position:relative;isolation:isolate}
+body.compact-flow #home .editorial-copy:before{content:"";position:absolute;inset:-12px -14px;z-index:-1;border-radius:14px;background:linear-gradient(90deg,#fffaf4e8,#fffaf4b5);pointer-events:none}
+body.compact-flow #home .editorial-copy h1{color:#30241d!important;-webkit-text-fill-color:#30241d!important}
+body.compact-flow #home .editorial-copy h1 em{color:#75472d!important;-webkit-text-fill-color:#75472d!important}
+body.compact-flow #home .editorial-copy .hero-copy{color:#4c3d32!important}
+#industry-showcase .nx-brand-type{opacity:.075!important}
+body.compact-flow #main #industry-showcase #nx-logo-formation{background:#171615!important}
+#nx-design-depth .nx-depth-head{background:#151515!important;border:0!important;position:relative!important;top:auto!important;backdrop-filter:none!important}
+#nx-design-depth .nx-depth-head :is(h3,button){color:#fff8ef!important;-webkit-text-fill-color:#fff8ef!important}
+#nx-design-depth .nx-depth-head span{color:#e3cbb0!important}
+body.compact-flow #main #social-posts .reel-heading :is(h2,a){color:#30241d!important;-webkit-text-fill-color:#30241d!important}
+@media(max-width:760px){body.compact-flow #main section[data-nx-bg]>.nx-section-backdrop img.is-active{opacity:.18!important}body.compact-flow #main section[data-nx-bg]>.nx-section-backdrop .nx-section-video.is-playing{opacity:.18}body.compact-flow #home .editorial-copy:before{inset:-5px;background:#fffaf4d9}}
+</style>
 </head>
 <body id="top" class="compact-flow">
 <a class="skip-link" href="#main">Skip to content</a>
