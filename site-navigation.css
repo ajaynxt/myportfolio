@@ -71,3 +71,8 @@ body.compact-flow #main>section[id],body.compact-flow #main{scroll-margin-top:17
 .nx-direct-links a{display:inline-flex;align-items:center;min-height:40px;padding:6px 10px;white-space:nowrap;border-radius:7px;font-size:12px;flex:none}
 .nx-direct-links a:hover,.nx-direct-links a:focus-visible{background:#efe1d2;color:#69412b}
 @media(max-width:860px){body.compact-flow .nx-top-contact .nx-global-shell{grid-template-columns:minmax(0,1fr);gap:2px;min-height:0}body.compact-flow .nx-top-contact .nx-direct-links{grid-row:2;grid-column:1;max-width:100%}.nx-direct-links a{min-height:34px;padding:5px 8px;font-size:11px}.nx-global-nav{justify-content:flex-start}}
+
+/* Keep header controls reachable on compact phones and landscape. */
+@media(max-width:860px){.nx-global-shell,.nx-global-actions,.nx-global-nav,.nx-direct-links{min-width:0;max-width:100%}.nx-global-actions{flex-wrap:wrap}.nx-global-nav,.nx-direct-links{overscroll-behavior-inline:contain}.nx-global-shell .nx-global-nav a,.nx-direct-links a{min-height:44px}.nx-global-shell :is(.nx-global-call,.nx-global-wa,.nx-global-more summary){min-height:44px}}
+@media(max-width:360px){.nx-global-shell{grid-template-columns:minmax(0,1fr) auto}.nx-global-brand{white-space:nowrap}.nx-global-actions{justify-content:flex-end}.nx-global-shell .nx-global-actions a{padding-inline:5px}}
+@media(max-height:500px) and (orientation:landscape){.nx-global-more-list{max-height:55dvh}.nx-global-shell{min-height:0}}

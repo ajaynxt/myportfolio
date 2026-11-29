@@ -68,3 +68,9 @@ body.editorial-archive .nx-project-motion-showcase a.nx-pms-link{background:#fff
 .editorial-archive .project-card>a.site-preview img{display:block!important;width:100%!important;height:auto!important;aspect-ratio:16/10!important;max-height:none!important;object-fit:contain!important;object-position:center!important;transform:none!important}
 .editorial-archive .project-card>a.demo-capture img{max-height:none!important;object-fit:contain!important;object-position:center!important}
 .editorial-archive .project-card .browser-bar{flex-shrink:0;min-height:26px}
+
+/* Maintain full-size images and usable controls on small displays. */
+.editorial-archive :is(.archive-hero-grid,.archive-search,.project-grid,.project-card,.archive-cta){min-width:0;max-width:100%}
+.editorial-archive .project-card :is(h3,p,.card-actions){overflow-wrap:anywhere}
+@media(max-width:760px){.editorial-archive .archive-hero-grid{grid-template-columns:minmax(0,1fr)}.editorial-archive .project-grid{grid-template-columns:minmax(0,1fr)}.editorial-archive .card-actions{flex-wrap:wrap}.editorial-archive .card-actions a{min-height:44px;white-space:normal}.editorial-archive .archive-search input{min-width:0;font-size:16px}.editorial-archive .filter-list button{min-height:44px}.editorial-archive .footer-bottom{overflow-wrap:anywhere}}
+@media(max-width:360px){.editorial-archive .container,.editorial-archive .header-inner{width:calc(100% - 20px)}.editorial-archive .archive-hero h1{overflow-wrap:anywhere}}

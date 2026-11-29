@@ -139,3 +139,10 @@ body .nx-showcase-workspace .nx-ws-cover{display:block!important;position:relati
 body .nx-showcase-workspace .nx-ws-cover img{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important;object-position:center!important;transform:none!important}
 body .nx-showcase-workspace .nx-social-card .nx-ws-cover{aspect-ratio:4/5!important;background:#eae0d4!important}
 body .nx-showcase-workspace .nx-ws-card{min-width:0}
+
+/* Gallery reflow for phones, tablets and landscape. */
+.nx-ws-main,.nx-ws-side,.nx-ws-card,.nx-ws-preview-details,.nx-ws-preview-visual{min-width:0}
+.nx-ws-preview{max-width:calc(100% - 16px);max-height:calc(100dvh - 16px);overscroll-behavior:contain}
+.nx-ws-preview-head h2,.nx-ws-card-body h2{overflow-wrap:anywhere}
+@media(max-width:860px){.nx-ws-heading,.nx-ws-toolbar,.nx-ws-card-foot{flex-wrap:wrap}.nx-ws-filter,.nx-ws-preview-nav button,.nx-ws-close{min-height:44px}.nx-ws-search input{font-size:16px}.nx-ws-preview-layout{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.nx-ws-heading>div{min-width:0;width:100%}.nx-ws-heading .nx-ws-enquire{max-width:100%;min-height:44px}.nx-ws-toolbar :is(input,select){min-width:0;max-width:100%}.nx-ws-card-foot a{overflow-wrap:anywhere}.nx-ws-preview-layout{padding:10px}.nx-ws-preview-head{padding:10px}.nx-ws-preview-nav{padding:0 10px 10px;flex-wrap:wrap}}
