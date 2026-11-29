@@ -1035,6 +1035,25 @@ body.compact-flow #home .nx-hero-exhibit{box-sizing:border-box;min-width:0;width
 @media(hover:hover) and (prefers-reduced-motion:no-preference){#home .nx-exhibit-piece:hover,#home .nx-exhibit-piece:focus-visible{transform:rotate(0) translateY(-3px)}}
 @media(max-width:760px){body.compact-flow #home .editorial-grid{grid-template-columns:minmax(0,1fr)!important;gap:16px}body.compact-flow #home .nx-hero-exhibit{max-width:none;padding:10px;border-radius:13px}#home .nx-exhibit-top{font-size:9px;padding-bottom:9px}#home .nx-exhibit-canvas{aspect-ratio:1.4;border-radius:9px}#home .nx-exhibit-type{font-size:clamp(105px,35vw,190px)}#home .nx-exhibit-piece{width:84%;border-width:3px;transform:rotate(0)}#home .nx-exhibit-launch{width:36px;height:36px;right:-7px;bottom:-7px;font-size:19px;transform:none}#home .nx-exhibit-caption{padding:10px 2px;gap:7px}#home .nx-exhibit-caption>a{font-size:11px;min-height:44px;padding:8px 10px}#home .nx-exhibit-navigation a{font-size:10px;min-height:44px;padding:7px}}
 @media(prefers-reduced-motion:reduce){#home .nx-exhibit-piece{transition:none;transform:none}}
+
+/* Kinetic Aperture: four offset shutters reveal the existing local image.
+   Transform-only, one shot, no ongoing rendering loop or extra network resources. */
+#home .nx-exhibit-piece{transform:none;border-width:4px;width:86%;isolation:isolate}
+#home .nx-exhibit-piece img{transform:none}
+#home .nx-aperture{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-radius:3px;overflow:hidden;pointer-events:none;z-index:2}
+#home .nx-aperture-blade{display:block;min-width:0;height:100%;background:linear-gradient(160deg,#ae865f,#4c3326 72%);border-right:1px solid #f2d6ae7a;transform:translateY(0);animation:nx-aperture-up 850ms cubic-bezier(.22,.75,.22,1) both;animation-delay:calc(var(--blade,0)*65ms)}
+#home .nx-aperture-blade:nth-child(2){--blade:1;background:linear-gradient(160deg,#d0ad82,#775237);animation-name:nx-aperture-down}
+#home .nx-aperture-blade:nth-child(3){--blade:2;background:linear-gradient(160deg,#a77c56,#53382a)}
+#home .nx-aperture-blade:nth-child(4){--blade:3;background:linear-gradient(160deg,#d0ad82,#775237);animation-name:nx-aperture-down}
+@keyframes nx-aperture-up{0%{transform:translateY(0)}100%{transform:translateY(-102%)}}
+@keyframes nx-aperture-down{0%{transform:translateY(0)}100%{transform:translateY(102%)}}
+#home .nx-exhibit-launch{z-index:3;transform:none}
+#home .nx-exhibit-replay{min-height:34px;padding:5px 10px;display:inline-flex;align-items:center;border:1px solid #bba18a;border-radius:999px;background:#fffaf4;color:#593622!important;font:750 11px/1.2 "DM Sans",Arial,sans-serif;cursor:pointer;letter-spacing:0}
+#home .nx-exhibit-replay[hidden]{display:none!important}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){#home .nx-exhibit-piece:hover,#home .nx-exhibit-piece:focus-visible{transform:translateY(-3px) scale(1.018)}}
+@media(max-width:760px){#home .nx-exhibit-piece{width:85%;border-width:3px}#home .nx-exhibit-replay{min-height:44px}}
+@media(prefers-reduced-motion:reduce){#home .nx-aperture{display:none!important}#home .nx-exhibit-replay{display:none!important}#home .nx-exhibit-piece{transform:none!important;transition:none!important}}
+
 </style>
 </head>
 <body id="top" class="compact-flow">
@@ -1058,12 +1077,12 @@ body.compact-flow #home .nx-hero-exhibit{box-sizing:border-box;min-width:0;width
       <div class="hero-expertise" aria-label="Marketing services"><a href="/services/google-ads/">Google Ads</a><a href="/services/meta-ads/">Meta Ads</a><a href="/services/pinterest-marketing/">Pinterest</a><a href="/services/seo-keyword-research/">SEO Keywords</a><a href="/services/ai-content/">AI Content</a><a href="/services/video-editing/">UGC &amp; Video Editing</a></div><div class="hero-price"><span>Website development starting from</span><strong>₹4,999</strong><small>UGC videos from <strong class="nx-ugc-price">₹1,499/video</strong> · Digital marketing from ₹5,999/month. <a href="#pricing">View pricing ↗</a> · <a href="/blog/website-cost-india/">Website cost guide ↗</a></small></div>
       <div class="hero-actions"><a class="btn" href="#contact">Free project discussion <span aria-hidden="true">↗</span></a><a class="btn secondary" href="#work">Explore selected work <span aria-hidden="true">↓</span></a></div>
     </div>
-    <figure class="nx-hero-exhibit" aria-label="Featured interactive design by AJAYNXT">
-<div class="nx-exhibit-top"><span><i aria-hidden="true"></i> DESIGN IN MOTION</span><span>EXHIBIT 01 / 2026</span></div>
+    <figure class="nx-hero-exhibit" aria-label="Featured interactive design by AJAYNXT" data-nx-aperture>
+<div class="nx-exhibit-top"><span><i aria-hidden="true"></i> DESIGN IN MOTION</span><button type="button" class="nx-exhibit-replay" data-nx-replay hidden aria-label="Replay hero reveal">↻ Replay</button></div>
 <div class="nx-exhibit-canvas">
 <span class="nx-exhibit-type" aria-hidden="true">NXT.</span><span class="nx-exhibit-orbit" aria-hidden="true"></span><span class="nx-exhibit-orbit nx-exhibit-orbit-two" aria-hidden="true"></span>
-<a href="/spin-product.html" class="nx-exhibit-piece" data-track-id="hero_featured_okta"><img src="/assets/showcase-first-frames/spin-product.webp?v=3" alt="OKTA/9 interactive 360-degree product design concept" width="960" height="600" decoding="async" fetchpriority="high"><span class="nx-exhibit-launch" aria-hidden="true">↗</span></a>
-<span class="nx-exhibit-edition" aria-hidden="true">01 — INTERACTION STUDY</span></div>
+<a href="/spin-product.html" class="nx-exhibit-piece" data-track-id="hero_featured_okta"><img src="/assets/showcase-first-frames/spin-product.webp?v=3" alt="OKTA/9 interactive 360-degree product design concept" width="960" height="600" decoding="async" fetchpriority="high"><span class="nx-aperture" aria-hidden="true"><i class="nx-aperture-blade"></i><i class="nx-aperture-blade"></i><i class="nx-aperture-blade"></i><i class="nx-aperture-blade"></i></span><span class="nx-exhibit-launch" aria-hidden="true">↗</span></a>
+<span class="nx-exhibit-edition" aria-hidden="true">01 — KINETIC APERTURE</span></div>
 <figcaption class="nx-exhibit-caption"><div><span class="nx-exhibit-label">FEATURED DESIGN CONCEPT</span><strong>OKTA/9 — Product in motion.</strong></div><a href="/spin-product.html" data-track-id="hero_open_experience">Experience it ↗</a></figcaption>
 <div class="nx-exhibit-navigation" aria-label="Explore AJAYNXT work"><a href="/projects.html" data-track-id="hero_client_work">Real client work <span>↗</span></a><a href="/showcase.html" data-track-id="hero_uiux">UI/UX &amp; 3D <span>↗</span></a><a href="/#films" data-track-id="hero_motion">Motion &amp; films <span>↗</span></a></div>
 </figure>
@@ -1273,4 +1292,7 @@ if(!fine.matches)return;const items=[...document.querySelectorAll("#home .hero-a
 </script>
 <script src="/social-creative-loop.js?v=1" defer></script>
 <script>document.getElementById("reel-view-all").addEventListener("click",function(){const track=document.getElementById("reel-slider"),rail=track.closest("[data-nx-social-loop]"),toggle=rail.querySelector("[data-slide-toggle]"),expanded=this.getAttribute("aria-expanded")==="true";if(!expanded){this.dataset.resume=String(toggle.getAttribute("aria-pressed")==="false");if(this.dataset.resume==="true")toggle.click();track.scrollLeft=0;track.classList.add("reel-expanded");}else{track.classList.remove("reel-expanded");track.scrollLeft=0;if(this.dataset.resume==="true"&&toggle.getAttribute("aria-pressed")==="true")toggle.click();}this.setAttribute("aria-expanded",String(!expanded));this.textContent=expanded?"View all 14 reels":"Back to reel slider";});</script>
+<script>
+(()=>{"use strict";const root=document.querySelector("[data-nx-aperture]"),button=root?.querySelector("[data-nx-replay]");if(!root||!button||typeof Element.prototype.getAnimations!=="function")return;const reduced=matchMedia("(prefers-reduced-motion: reduce)");button.hidden=reduced.matches;button.addEventListener("click",()=>{if(reduced.matches)return;for(const blade of root.querySelectorAll(".nx-aperture-blade")){for(const animation of blade.getAnimations()){animation.cancel();animation.play()}}});reduced.addEventListener?.("change",()=>{button.hidden=reduced.matches})})();
+</script>
 </body></html>
