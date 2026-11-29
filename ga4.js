@@ -23,12 +23,15 @@ const campaign=()=>{
  return out;
 };
 const referrer=()=>{try{const u=new URL(document.referrer);return u.origin===location.origin?u.origin+safePath(u.pathname):u.origin;}catch{return "";}};
-const types=new Set(["whatsapp_click","phone_click","email_click","enquiry_handoff","showcase_prompt_request","navigation_click","portfolio_item_click","ui_click","section_view","scroll_depth"]);
+const socialHosts={instagram:["instagram.com"],facebook:["facebook.com","fb.com","fb.watch"],linkedin:["linkedin.com"],pinterest:["pinterest.com","pin.it"],youtube:["youtube.com","youtu.be"],threads:["threads.net","threads.com"],x:["x.com","twitter.com"],tiktok:["tiktok.com"],behance:["behance.net"],dribbble:["dribbble.com"]};
+const socialEvents=Object.keys(socialHosts).map(k=>k+"_click");
+function socialPlatform(host){const h=host.toLowerCase();return Object.keys(socialHosts).find(k=>socialHosts[k].some(d=>h===d||h.endsWith("."+d)))||"";}
+const types=new Set([...socialEvents,"whatsapp_click","phone_click","email_click","enquiry_handoff","showcase_prompt_request","navigation_click","portfolio_item_click","ui_click","section_view","scroll_depth"]);
 const contactMethods=new Set(["whatsapp","email","phone"]);
 const services=new Map([
  ["Website design & development","website_design"],["E-commerce website","ecommerce"],
  ["SEO / keyword research","seo"],["Digital marketing","digital_marketing"],
- ["Google Ads","google_ads"],["Meta Ads","meta_ads"],["Social media marketing","social_media"],
+ ["Google Ads","google_ads"],["Google Ads / PPC","google_ads"],["Meta Ads","meta_ads"],["Meta Ads / Facebook & Instagram","meta_ads"],["Pinterest marketing / Ads","pinterest_marketing"],["Social media marketing","social_media"],["Social media & video editing","social_video"],["UGC videos & Instagram reels","ugc"],["AI-assisted workflows","ai_workflows"],["White-label agency partnership","white_label"],
  ["AI workflows","ai_workflows"],["UGC video","ugc"],["Video editing","video_editing"],["Animation","animation"]
 ]);
 const visibleSections=new Set(),depths=new Set();
@@ -104,6 +107,7 @@ document.addEventListener("click",event=>{
  else if((u.hostname==="wa.me"&&u.pathname.replace(/\/$/,"")==="/919929562585")||(u.hostname==="api.whatsapp.com"&&u.searchParams.get("phone")==="919929562585"))emit("whatsapp_click",{...p,contact_method:"whatsapp"});
  else if(u.protocol==="tel:"&&u.pathname.replace(/[^0-9]/g,"").endsWith("9929562585"))emit("phone_click",{...p,contact_method:"phone"});
  else if(u.protocol==="mailto:"&&u.pathname.toLowerCase()==="ajayx3neha@gmail.com")emit("email_click",{...p,contact_method:"email"});
+ else if(socialPlatform(u.hostname)&&["http:","https:"].includes(u.protocol))emit(socialPlatform(u.hostname)+"_click",p);
  else if(el.closest("nav,header,.nx-mac-dock"))emit("navigation_click",p);
  else if(el.closest(".project-card,.design-card,.work-card,[data-project-item]"))emit("portfolio_item_click",p);
  else emit("ui_click",p);
