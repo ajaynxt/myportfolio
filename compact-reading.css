@@ -62,3 +62,19 @@ body.compact-reading{font-size:15px;line-height:1.6}
 .compact-reading .band h2{font-size:22px}
 .compact-reading .client-hero-figure img{max-height:32vh;object-fit:contain}
 }
+
+/* Accessible contrast: editorial and international pages */
+body.compact-reading{--ink:#30241d;--muted:#59483d;--accent:#69412b;--deep:#593622;--surface:#fffdf9}
+.compact-reading h1,.compact-reading h2,.compact-reading h3,.compact-reading h4{color:var(--ink)}
+.compact-reading .copy a:not(.btn),.compact-reading .related-services a:not(.btn),.compact-reading .faq a:not(.btn),.compact-reading .card a:not(.btn),.compact-reading .service-detail-grid a:not(.btn),.compact-reading main a:not(.btn){color:#69412b;text-decoration:underline;text-underline-offset:3px}
+.compact-reading a.btn:not(.alt),.compact-reading button.btn:not(.alt){background:#69412b!important;color:#fffdf9!important;border-color:#69412b!important;text-decoration:none;-webkit-text-fill-color:currentColor}
+.compact-reading a.btn:not(.alt):hover,.compact-reading button.btn:not(.alt):hover{background:#4b2d1c!important;color:#fffdf9!important}
+.compact-reading a.btn.alt,.compact-reading button.btn.alt{background:#fffdf9!important;color:#593622!important;border-color:#b79c85!important;text-decoration:none;-webkit-text-fill-color:currentColor}
+.compact-reading a.btn.alt:hover,.compact-reading button.btn.alt:hover{background:#efe1d2!important;color:#593622!important}
+.compact-reading .band{background:#39291f;color:#fffaf4}
+.compact-reading .band :is(h1,h2,h3,h4,strong,b,span,small){color:#fffaf4}
+.compact-reading .band :is(p,.copy,.muted,li){color:#f4e6d5}
+.compact-reading .band a:not(.btn){color:#f4d6a0;text-decoration:underline;text-underline-offset:3px}
+.compact-reading .band a.btn,.compact-reading .band button.btn{background:#fffaf4!important;color:#593622!important;border-color:#fffaf4!important}
+.compact-reading .band a.btn:hover,.compact-reading .band button.btn:hover{background:#f2dfc9!important;color:#593622!important}
+.compact-reading .band :focus-visible,.compact-reading .btn:focus-visible{outline:3px solid #e8b97f;outline-offset:3px}
