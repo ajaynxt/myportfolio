@@ -78,3 +78,30 @@ body.compact-reading{--ink:#30241d;--muted:#59483d;--accent:#69412b;--deep:#5936
 .compact-reading .band a.btn,.compact-reading .band button.btn{background:#fffaf4!important;color:#593622!important;border-color:#fffaf4!important}
 .compact-reading .band a.btn:hover,.compact-reading .band button.btn:hover{background:#f2dfc9!important;color:#593622!important}
 .compact-reading .band :focus-visible,.compact-reading .btn:focus-visible{outline:3px solid #e8b97f;outline-offset:3px}
+
+/* Market landing pages: navigable, visual portfolio and permanent readable contrast. */
+.compact-reading .nx-market-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.compact-reading .nx-market-brand{display:inline-flex;align-items:center;gap:9px;font-weight:800;color:#30241d;text-decoration:none}
+.compact-reading .nx-market-brand img{width:36px;height:36px;object-fit:contain}
+.compact-reading .nx-market-nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;font-size:13px;font-weight:700}
+.compact-reading .nx-market-nav a{display:inline-flex;align-items:center;min-height:40px;color:#593622;text-decoration:none}
+.compact-reading .nx-market-nav a:hover{text-decoration:underline}
+.compact-reading .nx-market-work{margin:18px 0 26px;padding:clamp(14px,3vw,25px);background:#fffaf4;border:1px solid #dfcdbb;border-radius:18px}
+.compact-reading .nx-market-work h2{margin:5px 0 8px}
+.compact-reading .nx-market-work>p{color:#59483d;margin:0 0 14px}
+.compact-reading .nx-market-work .nx-market-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0 18px}
+.compact-reading .nx-market-work a.nx-market-card{display:flex;flex-direction:column;overflow:hidden;border:1px solid #d6c1aa;border-radius:12px;background:#fffdf9;color:#30241d!important;text-decoration:none!important;box-shadow:0 3px 12px #69412b0c}
+.compact-reading .nx-market-card img{display:block;width:100%;aspect-ratio:16/10;height:auto;object-fit:contain;background:#eadfd1}
+.compact-reading .nx-market-card .nx-market-card-label{padding:10px 12px;display:block;line-height:1.45;color:#30241d!important}
+.compact-reading .nx-market-card small{display:block;font-size:11px;font-weight:700;color:#69412b!important;margin-top:4px}
+.compact-reading .nx-market-card:hover,.compact-reading .nx-market-card:focus-visible{border-color:#805333;box-shadow:0 6px 16px #69412b20}
+.compact-reading .nx-market-work .nx-market-kicker{font-size:11px;letter-spacing:.12em;font-weight:800;color:#69412b}
+.compact-reading .nx-market-work .actions{margin:12px 0 0}
+.compact-reading .nx-market-footer{border-top:1px solid #d6c1aa;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.compact-reading .nx-market-footer a{color:#593622;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:740px){.compact-reading .nx-market-work .nx-market-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.compact-reading .nx-market-nav{gap:2px 12px}}
+@media(max-width:400px){.compact-reading .nx-market-work .nx-market-grid{grid-template-columns:1fr}}
+/* Text on solid CTA is visible in normal, visited, focused and hover states. */
+.compact-reading a.btn:not(.alt):is(:link,:visited,:hover,:focus-visible,:active),.compact-reading button.btn:not(.alt){color:#fffdf9!important;-webkit-text-fill-color:#fffdf9!important}
+.compact-reading a.btn:not(.alt) :is(span,strong,small),.compact-reading button.btn:not(.alt) :is(span,strong,small){color:inherit!important;-webkit-text-fill-color:currentColor!important}
+.compact-reading a.btn.alt:is(:link,:visited,:hover,:focus-visible,:active),.compact-reading .band a.btn:is(:link,:visited,:hover,:focus-visible,:active),.compact-reading .band button.btn{color:#593622!important;-webkit-text-fill-color:#593622!important}
