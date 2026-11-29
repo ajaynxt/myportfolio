@@ -63,3 +63,11 @@ body.compact-flow #main>section[id],body.compact-flow #main{scroll-margin-top:17
 .nx-global-more-list .nx-global-social-link:hover{background:#efe1d2;border-color:#cdb196}
 @media(max-width:860px){.nx-global-more-list{left:auto;right:0;width:min(248px,calc(100vw - 24px));max-height:min(65dvh,480px)}body.compact-flow .nx-top-contact .nx-global-more-list{left:0;right:auto}}
 @media(max-width:390px){.nx-global-more-list{width:220px}body.compact-flow .nx-top-contact .nx-global-more-list{left:0;right:auto}}
+
+/* Direct navigation, no hidden More menu. */
+.nx-global-shell .nx-global-nav{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:thin}
+.nx-global-shell .nx-global-nav a{flex:0 0 auto}
+.nx-direct-links{display:flex;align-items:center;flex:1;gap:4px;min-width:0;overflow-x:auto;scrollbar-width:thin}
+.nx-direct-links a{display:inline-flex;align-items:center;min-height:40px;padding:6px 10px;white-space:nowrap;border-radius:7px;font-size:12px;flex:none}
+.nx-direct-links a:hover,.nx-direct-links a:focus-visible{background:#efe1d2;color:#69412b}
+@media(max-width:860px){body.compact-flow .nx-top-contact .nx-global-shell{grid-template-columns:minmax(0,1fr);gap:2px;min-height:0}body.compact-flow .nx-top-contact .nx-direct-links{grid-row:2;grid-column:1;max-width:100%}.nx-direct-links a{min-height:34px;padding:5px 8px;font-size:11px}.nx-global-nav{justify-content:flex-start}}
