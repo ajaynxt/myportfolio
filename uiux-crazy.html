@@ -158,6 +158,60 @@ radial-gradient(ellipse at center,transparent 35%,rgba(4,5,8,.5) 100%)}
 @media(max-width:720px){.camera-shell{inset:6px;border-radius:18px}.camera-top{padding:0 10px}.camera-brand span{display:none}.camera-bottom{grid-template-columns:1fr}.cam-actions{justify-content:space-between}.camera-stage{min-height:62vh}.film-thumb{width:74px}.hud-right{display:none}.edit-view{padding:8px}}
 @media(prefers-reduced-motion:reduce){.rec-dot,.playhead{animation:none}.camera-view img,.film-thumb{transition:none}}
 
+
+/* Industry worlds: transport / marketing / civil / software */
+.industry-worlds{padding:120px 0}
+.world-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.world{position:relative;min-height:520px;border:1px solid var(--line);border-radius:30px;overflow:hidden;background:#0b0d12;isolation:isolate}
+.world-label{position:absolute;left:18px;top:18px;z-index:5;font:800 10px/1.2 ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;padding:8px 10px;border:1px solid rgba(255,255,255,.15);border-radius:999px;background:#05070aa8;backdrop-filter:blur(12px)}
+.world h3{position:absolute;z-index:5;left:22px;bottom:20px;margin:0;font-size:clamp(30px,4vw,58px);line-height:.94;letter-spacing:-.045em;max-width:80%}
+.world p{position:absolute;z-index:5;right:20px;bottom:22px;margin:0;max-width:230px;color:#c3c6cf;font-size:12px}
+
+/* transport */
+.transport-world{background:linear-gradient(180deg,#091019,#06080c)}
+.road{position:absolute;left:50%;bottom:-6%;width:68%;height:118%;transform:translateX(-50%) perspective(700px) rotateX(66deg);transform-origin:50% 100%;background:linear-gradient(90deg,#202632 0 8%,#10151d 8% 46%,#1b212b 46% 54%,#10151d 54% 92%,#202632 92%);box-shadow:0 -30px 90px #0c72ff14 inset}
+.road:before{content:"";position:absolute;left:50%;top:0;width:4px;height:100%;transform:translateX(-50%);background:repeating-linear-gradient(180deg,#f8f8f8 0 30px,transparent 30px 60px);animation:roadDash 1.8s linear infinite}
+@keyframes roadDash{to{background-position-y:60px}}
+.truck{position:absolute;width:140px;height:62px;left:18%;top:34%;animation:truckMove 7s ease-in-out infinite}
+.truck-cabin{position:absolute;right:0;bottom:10px;width:48px;height:38px;background:#4f7cff;border-radius:8px 10px 4px 4px}.truck-box{position:absolute;left:0;bottom:10px;width:88px;height:46px;background:linear-gradient(145deg,#d8dde8,#8d97a9);border-radius:6px}.truck:before,.truck:after{content:"";position:absolute;bottom:0;width:22px;height:22px;border-radius:50%;background:#050608;border:5px solid #353c48}.truck:before{left:20px}.truck:after{right:15px}
+@keyframes truckMove{0%,100%{transform:translate3d(-20px,10px,0) scale(.9)}50%{transform:translate3d(190px,-95px,0) scale(1.05)}}
+.route-map{position:absolute;inset:0;background-image:radial-gradient(circle at 20% 20%,#4f7cff22 0 2px,transparent 3px),linear-gradient(#ffffff06 1px,transparent 1px),linear-gradient(90deg,#ffffff06 1px,transparent 1px);background-size:auto,42px 42px,42px 42px;opacity:.8}
+.route-line{position:absolute;left:14%;right:15%;top:23%;height:220px}
+.route-line svg{width:100%;height:100%}.route-line path{fill:none;stroke:#63a5ff;stroke-width:3;stroke-dasharray:12 10;animation:routeFlow 3s linear infinite}
+@keyframes routeFlow{to{stroke-dashoffset:-44}}
+.pin{position:absolute;width:12px;height:12px;border-radius:50%;background:#c8ff56;box-shadow:0 0 18px #c8ff56}.pin.a{left:22%;top:31%}.pin.b{right:18%;top:48%}.pin.c{left:48%;top:18%}
+
+/* marketing */
+.marketing-world{background:radial-gradient(circle at 80% 20%,#8b7cff33,transparent 30%),linear-gradient(145deg,#100c18,#090b10)}
+.ad-orbit{position:absolute;left:50%;top:43%;width:250px;height:250px;transform:translate(-50%,-50%);border:1px solid #ffffff1a;border-radius:50%;animation:ring 12s linear infinite}.ad-orbit:nth-of-type(2){width:370px;height:370px;animation-direction:reverse;animation-duration:18s}
+.ad-node{position:absolute;width:74px;height:74px;border-radius:20px;border:1px solid #ffffff18;background:#141722;display:grid;place-items:center;font-weight:900;font-size:11px;box-shadow:0 18px 40px #0005}.ad-node.meta{left:17%;top:20%;background:linear-gradient(145deg,#2165ff,#6e4eff)}.ad-node.google{right:16%;top:23%;background:linear-gradient(145deg,#f8f8f8,#d9dde5);color:#111}.ad-node.seo{left:25%;top:55%;background:linear-gradient(145deg,#c8ff56,#77c942);color:#0b0d12}.ad-node.video{right:22%;top:57%;background:linear-gradient(145deg,#ff5e3a,#ff8a3d)}
+.funnel{position:absolute;left:50%;top:42%;width:150px;height:170px;transform:translate(-50%,-50%);clip-path:polygon(0 0,100% 0,68% 52%,58% 52%,58% 100%,42% 100%,42% 52%,32% 52%);background:linear-gradient(180deg,#ffffff18,#8b7cff55);animation:funnelPulse 3s ease-in-out infinite}
+@keyframes funnelPulse{50%{filter:brightness(1.45);transform:translate(-50%,-50%) scale(1.05)}}
+.metric-float{position:absolute;right:8%;top:8%;padding:10px 12px;border-radius:14px;background:#0a0b10cc;border:1px solid #ffffff15;font-size:11px;animation:metricBob 4s ease-in-out infinite}.metric-float b{display:block;font-size:22px;color:#c8ff56}@keyframes metricBob{50%{transform:translateY(-10px)}}
+
+/* civil */
+.civil-world{background:linear-gradient(180deg,#11161e,#080a0f)}
+.blueprint{position:absolute;inset:0;background-color:#0d1a2a;background-image:linear-gradient(#4f7cff18 1px,transparent 1px),linear-gradient(90deg,#4f7cff18 1px,transparent 1px);background-size:28px 28px;mask-image:linear-gradient(to bottom,#000,transparent 90%)}
+.building{position:absolute;left:50%;bottom:19%;width:280px;height:260px;transform:translateX(-50%);display:flex;align-items:flex-end;gap:10px}
+.tower{position:relative;width:62px;background:linear-gradient(180deg,#9ca8b8,#4f5661);border:1px solid #ffffff18;animation:buildRise 5s ease-in-out infinite alternate;transform-origin:bottom}.tower:nth-child(2){height:220px;animation-delay:-1.3s}.tower:nth-child(1){height:160px}.tower:nth-child(3){height:195px;animation-delay:-2.4s}.tower:nth-child(4){height:130px;animation-delay:-3.2s}
+.tower:before{content:"";position:absolute;inset:12px;background:repeating-linear-gradient(180deg,#bde6ff66 0 8px,transparent 8px 20px)}
+@keyframes buildRise{0%{transform:scaleY(.72);filter:brightness(.75)}100%{transform:scaleY(1);filter:brightness(1.05)}}
+.crane{position:absolute;left:14%;top:14%;width:240px;height:260px;border-left:4px solid #ffc857}.crane:before{content:"";position:absolute;left:-2px;top:0;width:210px;height:4px;background:#ffc857;transform-origin:left;animation:craneSwing 6s ease-in-out infinite}.crane:after{content:"";position:absolute;left:120px;top:0;width:2px;height:110px;background:#ffc85780}
+@keyframes craneSwing{50%{transform:rotate(8deg)}}
+.scanline{position:absolute;left:0;right:0;top:0;height:2px;background:#4f7cff;box-shadow:0 0 16px #4f7cff;animation:civilScan 4s linear infinite}@keyframes civilScan{to{top:100%}}
+
+/* software */
+.software-world{background:radial-gradient(circle at 30% 20%,#4f7cff22,transparent 30%),linear-gradient(145deg,#080b12,#07080b)}
+.code-window{position:absolute;left:8%;right:8%;top:11%;bottom:19%;border:1px solid #ffffff14;border-radius:20px;background:#0b0e15;overflow:hidden;box-shadow:0 30px 70px #0006}
+.code-top{height:36px;border-bottom:1px solid #ffffff10;display:flex;align-items:center;gap:6px;padding:0 12px}.code-top i{width:8px;height:8px;border-radius:50%;background:#ffffff2b}
+.code-lines{padding:16px;font:11px/1.8 ui-monospace,SFMono-Regular,Menlo,monospace;color:#aeb6c6}.code-lines span{display:block;white-space:nowrap;overflow:hidden;width:0;animation:typeLine 6s steps(42,end) infinite}.code-lines span:nth-child(2){animation-delay:.6s;color:#c8ff56}.code-lines span:nth-child(3){animation-delay:1.2s;color:#8b7cff}.code-lines span:nth-child(4){animation-delay:1.8s;color:#ff8a67}.code-lines span:nth-child(5){animation-delay:2.4s;color:#86d5ff}
+@keyframes typeLine{0%,10%{width:0}40%,80%{width:100%}100%{width:0}}
+.software-chip{position:absolute;width:92px;height:92px;border-radius:24px;border:1px solid #ffffff16;background:#121722;display:grid;place-items:center;font-weight:900;box-shadow:0 24px 60px #0005;animation:chipFloat 6s ease-in-out infinite}.software-chip.a{right:8%;top:14%}.software-chip.b{left:7%;bottom:11%;animation-delay:-2s}.software-chip.c{right:12%;bottom:9%;animation-delay:-4s}@keyframes chipFloat{50%{transform:translateY(-12px) rotate(4deg)}}
+.data-stream{position:absolute;left:50%;top:50%;width:1px;height:70%;background:linear-gradient(180deg,transparent,#4f7cff,#c8ff56,transparent);transform:translate(-50%,-50%);box-shadow:0 0 18px #4f7cff;animation:dataPulse 2.4s ease-in-out infinite}@keyframes dataPulse{50%{opacity:.25;height:45%}}
+
+@media(max-width:900px){.world-grid{grid-template-columns:1fr}.world{min-height:460px}.world p{display:none}}
+@media(prefers-reduced-motion:reduce){.truck,.route-line path,.ad-orbit,.funnel,.metric-float,.tower,.crane:before,.scanline,.code-lines span,.software-chip,.data-stream{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -205,6 +259,11 @@ radial-gradient(ellipse at center,transparent 35%,rgba(4,5,8,.5) 100%)}
 <article class="mix-card mix-b reveal"><span class="mix-sub">infinite cards</span><div class="infinite-row"><span>WEB DESIGN</span><span>UI / UX</span><span>MOTION</span><span>3D WEB</span><span>AI</span><span>WEB DESIGN</span><span>UI / UX</span><span>MOTION</span><span>3D WEB</span><span>AI</span></div><h3 class="mix-title">Infinite motion rail.</h3></article>
 <article class="mix-card mix-c reveal" id="mix-grid"><span class="mix-sub">reactive grid</span><div class="grid-field"></div><div class="grid-glow"></div><h3 class="mix-title">Cursor grid field.</h3></article>
 <article class="mix-card mix-d reveal"><span class="mix-sub">magnetic CTA</span><div class="magnetic-wrap"><div class="magnetic-orbit"></div><a class="magnetic-btn" id="magnetic-btn" href="/showcase.html">EXPLORE UI ↗</a></div><h3 class="mix-title">Magnetic interaction.</h3></article>
+</div></div></section><section class="industry-worlds"><div class="wrap"><div class="head reveal"><div><div class="section-kicker">12 / industry motion worlds</div><h2 class="big-title">Different industries.<br>Different motion language.</h2></div><p>Transport, digital marketing, civil engineering and software each get their own visual system instead of one repeated template.</p></div><div class="world-grid">
+<article class="world transport-world reveal"><span class="world-label">Transport / logistics</span><div class="route-map"></div><div class="route-line"><svg viewBox="0 0 700 220"><path d="M20 170 C160 20 290 210 430 70 S620 60 680 140"/></svg></div><i class="pin a"></i><i class="pin b"></i><i class="pin c"></i><div class="road"></div><div class="truck"><div class="truck-box"></div><div class="truck-cabin"></div></div><h3>Routes that feel alive.</h3><p>Live movement, route tracing, logistics telemetry and fleet motion.</p></article>
+<article class="world marketing-world reveal"><span class="world-label">Digital marketing agency</span><div class="ad-orbit"></div><div class="ad-orbit"></div><div class="funnel"></div><div class="ad-node meta">META</div><div class="ad-node google">GOOGLE</div><div class="ad-node seo">SEO</div><div class="ad-node video">VIDEO</div><div class="metric-float"><b>+184%</b>campaign lift</div><h3>Campaigns in orbit.</h3><p>Ads, SEO, content and video flowing into one animated conversion system.</p></article>
+<article class="world civil-world reveal"><span class="world-label">Civil engineering</span><div class="blueprint"></div><div class="crane"></div><div class="building"><div class="tower"></div><div class="tower"></div><div class="tower"></div><div class="tower"></div></div><div class="scanline"></div><h3>Blueprint to structure.</h3><p>Animated plans, crane motion, construction progress and technical scan lines.</p></article>
+<article class="world software-world reveal"><span class="world-label">Software / SaaS</span><div class="code-window"><div class="code-top"><i></i><i></i><i></i></div><div class="code-lines"><span>const product = buildExperience();</span><span>analytics.track('growth');</span><span>interface.mount({ motion: true });</span><span>deploy({ region: 'global' });</span><span>return scale(product);</span></div></div><div class="data-stream"></div><div class="software-chip a">API</div><div class="software-chip b">AI</div><div class="software-chip c">SaaS</div><h3>Software that moves.</h3><p>Code, data, AI and product UI presented as a living system.</p></article>
 </div></div></section><section class="footer-big"><div class="wrap reveal"><div class="section-kicker">AJAYNXT / motion portfolio</div><h2>MAKE THE<br>INTERFACE<br>FEEL ALIVE.</h2><div class="footer-links"><a class="pill" href="/showcase.html">Explore full showcase ↗</a><a class="pill" href="/">Back to AJAYNXT ↗</a><a class="pill" href="https://wa.me/919929562585?text=Hi%20AJAYNXT%2C%20I%20saw%20the%20Crazy%20UI%2FUX%20Motion%20Lab%20and%20want%20something%20similar." target="_blank" rel="noopener">Start a project ↗</a></div></div></section>
 </main><script>
 (()=>{const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
