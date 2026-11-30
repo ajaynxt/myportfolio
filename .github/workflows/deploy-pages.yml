@@ -48,7 +48,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: ajaynxt/Explore-Crazy-Design
-          ref: 32eaefa7a2e56e28f72e38a7e80718b8e7977ba8
+          ref: 1a1aedd6750f5d04325b71a6325a3190683c1740
           path: _crazy_source
           persist-credentials: false
 
