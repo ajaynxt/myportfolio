@@ -81,6 +81,27 @@ linear-gradient(160deg,#171b29,#0c0e14);padding:18px;overflow:hidden}
 @media(max-width:960px){.browser-scene,.device-scene{grid-column:span 12}.dashboard{grid-template-columns:1fr}.cards-3d{grid-template-columns:1fr}.sticky-wrap{height:auto}.sticky-stage{position:relative;height:auto;padding:40px 0}.horizontal-track{width:auto;display:grid;grid-template-columns:1fr;padding:0 12px}.h-card{width:100%;height:420px}.h-card iframe{transform:translate(-50%,-50%) scale(.46)}}
 @media(max-width:600px){.section{padding:78px 0}.browser-scene,.device-scene{min-height:430px}.browser-shell{inset:16px}.h-card{height:340px}.h-card iframe{transform:translate(-50%,-50%) scale(.38)}.metric-row{grid-template-columns:1fr}.dash-main,.dash-side{min-height:auto}.poster-canvas{height:62vh}.phone{width:52%}}
 
+
+/* Topography field — adapted for static AJAYNXT site */
+.topo-wrap{padding:110px 0;position:relative}
+.topo-head{display:flex;justify-content:space-between;gap:28px;align-items:end;margin-bottom:26px}
+.topo-head h2{font-size:clamp(46px,7vw,104px);line-height:.9;letter-spacing:-.055em;margin:8px 0 0}
+.topo-shell{height:min(72vh,680px);min-height:480px;position:relative;border:1px solid var(--line);border-radius:34px;overflow:hidden;background:
+radial-gradient(circle at 50% 90%,rgba(79,124,255,.16),transparent 38%),
+linear-gradient(180deg,#090b13,#06070b 80%);box-shadow:inset 0 0 80px rgba(79,124,255,.05)}
+#topography-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.topo-vignette{position:absolute;inset:0;pointer-events:none;background:
+linear-gradient(180deg,rgba(6,7,11,.05),rgba(6,7,11,.3) 75%,rgba(6,7,11,.8)),
+radial-gradient(ellipse at center,transparent 35%,rgba(4,5,8,.5) 100%)}
+.topo-copy{position:absolute;z-index:3;left:clamp(20px,4vw,56px);right:clamp(20px,4vw,56px);bottom:clamp(20px,4vw,46px);display:flex;justify-content:space-between;align-items:end;gap:20px}
+.topo-copy h3{font-size:clamp(34px,6vw,80px);line-height:.88;letter-spacing:-.05em;margin:0;max-width:760px}
+.topo-copy p{max-width:360px;color:#c0c6d6;margin:0;font-size:13px}
+.topo-chip{position:absolute;z-index:3;top:18px;left:18px;border:1px solid rgba(255,255,255,.16);background:rgba(5,7,12,.46);backdrop-filter:blur(12px);padding:8px 11px;border-radius:999px;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.topo-shell.is-lifted{transform:translateY(-6px) scale(1.004);box-shadow:0 30px 90px rgba(37,79,190,.18),inset 0 0 100px rgba(79,124,255,.08)}
+.topo-shell{transition:transform .5s var(--ease),box-shadow .5s ease}
+@media(max-width:760px){.topo-wrap{padding:78px 0}.topo-head{display:block}.topo-head p{margin-top:14px}.topo-shell{min-height:430px;height:62vh}.topo-copy{display:block}.topo-copy p{margin-top:12px}.topo-copy h3{font-size:clamp(34px,12vw,58px)}}
+@media(prefers-reduced-motion:reduce){.topo-shell{transition:none}}
+
 </style>
 </head>
 <body>
@@ -123,7 +144,7 @@ linear-gradient(160deg,#171b29,#0c0e14);padding:18px;overflow:hidden}
 
 <section class="section"><div class="wrap"><div class="head reveal"><div><div class="section-kicker">09 / second live scene</div><h2 class="big-title">One page.<br>Many worlds.</h2></div><p>This final live scene uses another real AJAYNXT experience to keep the page from feeling like repeated decorative effects.</p></div><div class="browser-scene reveal" style="grid-column:auto;min-height:680px"><div class="browser-shell" style="inset:26px"><div class="browser-head"><i></i><i></i><i></i><span style="margin-left:8px;font-size:11px;color:var(--muted)">embers-foundry.html</span></div><iframe class="browser-frame" src="/embers-foundry.html" title="Embers Foundry live preview" loading="lazy"></iframe><div class="browser-overlay"></div></div></div></div></section>
 
-<section class="footer-big"><div class="wrap reveal"><div class="section-kicker">AJAYNXT / motion portfolio</div><h2>MAKE THE<br>INTERFACE<br>FEEL ALIVE.</h2><div class="footer-links"><a class="pill" href="/showcase.html">Explore full showcase ↗</a><a class="pill" href="/">Back to AJAYNXT ↗</a><a class="pill" href="https://wa.me/919929562585?text=Hi%20AJAYNXT%2C%20I%20saw%20the%20Crazy%20UI%2FUX%20Motion%20Lab%20and%20want%20something%20similar." target="_blank" rel="noopener">Start a project ↗</a></div></div></section>
+<section class="topo-wrap"><div class="wrap"><div class="topo-head reveal"><div><div class="section-kicker">10 / topographic motion field</div><h2>Contours.<br>In motion.</h2></div><p class="muted">22 layered elevation lines move forward through a tilted depth field with blue glow, fog and interactive lift.</p></div><div class="topo-shell reveal" id="topo-shell"><canvas id="topography-canvas" aria-label="Animated topographic line field"></canvas><div class="topo-vignette"></div><div class="topo-chip">Topography / interactive</div><div class="topo-copy"><h3>Depth drawn<br>with lines.</h3><p>Hover lifts the terrain. Click sends a pulse through the contour field. Motion stays subtle enough to keep the UI readable.</p></div></div></div></section><section class="footer-big"><div class="wrap reveal"><div class="section-kicker">AJAYNXT / motion portfolio</div><h2>MAKE THE<br>INTERFACE<br>FEEL ALIVE.</h2><div class="footer-links"><a class="pill" href="/showcase.html">Explore full showcase ↗</a><a class="pill" href="/">Back to AJAYNXT ↗</a><a class="pill" href="https://wa.me/919929562585?text=Hi%20AJAYNXT%2C%20I%20saw%20the%20Crazy%20UI%2FUX%20Motion%20Lab%20and%20want%20something%20similar." target="_blank" rel="noopener">Start a project ↗</a></div></div></section>
 </main><script>
 (()=>{const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const hero=document.getElementById("hero-card"),field=document.getElementById("cursor-field");
@@ -135,6 +156,46 @@ document.querySelectorAll(".panel,.card3").forEach(p=>p.addEventListener("pointe
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add("in")}),{threshold:.12});document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
 const sticky=document.getElementById("scroll-gallery"),track=document.getElementById("horizontal-track");
 function onScroll(){if(!reduce&&sticky&&track&&innerWidth>960){const r=sticky.getBoundingClientRect(),max=sticky.offsetHeight-innerHeight,p=Math.max(0,Math.min(1,-r.top/max)),travel=Math.max(0,track.scrollWidth-innerWidth+innerWidth*.12);track.style.transform="translate3d("+(-travel*p)+"px,0,0)"}document.querySelectorAll(".poster-word").forEach(w=>{const s=Number(w.dataset.speed||0),r=w.closest(".poster-canvas").getBoundingClientRect(),p=(innerHeight-r.top)/(innerHeight+r.height);w.style.transform="translate3d("+(p*innerWidth*s)+"px,0,0)"})}
+
+const topo=document.getElementById("topography-canvas"),topoShell=document.getElementById("topo-shell");
+if(topo&&topoShell){
+  const ctx=topo.getContext("2d"),dpr=Math.min(2,window.devicePixelRatio||1);
+  let w=0,h=0,t=0,hover=0,pulse=0,mouseX=.5,mouseY=.5,rafTopo=0;
+  const lineCount=22,color=[79,124,255],tilt=32*Math.PI/180,speed=.25,elevation=1,glow=.6,fog=.35;
+  function resizeTopo(){const r=topoShell.getBoundingClientRect();w=Math.max(1,Math.floor(r.width));h=Math.max(1,Math.floor(r.height));topo.width=Math.floor(w*dpr);topo.height=Math.floor(h*dpr);topo.style.width=w+"px";topo.style.height=h+"px";ctx.setTransform(dpr,0,0,dpr,0,0)}
+  function noise(x,z,time){return Math.sin(x*.013+time*.7)*18+Math.sin(z*.021-time*.45)*14+Math.sin((x+z)*.009+time*.25)*11}
+  function drawTopo(){
+    ctx.clearRect(0,0,w,h);t+=.0065*speed*4;
+    const horizon=h*.22,depth=h*.95,spread=w*1.2;
+    ctx.save();ctx.translate(w/2,h*.04);ctx.rotate(-tilt*.05);ctx.translate(-w/2,-h*.04);
+    for(let i=0;i<lineCount;i++){
+      const q=i/(lineCount-1),z=(q+t*.08)%1,zz=z*z;
+      const y=horizon+zz*depth;
+      const alpha=(.16+(1-z)*.52)*(1-fog*z*.65);
+      const lw=1.2*(.55+(1-z)*.9);
+      ctx.beginPath();
+      for(let x=-80;x<=w+80;x+=8){
+        const nx=(x-w/2)/spread;
+        const ridge=noise(x,z*900,t)*elevation;
+        const centerLift=Math.exp(-Math.pow(nx*2.5,2))*32;
+        const hoverLift=hover*Math.exp(-Math.pow((x/w-mouseX)*5,2))*26*(1-z);
+        const pulseWave=pulse*Math.sin((x/w)*18-z*16+t*8)*12*(1-z);
+        const yy=y-ridge*(.25+.75*(1-z))-centerLift-hoverLift-pulseWave;
+        if(x===-80)ctx.moveTo(x,yy);else ctx.lineTo(x,yy);
+      }
+      ctx.strokeStyle=`rgba(${color[0]},${color[1]},${color[2]},${alpha})`;
+      ctx.lineWidth=lw;ctx.shadowColor=`rgba(${color[0]},${color[1]},${color[2]},${glow*.7})`;ctx.shadowBlur=8*glow*(1-z+.2);ctx.stroke();
+    }
+    ctx.restore();
+    if(pulse>0)pulse*=.955;
+    rafTopo=requestAnimationFrame(drawTopo)
+  }
+  topoShell.addEventListener("pointermove",e=>{const r=topoShell.getBoundingClientRect();mouseX=(e.clientX-r.left)/r.width;mouseY=(e.clientY-r.top)/r.height;hover+=(1-hover)*.22;topoShell.classList.add("is-lifted")});
+  topoShell.addEventListener("pointerleave",()=>{hover=0;topoShell.classList.remove("is-lifted")});
+  topoShell.addEventListener("click",()=>{pulse=1});
+  new ResizeObserver(resizeTopo).observe(topoShell);resizeTopo();
+  if(!reduce)drawTopo();else{t=.4;drawTopo();cancelAnimationFrame(rafTopo)}
+}
 addEventListener("scroll",onScroll,{passive:true});addEventListener("resize",onScroll,{passive:true});onScroll();
 })();
 </script>
