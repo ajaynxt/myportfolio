@@ -346,5 +346,11 @@
     "captureVersion": 3,
     "score": 7.09,
     "capturedAtMs": 11500
+  },
+  "viktor-motion": {
+    "path": "/assets/showcase-first-frames/viktor-motion.webp",
+    "captureVersion": 3,
+    "score": 11.8,
+    "capturedAtMs": 15500
   }
 }
