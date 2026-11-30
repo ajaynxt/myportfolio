@@ -304,5 +304,29 @@
     "captureVersion": 3,
     "score": 7.08,
     "capturedAtMs": 15500
+  },
+  "wild": {
+    "path": "/assets/showcase-first-frames/wild.webp",
+    "captureVersion": 3,
+    "score": 6.36,
+    "capturedAtMs": 15500
+  },
+  "butterly": {
+    "path": "/assets/showcase-first-frames/butterly.webp",
+    "captureVersion": 3,
+    "score": 10.48,
+    "capturedAtMs": 15500
+  },
+  "record-wall": {
+    "path": "/assets/showcase-first-frames/record-wall.webp",
+    "captureVersion": 3,
+    "score": 10.59,
+    "capturedAtMs": 15500
+  },
+  "zestwell": {
+    "path": "/assets/showcase-first-frames/zestwell.webp",
+    "captureVersion": 3,
+    "score": 8.47,
+    "capturedAtMs": 15500
   }
 }
