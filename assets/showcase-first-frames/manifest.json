@@ -328,5 +328,23 @@
     "captureVersion": 3,
     "score": 8.47,
     "capturedAtMs": 15500
+  },
+  "tidewell": {
+    "path": "/assets/showcase-first-frames/tidewell.webp",
+    "captureVersion": 3,
+    "score": 6.25,
+    "capturedAtMs": 15500
+  },
+  "vinyl": {
+    "path": "/assets/showcase-first-frames/vinyl.webp",
+    "captureVersion": 3,
+    "score": 10.8,
+    "capturedAtMs": 15500
+  },
+  "viktor-oddy": {
+    "path": "/assets/showcase-first-frames/viktor-oddy.webp",
+    "captureVersion": 3,
+    "score": 7.09,
+    "capturedAtMs": 11500
   }
 }
