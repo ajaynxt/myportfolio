@@ -127,6 +127,37 @@ radial-gradient(ellipse at center,transparent 35%,rgba(4,5,8,.5) 100%)}
 .grid-glow{position:absolute;width:160px;height:160px;border-radius:50%;background:#4f7cff33;filter:blur(20px);left:var(--gx,50%);top:var(--gy,50%);transform:translate(-50%,-50%);transition:left .12s linear,top .12s linear}
 .magnetic-wrap{position:absolute;inset:0;display:grid;place-items:center}.magnetic-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;width:170px;height:58px;border-radius:999px;background:#f7f7f2;color:#08090d;font-weight:850;transition:transform .18s ease}.magnetic-orbit{position:absolute;width:230px;height:230px;border:1px solid #ffffff1c;border-radius:50%;animation:ring 9s linear infinite}.magnetic-orbit:before{content:"";position:absolute;left:50%;top:-5px;width:10px;height:10px;border-radius:50%;background:var(--lime);box-shadow:0 0 22px var(--lime)}
 @media(max-width:900px){.mix-a,.mix-b,.mix-c,.mix-d{grid-column:span 12}}
+
+/* AJAYNXT Camera + Edit Lab popup */
+.camera-fab{position:fixed;right:18px;bottom:18px;z-index:80;display:flex;align-items:center;gap:10px;border:1px solid rgba(255,255,255,.2);background:rgba(8,9,13,.78);color:#fff;padding:10px 14px;border-radius:999px;backdrop-filter:blur(18px);box-shadow:0 16px 50px rgba(0,0,0,.35);cursor:pointer;font-weight:800;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.camera-fab .rec-dot{width:9px;height:9px;border-radius:50%;background:#ff4c45;box-shadow:0 0 16px #ff4c45;animation:recBlink 1.15s steps(1) infinite}
+@keyframes recBlink{50%{opacity:.3}}
+.camera-modal{position:fixed;inset:0;z-index:100;border:0;padding:0;background:rgba(2,3,6,.82);backdrop-filter:blur(16px);color:#fff;width:100%;height:100%}
+.camera-modal::backdrop{background:rgba(2,3,6,.78);backdrop-filter:blur(12px)}
+.camera-shell{position:absolute;inset:clamp(10px,2vw,24px);border:1px solid rgba(255,255,255,.15);border-radius:28px;background:#07080c;overflow:hidden;display:grid;grid-template-rows:auto 1fr auto}
+.camera-top{height:58px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 18px;border-bottom:1px solid rgba(255,255,255,.12);background:#0a0b10}
+.camera-brand{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:850;letter-spacing:.08em}.camera-brand b{color:#ff514b}.camera-tabs{display:flex;gap:7px}.camera-tab{border:1px solid rgba(255,255,255,.15);background:#ffffff08;color:#fff;padding:8px 12px;border-radius:999px;cursor:pointer;font-size:11px;font-weight:800}.camera-tab.active{background:#fff;color:#090a0e}
+.camera-close{border:1px solid rgba(255,255,255,.15);background:#ffffff08;color:#fff;width:38px;height:38px;border-radius:50%;cursor:pointer;font-size:18px}
+.camera-stage{position:relative;min-height:0;overflow:hidden;background:#030407}
+.camera-view{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden}
+.camera-view img{width:100%;height:100%;object-fit:cover;filter:saturate(.92) contrast(1.06);transform:scale(1.02);transition:filter .5s,transform .7s var(--ease)}
+.camera-view.is-grade img{filter:saturate(1.38) contrast(1.16) brightness(.92) hue-rotate(-5deg);transform:scale(1.045)}
+.camera-vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 38%,rgba(0,0,0,.48) 100%)}
+.camera-grid{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(to right,transparent 33.15%,rgba(255,255,255,.22) 33.3%,transparent 33.45%,transparent 66.45%,rgba(255,255,255,.22) 66.6%,transparent 66.75%),linear-gradient(to bottom,transparent 33.15%,rgba(255,255,255,.22) 33.3%,transparent 33.45%,transparent 66.45%,rgba(255,255,255,.22) 66.6%,transparent 66.75%);opacity:.4}
+.focus-box{position:absolute;left:50%;top:50%;width:110px;height:78px;transform:translate(-50%,-50%);border:1px solid #b8ff4f;box-shadow:0 0 22px rgba(184,255,79,.18);pointer-events:none}.focus-box:before,.focus-box:after{content:"";position:absolute;background:#b8ff4f}.focus-box:before{width:10px;height:1px;left:50%;top:50%;transform:translate(-50%,-50%)}.focus-box:after{width:1px;height:10px;left:50%;top:50%;transform:translate(-50%,-50%)}
+.cam-hud{position:absolute;inset:18px;pointer-events:none;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10px;letter-spacing:.06em}.hud-left,.hud-right{position:absolute;top:0;display:grid;gap:6px}.hud-left{left:0}.hud-right{right:0;text-align:right}.hud-bottom{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:end}.hud-pill{display:inline-flex;align-items:center;gap:6px;background:#06070bb8;border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:6px 9px}
+.flash{position:absolute;inset:0;background:white;opacity:0;pointer-events:none}.flash.fire{animation:flashFire .45s ease-out}@keyframes flashFire{0%{opacity:.95}100%{opacity:0}}
+.camera-bottom{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:12px;border-top:1px solid rgba(255,255,255,.12);background:#0a0b10}
+.filmstrip{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}.film-thumb{width:92px;aspect-ratio:16/10;flex:none;border:1px solid rgba(255,255,255,.12);padding:0;background:#111;cursor:pointer;border-radius:10px;overflow:hidden;opacity:.58;transition:.25s}.film-thumb.active{opacity:1;border-color:#b8ff4f;transform:translateY(-2px)}.film-thumb img{width:100%;height:100%;object-fit:cover}
+.cam-actions{display:flex;align-items:center;gap:8px}.cam-btn{border:1px solid rgba(255,255,255,.15);background:#ffffff08;color:#fff;padding:10px 12px;border-radius:12px;cursor:pointer;font-size:11px;font-weight:800}.cam-btn.primary{background:#ff514b;color:#fff;border-color:#ff514b}
+.edit-view{position:absolute;inset:0;display:none;background:#090a0f;padding:16px}.camera-stage.editing .camera-view{display:none}.camera-stage.editing .edit-view{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:12px}
+.edit-preview{position:relative;border:1px solid rgba(255,255,255,.12);border-radius:18px;overflow:hidden;background:#020306;display:grid;place-items:center}.edit-preview img{width:100%;height:100%;object-fit:cover;filter:saturate(1.18) contrast(1.08)}
+.edit-label{position:absolute;left:14px;top:14px;padding:7px 10px;border-radius:999px;background:#0009;border:1px solid rgba(255,255,255,.14);font-size:10px;font-weight:800}
+.timeline-ui{border:1px solid rgba(255,255,255,.12);border-radius:16px;background:#0e1016;padding:12px;overflow:hidden}.time-ruler{height:24px;border-bottom:1px solid rgba(255,255,255,.1);display:flex;justify-content:space-between;color:#777;font:9px ui-monospace,monospace}.tracks{display:grid;gap:7px;padding-top:9px;position:relative}.track-row{display:grid;grid-template-columns:55px 1fr;gap:8px;align-items:center}.track-name{font:9px ui-monospace,monospace;color:#8e94a3}.clips{display:flex;gap:4px;min-width:0}.clip{height:28px;border-radius:6px;min-width:52px;flex:1;background:linear-gradient(90deg,#5d6fff,#8a5cff);border:1px solid #ffffff22;position:relative;overflow:hidden}.clip:nth-child(2n){background:linear-gradient(90deg,#ff6a4d,#ff9d5a)}.clip.audio{background:repeating-linear-gradient(90deg,#a8ff52 0 3px,#21340f 3px 6px)}.playhead{position:absolute;top:0;bottom:0;width:1px;background:#ff514b;left:12%;box-shadow:0 0 12px #ff514b;animation:playhead 6s linear infinite}@keyframes playhead{to{left:94%}}
+.wave{position:absolute;inset:6px;opacity:.75;background:linear-gradient(180deg,transparent 45%,#fff 46% 54%,transparent 55%);mask-image:repeating-linear-gradient(90deg,#000 0 2px,transparent 2px 5px)}
+@media(max-width:720px){.camera-shell{inset:6px;border-radius:18px}.camera-top{padding:0 10px}.camera-brand span{display:none}.camera-bottom{grid-template-columns:1fr}.cam-actions{justify-content:space-between}.camera-stage{min-height:62vh}.film-thumb{width:74px}.hud-right{display:none}.edit-view{padding:8px}}
+@media(prefers-reduced-motion:reduce){.rec-dot,.playhead{animation:none}.camera-view img,.film-thumb{transition:none}}
+
 </style>
 </head>
 <body>
@@ -231,7 +262,48 @@ const mixGrid=document.getElementById("mix-grid"),mixGlow=mixGrid?.querySelector
 if(!reduce&&mixGrid&&mixGlow){mixGrid.addEventListener("pointermove",e=>{const r=mixGrid.getBoundingClientRect();mixGlow.style.setProperty("--gx",((e.clientX-r.left)/r.width*100)+"%");mixGlow.style.setProperty("--gy",((e.clientY-r.top)/r.height*100)+"%")})}
 if(!reduce&&magBtn){const host=magBtn.closest(".mix-card");host?.addEventListener("pointermove",e=>{const r=magBtn.getBoundingClientRect(),dx=(e.clientX-(r.left+r.width/2))*.12,dy=(e.clientY-(r.top+r.height/2))*.12;magBtn.style.transform="translate("+dx+"px,"+dy+"px)"});host?.addEventListener("pointerleave",()=>magBtn.style.transform="")}
 addEventListener("scroll",onScroll,{passive:true});addEventListener("resize",onScroll,{passive:true});onScroll();
+
+const camFab=document.getElementById("camera-fab"),camModal=document.getElementById("camera-modal"),camClose=document.getElementById("camera-close"),camStage=document.getElementById("camera-stage"),camView=document.getElementById("camera-view"),camImg=document.getElementById("camera-main-img"),editImg=document.getElementById("edit-main-img"),flash=document.getElementById("camera-flash"),grade=document.getElementById("grade-toggle"),capture=document.getElementById("capture-btn");
+camFab?.addEventListener("click",()=>{if(typeof camModal?.showModal==="function")camModal.showModal();else camModal?.setAttribute("open","")});
+camClose?.addEventListener("click",()=>camModal?.close?.());
+camModal?.addEventListener("click",e=>{if(e.target===camModal)camModal.close?.()});
+document.querySelectorAll(".camera-tab").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".camera-tab").forEach(x=>x.classList.toggle("active",x===btn));camStage?.classList.toggle("editing",btn.dataset.mode==="edit")}));
+document.querySelectorAll(".film-thumb").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".film-thumb").forEach(x=>x.classList.toggle("active",x===btn));const src=btn.dataset.src;if(src){camImg.src=src;editImg.src=src}}));
+grade?.addEventListener("click",()=>{camView?.classList.toggle("is-grade");grade.textContent=camView?.classList.contains("is-grade")?"GRADE ON":"COLOR GRADE"});
+capture?.addEventListener("click",()=>{flash?.classList.remove("fire");void flash?.offsetWidth;flash?.classList.add("fire");capture.textContent="✓ CAPTURED";setTimeout(()=>capture.textContent="● CAPTURE",900)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&camModal?.open)camModal.close()});
 })();
 </script>
+<button class="camera-fab" id="camera-fab" type="button"><span class="rec-dot"></span><span>Camera / Edit Lab</span></button>
+<dialog class="camera-modal" id="camera-modal" aria-label="AJAYNXT camera and video editing lab">
+  <div class="camera-shell">
+    <div class="camera-top">
+      <div class="camera-brand"><b>● REC</b><span>AJAYNXT / CAMERA + EDIT LAB</span></div>
+      <div class="camera-tabs"><button class="camera-tab active" data-mode="camera" type="button">CAMERA</button><button class="camera-tab" data-mode="edit" type="button">EDIT</button></div>
+      <button class="camera-close" id="camera-close" type="button" aria-label="Close">×</button>
+    </div>
+    <div class="camera-stage" id="camera-stage">
+      <div class="camera-view" id="camera-view">
+        <img id="camera-main-img" src="/assets/social-media/DgSed80h3cT.webp" alt="AJAYNXT creative preview">
+        <div class="camera-vignette"></div><div class="camera-grid"></div><div class="focus-box"></div><div class="flash" id="camera-flash"></div>
+        <div class="cam-hud"><div class="hud-left"><span class="hud-pill">4K / 25P</span><span>SHUTTER 1/50</span><span>ISO 400</span></div><div class="hud-right"><span>WB 4300K</span><span>AF-C / FACE</span><span>LOG3</span></div><div class="hud-bottom"><span class="hud-pill">● 00:00:12:18</span><span class="hud-pill">F2.8 · 50MM</span></div></div>
+      </div>
+      <div class="edit-view">
+        <div class="edit-preview"><img id="edit-main-img" src="/assets/social-media/DgSed80h3cT.webp" alt=""><span class="edit-label">GRADE / AJAYNXT CINEMATIC</span></div>
+        <div class="timeline-ui"><div class="time-ruler"><span>00:00</span><span>00:03</span><span>00:06</span><span>00:09</span><span>00:12</span></div><div class="tracks"><div class="playhead"></div><div class="track-row"><span class="track-name">V1 MAIN</span><div class="clips"><div class="clip"></div><div class="clip"></div><div class="clip"></div><div class="clip"></div></div></div><div class="track-row"><span class="track-name">V2 TEXT</span><div class="clips"><div class="clip" style="flex:.6"></div><div class="clip" style="flex:1.4"></div><div class="clip" style="flex:.8"></div></div></div><div class="track-row"><span class="track-name">A1 MUSIC</span><div class="clips"><div class="clip audio"><div class="wave"></div></div></div></div></div></div>
+      </div>
+    </div>
+    <div class="camera-bottom">
+      <div class="filmstrip" id="camera-filmstrip">
+        <button class="film-thumb active" type="button" data-src="/assets/social-media/DgSed80h3cT.webp"><img src="/assets/social-media/DgSed80h3cT.webp" alt=""></button>
+        <button class="film-thumb" type="button" data-src="/assets/social-media/DgPdSVJExsK.webp"><img src="/assets/social-media/DgPdSVJExsK.webp" alt=""></button>
+        <button class="film-thumb" type="button" data-src="/assets/social-media/DfRI-RZyx7I.webp"><img src="/assets/social-media/DfRI-RZyx7I.webp" alt=""></button>
+        <button class="film-thumb" type="button" data-src="/assets/social-media/DgRWzqIzcn0.webp"><img src="/assets/social-media/DgRWzqIzcn0.webp" alt=""></button>
+        <button class="film-thumb" type="button" data-src="/assets/social-media/De_CPNDyiNb.webp"><img src="/assets/social-media/De_CPNDyiNb.webp" alt=""></button>
+      </div>
+      <div class="cam-actions"><button class="cam-btn" id="grade-toggle" type="button">COLOR GRADE</button><button class="cam-btn primary" id="capture-btn" type="button">● CAPTURE</button></div>
+    </div>
+  </div>
+</dialog>
 </body>
 </html>
