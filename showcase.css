@@ -31,3 +31,22 @@
 .footer-row{padding:14px 0}
 }
 @media(min-width:1180px){.design-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+
+/* AJAYNXT live showcase motion: ambient depth without hiding the UI */
+.nx-showcase-workspace{position:relative;isolation:isolate;overflow-x:hidden}
+.nx-showcase-workspace::before,.nx-showcase-workspace::after{
+  content:"";position:fixed;z-index:-1;pointer-events:none;border-radius:50%;filter:blur(36px);opacity:.42
+}
+.nx-showcase-workspace::before{width:42vw;height:42vw;left:-15vw;top:16vh;background:radial-gradient(circle,#d9b99755,transparent 68%);animation:nxAmbientA 16s ease-in-out infinite alternate}
+.nx-showcase-workspace::after{width:36vw;height:36vw;right:-13vw;top:48vh;background:radial-gradient(circle,#8ea0c744,transparent 68%);animation:nxAmbientB 20s ease-in-out infinite alternate}
+.nx-ws-card{transform:translateZ(0);transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .45s ease,border-color .45s ease}
+.nx-ws-card:hover,.nx-ws-card:focus-within{transform:translateY(-5px);box-shadow:0 18px 40px #34261d18}
+.nx-ws-cover{overflow:hidden}
+.nx-ws-cover::after{content:"";position:absolute;inset:-45%;pointer-events:none;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.34) 50%,transparent 60%);transform:translateX(-45%) rotate(8deg);animation:nxCardLight 9s linear infinite}
+.nx-ws-card:nth-child(2n) .nx-ws-cover::after{animation-delay:-3s}.nx-ws-card:nth-child(3n) .nx-ws-cover::after{animation-delay:-6s}
+@keyframes nxAmbientA{to{transform:translate3d(14vw,8vh,0) scale(1.15)}}
+@keyframes nxAmbientB{to{transform:translate3d(-12vw,-7vh,0) scale(1.12)}}
+@keyframes nxCardLight{0%{transform:translateX(-50%) rotate(8deg)}100%{transform:translateX(50%) rotate(8deg)}}
+@media(max-width:760px){.nx-showcase-workspace::before,.nx-showcase-workspace::after{opacity:.24;filter:blur(28px)}.nx-ws-card:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.nx-showcase-workspace::before,.nx-showcase-workspace::after,.nx-ws-cover::after{animation:none!important}}
