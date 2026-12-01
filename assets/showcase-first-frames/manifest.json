@@ -364,5 +364,11 @@
     "captureVersion": 3,
     "score": 10.62,
     "capturedAtMs": 15500
+  },
+  "noa-sea-ring": {
+    "path": "/assets/showcase-first-frames/noa-sea-ring.webp",
+    "captureVersion": 3,
+    "score": 10.04,
+    "capturedAtMs": 15500
   }
 }
