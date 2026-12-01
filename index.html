@@ -1582,6 +1582,23 @@ body.compact-flow #main #home>.wrap,#main #home>.wrap{position:relative;z-index:
 @media(max-width:760px){#home #nx-viktor-hero-bg .nx-viktor-veil{background:linear-gradient(180deg,rgba(255,253,250,.95) 0%,rgba(255,253,250,.85) 44%,rgba(255,253,250,.48) 74%,rgba(255,253,250,.70) 100%)}}
 @media(prefers-reduced-motion:reduce){#home #nx-viktor-hero-bg video{display:none;transition:none}}
 </style>
+<style id="nx-hero-selected-photos-css">
+#home .nx-hero-photo-selection{display:flex;align-items:center;gap:clamp(12px,2vw,24px);margin-top:18px;max-width:100%;min-width:0}
+#home .nx-hero-photo-stack{position:relative;display:block;flex:0 0 clamp(160px,20vw,260px);height:clamp(90px,10.2vw,130px);isolation:isolate;overflow:visible}
+#home .nx-hero-photo-frame{position:absolute;top:6%;height:88%;width:39%;display:block;overflow:hidden;border:3px solid white;border-radius:12px;background:#eee8e8;box-shadow:0 6px 18px #382c4929;transition:transform .5s cubic-bezier(.16,1,.3,1)}
+#home .nx-hero-photo-frame img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;filter:none;opacity:1}
+#home .nx-hpf-1{left:2%;transform:rotate(-8deg);z-index:3}
+#home .nx-hpf-2{left:30%;transform:translateY(-4%) rotate(3deg);z-index:2}
+#home .nx-hpf-3{left:58%;transform:rotate(9deg);z-index:1}
+#home .nx-hero-photo-stack:hover .nx-hpf-1{transform:translateX(-5px) rotate(-11deg)}
+#home .nx-hero-photo-stack:hover .nx-hpf-3{transform:translateX(5px) rotate(12deg)}
+#home .nx-hero-photo-label{display:grid;gap:5px;min-width:0;color:#30241d;text-decoration:none}
+#home .nx-hero-photo-label small{font-size:9px;letter-spacing:.08em;font-weight:700;color:#6a5c65}
+#home .nx-hero-photo-label strong{font-size:clamp(12px,1.15vw,16px);line-height:1.3}
+#home .nx-hero-photo-label:hover strong{text-decoration:underline}
+@media(max-width:760px){#home .nx-hero-photo-selection{margin-top:12px;gap:12px}#home .nx-hero-photo-stack{flex-basis:clamp(145px,45vw,190px);height:clamp(90px,24vw,112px)}#home .nx-hero-photo-label small{font-size:8px}#home .nx-hero-photo-frame{border-width:2px;border-radius:9px}}
+@media(prefers-reduced-motion:reduce){#home .nx-hero-photo-frame{transition:none}}
+</style>
 </head>
 <body id="top" class="compact-flow">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -1602,6 +1619,7 @@ body.compact-flow #main #home>.wrap,#main #home>.wrap{position:relative;z-index:
       <p class="hero-copy">I design websites and edit films for restaurants, travel companies and wedding brands. Explore the work, from Diamond’s restaurant website to Wedding Shedding’s film portfolio.</p>
       <div class="hero-actions"><a class="btn" href="#work">View client work ↓</a><a class="btn secondary" href="#contact">Discuss a project ↗</a></div>
       <a class="nx-hero-pricing-link" href="#pricing">Services &amp; pricing ↗</a> <a class="nx-hero-pricing-link" href="#expertise" style="margin-left:14px">Our expertise ↓</a>
+<div class="nx-hero-photo-selection" aria-label="Selected AJAYNXT creative photographs"><a class="nx-hero-photo-stack" href="/crazy/" aria-label="Explore Crazy Design creative gallery"><span class="nx-hero-photo-frame nx-hpf-1"><img src="/assets/social-media/DgSed80h3cT.webp" alt="" decoding="async" loading="eager" fetchpriority="auto"></span><span class="nx-hero-photo-frame nx-hpf-2"><img src="/assets/social-media/DgPdSVJExsK.webp" alt="" decoding="async" loading="lazy" fetchpriority="low"></span><span class="nx-hero-photo-frame nx-hpf-3"><img src="/assets/social-media/De_CPNDyiNb.webp" alt="" decoding="async" loading="lazy" fetchpriority="low"></span></a><a class="nx-hero-photo-label" href="/crazy/"><small>AJAYNXT / SELECTED VISUALS</small><strong>Explore Crazy Design ↗</strong></a></div>
     </div>
     <div class="project-preview" aria-label="Featured client websites"><div class="nx-hero-track" tabindex="0" role="region" aria-label="Featured projects — swipe or use arrows">
       <article class="project-slide">
