@@ -1,0 +1,813 @@
+<!doctype html>
+<html lang="en" data-crazy-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f1eee7">
+<link rel="preconnect" href="https://ajaynxt.com">
+<title>Explore Crazy Design — AJAYNXT Motion & UI Lab</title>
+<meta name="description" content="AJAYNXT Explore Crazy Design: experimental camera UI, live web previews, motion systems, transport, marketing, civil engineering, software and light-mode interfaces.">
+<link rel="canonical" href="https://ajaynxt.com/crazy/">
+<link rel="icon" href="https://ajaynxt.com/assets/brand/logo.png" type="image/png">
+<style>
+:root{color-scheme:light;--bg:#f1eee7;--ink:#17191e;--muted:#555866;--line:rgba(23,25,30,.14);--hot:#ff5e3a;--lime:#c8ff56;--violet:#8b7cff;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}button{font:inherit}.noise{position:fixed;inset:0;pointer-events:none;z-index:20;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.8'/%3E%3C/svg%3E")}
+.orb{position:fixed;border-radius:50%;filter:blur(45px);opacity:.45;pointer-events:none;z-index:-1;animation:float 14s ease-in-out infinite alternate}
+.o1{width:38vw;height:38vw;left:-12vw;top:8vh;background:#ff5e3a55}.o2{width:34vw;height:34vw;right:-9vw;top:36vh;background:#8b7cff55;animation-duration:19s}.o3{width:30vw;height:30vw;left:35vw;bottom:-14vw;background:#c8ff5638;animation-duration:17s}
+@keyframes float{to{transform:translate3d(9vw,7vh,0) scale(1.12) rotate(18deg)}}
+.wrap{width:min(1500px,calc(100% - 40px));margin:auto}.top{position:fixed;left:0;right:0;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:16px 22px;border-bottom:1px solid var(--line);backdrop-filter:blur(16px);background:rgba(8,9,13,.52)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.04em}.brand img{width:32px;height:32px;object-fit:contain}.top nav{display:flex;gap:10px}.pill{border:1px solid var(--line);padding:10px 14px;border-radius:999px;font-size:12px;background:rgba(255,255,255,.04)}
+.hero{min-height:100svh;display:grid;align-items:end;padding:120px 0 42px;position:relative}.hero-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(300px,.75fr);gap:32px;align-items:end}.eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--lime);font-weight:800}
+h1{font-size:clamp(58px,11vw,168px);line-height:.82;letter-spacing:-.075em;margin:12px 0 22px;max-width:1100px}.stroke{color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.65)}.hero p{font-size:clamp(15px,1.5vw,20px);max-width:620px;color:var(--muted);line-height:1.55}
+.hero-card{position:relative;min-height:430px;border:1px solid var(--line);border-radius:30px;overflow:hidden;background:linear-gradient(145deg,rgba(255,255,255,.08),rgba(255,255,255,.02));transform-style:preserve-3d}.hero-card:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--x,50%) var(--y,50%),rgba(200,255,86,.18),transparent 35%)}
+.float-ui{position:absolute;border:1px solid rgba(255,255,255,.18);background:rgba(12,13,18,.76);backdrop-filter:blur(18px);border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.38);animation:drift 7s ease-in-out infinite}
+.f1{width:68%;height:42%;left:10%;top:10%;transform:rotate(-8deg)}.f2{width:62%;height:34%;right:7%;bottom:13%;transform:rotate(8deg);animation-delay:-2.3s}.f3{width:40%;height:20%;left:18%;bottom:18%;transform:rotate(-2deg);animation-delay:-4s}
+@keyframes drift{50%{translate:0 -11px;rotate:2deg}}
+.bar{height:30px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:6px;padding:0 10px}.bar i{width:7px;height:7px;border-radius:50%;background:#fff3}.mock{padding:16px}.mock b{display:block;width:52%;height:12px;background:linear-gradient(90deg,var(--hot),var(--violet));border-radius:999px}.mock span{display:block;height:8px;margin-top:10px;border-radius:999px;background:#ffffff20}.mock span:nth-child(2){width:82%}.mock span:nth-child(3){width:64%}.mock-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.mock-grid em{height:58px;border:1px solid var(--line);border-radius:10px;background:linear-gradient(145deg,#ffffff10,#ffffff02)}
+.marquee{overflow:hidden;border-block:1px solid var(--line);padding:14px 0;background:#0d0f15}.track{display:flex;width:max-content;gap:34px;animation:marquee 24s linear infinite;font-weight:800;font-size:13px;letter-spacing:.1em;text-transform:uppercase}.track span:nth-child(3n+1){color:var(--lime)}.track span:nth-child(3n+2){color:#ff9d84}.track span:nth-child(3n){color:#a99fff}@keyframes marquee{to{transform:translateX(-50%)}}
+.lab{padding:110px 0}.head{display:flex;justify-content:space-between;gap:30px;align-items:end;margin-bottom:36px}.head h2{font-size:clamp(42px,7vw,96px);letter-spacing:-.055em;line-height:.92;margin:0}.head p{max-width:430px;color:var(--muted);margin:0}
+.deck{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}.panel{position:relative;min-height:260px;border:1px solid var(--line);border-radius:28px;overflow:hidden;background:rgba(255,255,255,.035);transition:transform .55s var(--ease),border-color .4s ease,box-shadow .55s var(--ease)}.panel:hover{transform:translateY(-8px) scale(1.01);border-color:rgba(255,255,255,.3);box-shadow:0 30px 70px rgba(0,0,0,.28)}.p1{grid-column:span 7;min-height:430px}.p2{grid-column:span 5}.p3{grid-column:span 4}.p4{grid-column:span 8}.p5{grid-column:span 12;min-height:360px}
+.panel .tag{position:absolute;top:18px;left:18px;padding:7px 10px;border-radius:999px;border:1px solid var(--line);font-size:10px;letter-spacing:.1em;text-transform:uppercase;background:#0b0d12a8;z-index:2}.panel h3{position:absolute;left:22px;bottom:18px;margin:0;font-size:clamp(26px,4vw,58px);line-height:.95;letter-spacing:-.04em;z-index:2}
+.scan{position:absolute;inset:0;background:linear-gradient(180deg,transparent 0 42%,rgba(200,255,86,.14) 50%,transparent 58%);background-size:100% 220%;animation:scan 5s linear infinite}@keyframes scan{to{background-position:0 220%}}
+.rings{position:absolute;inset:0;display:grid;place-items:center}.rings i{position:absolute;border:1px solid rgba(255,255,255,.16);border-radius:50%;animation:ring 7s linear infinite}.rings i:nth-child(1){width:110px;height:110px}.rings i:nth-child(2){width:210px;height:210px;animation-direction:reverse}.rings i:nth-child(3){width:340px;height:340px;animation-duration:10s}@keyframes ring{to{transform:rotate(360deg) scale(1.08)}}
+.cursor-field{position:absolute;inset:0;background:radial-gradient(circle at var(--cx,50%) var(--cy,50%),rgba(139,124,255,.32),transparent 18%)}
+.typewall{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:0;transform:rotate(-5deg) scale(1.08)}.typewall b{font-size:clamp(42px,7vw,118px);line-height:.74;letter-spacing:-.07em;white-space:nowrap;color:#fff}.typewall b:nth-child(2){color:transparent;-webkit-text-stroke:1px #fff8;transform:translateX(8%)}.typewall b:nth-child(3){color:var(--hot);transform:translateX(-4%)}
+.stack{position:absolute;inset:0;display:grid;place-items:center;perspective:1200px}.stack span{position:absolute;width:52%;height:62%;border-radius:24px;border:1px solid rgba(255,255,255,.18);background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.025));box-shadow:0 24px 60px rgba(0,0,0,.25);animation:stack 6s ease-in-out infinite}.stack span:nth-child(1){transform:translate(-16%,-4%) rotate(-9deg)}.stack span:nth-child(2){transform:translate(8%,4%) rotate(7deg);animation-delay:-2s}.stack span:nth-child(3){transform:translate(0,0) rotate(0);animation-delay:-4s}@keyframes stack{50%{translate:0 -10px;rotate:2deg}}
+.timeline{position:absolute;left:5%;right:5%;top:50%;height:2px;background:#ffffff1d}.timeline:before{content:"";position:absolute;left:0;top:0;height:100%;width:45%;background:linear-gradient(90deg,var(--hot),var(--lime));animation:progress 4.8s ease-in-out infinite alternate}.timeline i{position:absolute;top:50%;width:16px;height:16px;border:2px solid #fff;border-radius:50%;background:#0b0d12;transform:translate(-50%,-50%)}.timeline i:nth-child(1){left:12%}.timeline i:nth-child(2){left:36%}.timeline i:nth-child(3){left:62%}.timeline i:nth-child(4){left:88%}@keyframes progress{to{width:88%}}
+.cta{padding:70px 0 110px}.cta-box{border:1px solid var(--line);border-radius:34px;padding:clamp(28px,6vw,72px);background:linear-gradient(145deg,rgba(255,94,58,.14),rgba(139,124,255,.10));display:flex;justify-content:space-between;gap:30px;align-items:end}.cta h2{font-size:clamp(40px,7vw,92px);line-height:.9;letter-spacing:-.055em;margin:0}.cta a{display:inline-flex;padding:14px 18px;border-radius:999px;background:var(--lime);color:#0b0d12;font-weight:800}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}.hero-card{min-height:360px}.deck{grid-template-columns:1fr}.p1,.p2,.p3,.p4,.p5{grid-column:auto}.head,.cta-box{display:block}.head p{margin-top:18px}.cta a{margin-top:26px}}
+@media(max-width:600px){.wrap{width:calc(100% - 24px)}.top nav .hide-m{display:none}.hero{padding-top:100px}.hero-card{min-height:310px}.panel{min-height:250px}.p1,.p5{min-height:320px}.lab{padding:74px 0}.noise{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.orb,.float-ui,.track,.scan,.rings i,.stack span,.timeline:before{animation:none!important}.panel{transition:none}.cursor-field{background:rgba(139,124,255,.12)}}
+
+/* LARGE MIXED MOTION EXPERIENCE */
+.section{padding:120px 0;position:relative}
+.section-kicker{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--lime);font-weight:800}
+.big-title{font-size:clamp(48px,8vw,120px);line-height:.88;letter-spacing:-.06em;margin:12px 0 28px}
+.muted{color:var(--muted);max-width:640px}
+.motion-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.browser-scene{grid-column:span 8;min-height:560px;border:1px solid var(--line);border-radius:30px;overflow:hidden;background:#0d0f15;position:relative}
+.device-scene{grid-column:span 4;min-height:560px;border:1px solid var(--line);border-radius:30px;overflow:hidden;background:linear-gradient(160deg,#11131b,#0b0c10)}
+.browser-shell{position:absolute;inset:34px;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:#11131a;box-shadow:0 30px 80px rgba(0,0,0,.38);transform:perspective(1100px) rotateX(3deg) rotateY(-4deg);animation:browserFloat 7s ease-in-out infinite}
+.browser-head{height:38px;display:flex;align-items:center;gap:6px;padding:0 12px;border-bottom:1px solid var(--line)}.browser-head i{width:8px;height:8px;border-radius:50%;background:#fff3}.browser-frame{position:absolute;inset:38px 0 0;width:100%;height:calc(100% - 38px);border:0;background:#fff}
+.browser-overlay{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,transparent 60%,rgba(8,9,13,.28));z-index:2}
+@keyframes browserFloat{50%{transform:perspective(1100px) rotateX(-1deg) rotateY(3deg) translateY(-10px)}}
+.phone{position:absolute;width:46%;max-width:280px;aspect-ratio:9/19.5;border:1px solid var(--line);border-radius:36px;background:#050609;box-shadow:0 40px 80px rgba(0,0,0,.35);overflow:hidden;padding:10px}
+.phone.one{left:10%;top:12%;transform:rotate(-10deg);animation:phoneA 6s ease-in-out infinite}.phone.two{right:8%;bottom:8%;transform:rotate(9deg);animation:phoneB 7s ease-in-out infinite}
+.phone-screen{width:100%;height:100%;border-radius:28px;background:
+radial-gradient(circle at 70% 20%,#8b7cff88,transparent 22%),
+linear-gradient(160deg,#171b29,#0c0e14);padding:18px;overflow:hidden}
+.phone-screen .dot{width:48px;height:48px;border-radius:50%;background:linear-gradient(145deg,var(--hot),var(--violet));margin-bottom:20px}.phone-screen b{display:block;font-size:22px;line-height:1.05}.phone-screen span{display:block;height:7px;border-radius:20px;background:#ffffff18;margin-top:12px}.phone-screen span:nth-of-type(1){width:84%}.phone-screen span:nth-of-type(2){width:63%}.phone-screen .tile{margin-top:20px;height:44%;border-radius:18px;background:linear-gradient(145deg,#ffffff12,#ffffff05);border:1px solid var(--line)}
+@keyframes phoneA{50%{translate:0 -12px;rotate:-5deg}}@keyframes phoneB{50%{translate:0 10px;rotate:4deg}}
+.sticky-wrap{height:320vh;position:relative}.sticky-stage{position:sticky;top:0;height:100svh;display:grid;align-items:center;overflow:hidden}
+.horizontal-track{display:flex;gap:20px;width:max-content;padding-left:8vw;will-change:transform}
+.h-card{width:min(72vw,760px);height:min(68vh,620px);border:1px solid var(--line);border-radius:32px;overflow:hidden;position:relative;background:#0d0f15;flex:none}
+.h-card iframe{width:1200px;height:760px;border:0;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.58);transform-origin:center;background:#fff}
+.h-card .label{position:absolute;left:18px;bottom:18px;z-index:4;padding:8px 12px;border-radius:999px;background:#090a0fc7;border:1px solid var(--line);font-size:11px;font-weight:800;backdrop-filter:blur(12px)}
+.h-card:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 70%,rgba(0,0,0,.38));pointer-events:none}
+.dashboard{display:grid;grid-template-columns:1.3fr .7fr;gap:16px}
+.dash-main,.dash-side{border:1px solid var(--line);border-radius:28px;background:#0d0f15;overflow:hidden;position:relative;min-height:520px}
+.dash-ui{padding:24px}.dash-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}.avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(145deg,var(--hot),var(--violet))}
+.metric-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.metric{padding:16px;border:1px solid var(--line);border-radius:16px;background:#ffffff05}.metric b{font-size:26px}.metric small{display:block;color:var(--muted);margin-top:4px}
+.chart{height:250px;margin-top:18px;border:1px solid var(--line);border-radius:20px;position:relative;overflow:hidden;background:linear-gradient(180deg,#8b7cff12,#8b7cff02)}
+.chart svg{position:absolute;inset:0;width:100%;height:100%}.chart path{fill:none;stroke:var(--lime);stroke-width:3;stroke-dasharray:900;stroke-dashoffset:900;animation:draw 5s ease-in-out infinite}
+@keyframes draw{0%,10%{stroke-dashoffset:900}60%,100%{stroke-dashoffset:0}}
+.activity{padding:22px}.activity h3{margin:0 0 16px}.activity-item{display:grid;grid-template-columns:38px 1fr;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}.activity-item i{width:38px;height:38px;border-radius:12px;background:#ffffff0d;border:1px solid var(--line);animation:pulse 3s ease-in-out infinite}.activity-item:nth-child(2) i{animation-delay:-1s}.activity-item:nth-child(3) i{animation-delay:-2s}@keyframes pulse{50%{transform:scale(1.08);background:#8b7cff22}}
+.cards-3d{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;perspective:1400px}.card3{min-height:420px;border:1px solid var(--line);border-radius:30px;background:linear-gradient(160deg,#12141c,#0b0c11);position:relative;overflow:hidden;transform-style:preserve-3d;animation:cardFloat 8s ease-in-out infinite}.card3:nth-child(2){animation-delay:-2.5s}.card3:nth-child(3){animation-delay:-5s}
+.card3 .core{position:absolute;width:170px;height:170px;border-radius:50%;left:50%;top:42%;transform:translate(-50%,-50%);background:radial-gradient(circle at 35% 30%,#fff, var(--violet) 16%,#2b245c 44%,#0a0b10 70%);box-shadow:0 0 80px #8b7cff55}.card3:nth-child(2) .core{background:radial-gradient(circle at 35% 30%,#fff,var(--hot) 16%,#5b241e 44%,#0a0b10 70%);box-shadow:0 0 80px #ff5e3a55}.card3:nth-child(3) .core{background:radial-gradient(circle at 35% 30%,#fff,var(--lime) 16%,#32421b 44%,#0a0b10 70%);box-shadow:0 0 80px #c8ff5655}
+.card3 h3{position:absolute;left:20px;bottom:20px;margin:0;font-size:32px}.card3 small{position:absolute;left:20px;top:18px;color:var(--muted);text-transform:uppercase;letter-spacing:.12em}
+@keyframes cardFloat{50%{transform:translateY(-12px) rotateX(2deg) rotateY(-2deg)}}
+.poster-section{min-height:100vh;display:grid;align-items:center;overflow:hidden}.poster-canvas{position:relative;height:78vh;border-radius:36px;border:1px solid var(--line);overflow:hidden;background:#0c0e13}.poster-word{position:absolute;font-weight:900;letter-spacing:-.08em;line-height:.75;white-space:nowrap;mix-blend-mode:screen}.pw1{font-size:clamp(90px,18vw,300px);left:-3%;top:10%;color:#ff5e3a}.pw2{font-size:clamp(80px,16vw,260px);right:-4%;top:34%;color:#8b7cff}.pw3{font-size:clamp(76px,15vw,240px);left:8%;bottom:3%;color:#c8ff56}.poster-ring{position:absolute;border:1px solid #ffffff2b;border-radius:50%;animation:ring 10s linear infinite}.pr1{width:42vw;height:42vw;right:7%;top:-8%}.pr2{width:28vw;height:28vw;left:6%;bottom:-8%;animation-direction:reverse}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .9s var(--ease),transform 1s var(--ease)}.reveal.in{opacity:1;transform:none}
+.footer-big{padding:100px 0 40px;border-top:1px solid var(--line)}.footer-big h2{font-size:clamp(50px,9vw,138px);line-height:.8;letter-spacing:-.07em;margin:0 0 28px}.footer-links{display:flex;gap:10px;flex-wrap:wrap}
+@media(max-width:960px){.browser-scene,.device-scene{grid-column:span 12}.dashboard{grid-template-columns:1fr}.cards-3d{grid-template-columns:1fr}.sticky-wrap{height:auto}.sticky-stage{position:relative;height:auto;padding:40px 0}.horizontal-track{width:auto;display:grid;grid-template-columns:1fr;padding:0 12px}.h-card{width:100%;height:420px}.h-card iframe{transform:translate(-50%,-50%) scale(.46)}}
+@media(max-width:600px){.section{padding:78px 0}.browser-scene,.device-scene{min-height:430px}.browser-shell{inset:16px}.h-card{height:340px}.h-card iframe{transform:translate(-50%,-50%) scale(.38)}.metric-row{grid-template-columns:1fr}.dash-main,.dash-side{min-height:auto}.poster-canvas{height:62vh}.phone{width:52%}}
+
+
+/* Topography field — adapted for static AJAYNXT site */
+.topography-container{position:relative;width:100%;height:100%;overflow:hidden}
+.topography-canvas{display:block;width:100%;height:100%}
+.topo-wrap{padding:110px 0;position:relative}
+.topo-head{display:flex;justify-content:space-between;gap:28px;align-items:end;margin-bottom:26px}
+.topo-head h2{font-size:clamp(46px,7vw,104px);line-height:.9;letter-spacing:-.055em;margin:8px 0 0}
+.topo-shell{height:min(72vh,680px);min-height:480px;position:relative;border:1px solid var(--line);border-radius:34px;overflow:hidden;background:
+radial-gradient(circle at 50% 90%,rgba(79,124,255,.16),transparent 38%),
+linear-gradient(180deg,#090b13,#06070b 80%);box-shadow:inset 0 0 80px rgba(79,124,255,.05)}
+#topography-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.topo-vignette{position:absolute;inset:0;pointer-events:none;background:
+linear-gradient(180deg,rgba(6,7,11,.05),rgba(6,7,11,.3) 75%,rgba(6,7,11,.8)),
+radial-gradient(ellipse at center,transparent 35%,rgba(4,5,8,.5) 100%)}
+.topo-copy{position:absolute;z-index:3;left:clamp(20px,4vw,56px);right:clamp(20px,4vw,56px);bottom:clamp(20px,4vw,46px);display:flex;justify-content:space-between;align-items:end;gap:20px}
+.topo-copy h3{font-size:clamp(34px,6vw,80px);line-height:.88;letter-spacing:-.05em;margin:0;max-width:760px}
+.topo-copy p{max-width:360px;color:#c0c6d6;margin:0;font-size:13px}
+.topo-chip{position:absolute;z-index:3;top:18px;left:18px;border:1px solid rgba(255,255,255,.16);background:rgba(5,7,12,.46);backdrop-filter:blur(12px);padding:8px 11px;border-radius:999px;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.topo-shell.is-lifted{transform:translateY(-6px) scale(1.004);box-shadow:0 30px 90px rgba(37,79,190,.18),inset 0 0 100px rgba(79,124,255,.08)}
+.topo-shell{transition:transform .5s var(--ease),box-shadow .5s ease}
+@media(max-width:760px){.topo-wrap{padding:78px 0}.topo-head{display:block}.topo-head p{margin-top:14px}.topo-shell{min-height:430px;height:62vh}.topo-copy{display:block}.topo-copy p{margin-top:12px}.topo-copy h3{font-size:clamp(34px,12vw,58px)}}
+@media(prefers-reduced-motion:reduce){.topo-shell{transition:none}}
+
+
+/* Open-source-inspired interaction mix: original AJAYNXT implementation */
+.free-mix{padding:110px 0;position:relative}
+.free-mix-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.mix-card{position:relative;min-height:260px;border-radius:28px;overflow:hidden;background:#0d1017;border:1px solid rgba(255,255,255,.12);isolation:isolate}
+.mix-a{grid-column:span 7}.mix-b{grid-column:span 5}.mix-c{grid-column:span 5}.mix-d{grid-column:span 7}
+.mix-card:before{content:"";position:absolute;inset:-2px;border-radius:inherit;padding:1px;background:conic-gradient(from var(--angle,0deg),transparent 0 35%,#4f7cff 44%,#c8ff56 50%,#ff5e3a 56%,transparent 65% 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:mixBorder 7s linear infinite;pointer-events:none}
+@keyframes mixBorder{to{--angle:360deg}}
+@property --angle{syntax:"<angle>";initial-value:0deg;inherits:false}
+.mix-inner{position:absolute;inset:0;padding:24px}
+.mix-title{position:absolute;left:22px;bottom:20px;font-size:clamp(24px,3vw,48px);line-height:.95;letter-spacing:-.04em;margin:0;z-index:3}
+.mix-sub{position:absolute;left:22px;top:20px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#a8b6d8;z-index:3}
+.beam-track{position:absolute;left:12%;right:12%;top:48%;height:1px;background:#ffffff18}
+.beam-dot{position:absolute;top:50%;width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:0 0 26px #4f7cff;transform:translate(-50%,-50%);animation:beamMove 4.8s cubic-bezier(.4,0,.2,1) infinite}
+.beam-trail{position:absolute;top:50%;height:2px;width:34%;background:linear-gradient(90deg,transparent,#4f7cff,#c8ff56);filter:blur(.2px);transform:translateY(-50%);animation:beamTrail 4.8s cubic-bezier(.4,0,.2,1) infinite}
+@keyframes beamMove{0%{left:0}50%{left:100%}100%{left:0}}@keyframes beamTrail{0%{left:-34%}50%{left:66%}100%{left:-34%}}
+.infinite-row{position:absolute;left:0;right:0;top:38%;display:flex;width:max-content;gap:12px;animation:mixScroll 18s linear infinite}
+.infinite-row span{display:flex;align-items:center;justify-content:center;width:170px;height:84px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#ffffff0e,#ffffff04);font-weight:800;font-size:13px;letter-spacing:.03em}
+@keyframes mixScroll{to{transform:translateX(-50%)}}
+.grid-field{position:absolute;inset:0;background-image:linear-gradient(#ffffff0a 1px,transparent 1px),linear-gradient(90deg,#ffffff0a 1px,transparent 1px);background-size:34px 34px;transform:perspective(600px) rotateX(58deg) scale(1.45);transform-origin:50% 75%}
+.grid-glow{position:absolute;width:160px;height:160px;border-radius:50%;background:#4f7cff33;filter:blur(20px);left:var(--gx,50%);top:var(--gy,50%);transform:translate(-50%,-50%);transition:left .12s linear,top .12s linear}
+.magnetic-wrap{position:absolute;inset:0;display:grid;place-items:center}.magnetic-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;width:170px;height:58px;border-radius:999px;background:#f7f7f2;color:#08090d;font-weight:850;transition:transform .18s ease}.magnetic-orbit{position:absolute;width:230px;height:230px;border:1px solid #ffffff1c;border-radius:50%;animation:ring 9s linear infinite}.magnetic-orbit:before{content:"";position:absolute;left:50%;top:-5px;width:10px;height:10px;border-radius:50%;background:var(--lime);box-shadow:0 0 22px var(--lime)}
+@media(max-width:900px){.mix-a,.mix-b,.mix-c,.mix-d{grid-column:span 12}}
+
+/* AJAYNXT Camera + Edit Lab popup */
+.camera-fab{position:fixed;right:18px;bottom:18px;z-index:80;display:flex;align-items:center;gap:10px;border:1px solid rgba(255,255,255,.2);background:rgba(8,9,13,.78);color:#fff;padding:10px 14px;border-radius:999px;backdrop-filter:blur(18px);box-shadow:0 16px 50px rgba(0,0,0,.35);cursor:pointer;font-weight:800;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.camera-fab .rec-dot{width:9px;height:9px;border-radius:50%;background:#ff4c45;box-shadow:0 0 16px #ff4c45;animation:recBlink 1.15s steps(1) infinite}
+@keyframes recBlink{50%{opacity:.3}}
+.camera-modal{position:fixed;inset:0;z-index:100;border:0;padding:0;background:rgba(2,3,6,.82);backdrop-filter:blur(16px);color:#fff;width:100%;height:100%}
+.camera-modal::backdrop{background:rgba(2,3,6,.78);backdrop-filter:blur(12px)}
+.camera-shell{position:absolute;inset:clamp(10px,2vw,24px);border:1px solid rgba(255,255,255,.15);border-radius:28px;background:#07080c;overflow:hidden;display:grid;grid-template-rows:auto 1fr auto}
+.camera-top{height:58px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 18px;border-bottom:1px solid rgba(255,255,255,.12);background:#0a0b10}
+.camera-brand{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:850;letter-spacing:.08em}.camera-brand b{color:#ff514b}.camera-tabs{display:flex;gap:7px}.camera-tab{border:1px solid rgba(255,255,255,.15);background:#ffffff08;color:#fff;padding:8px 12px;border-radius:999px;cursor:pointer;font-size:11px;font-weight:800}.camera-tab.active{background:#fff;color:#090a0e}
+.camera-close{border:1px solid rgba(255,255,255,.15);background:#ffffff08;color:#fff;width:38px;height:38px;border-radius:50%;cursor:pointer;font-size:18px}
+.camera-stage{position:relative;min-height:0;overflow:hidden;background:#030407}
+.camera-view{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden}
+.camera-view img{width:100%;height:100%;object-fit:cover;filter:saturate(.92) contrast(1.06);transform:scale(1.02);transition:filter .5s,transform .7s var(--ease)}
+.camera-view.is-grade img{filter:saturate(1.38) contrast(1.16) brightness(.92) hue-rotate(-5deg);transform:scale(1.045)}
+.camera-vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 38%,rgba(0,0,0,.48) 100%)}
+.camera-grid{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(to right,transparent 33.15%,rgba(255,255,255,.22) 33.3%,transparent 33.45%,transparent 66.45%,rgba(255,255,255,.22) 66.6%,transparent 66.75%),linear-gradient(to bottom,transparent 33.15%,rgba(255,255,255,.22) 33.3%,transparent 33.45%,transparent 66.45%,rgba(255,255,255,.22) 66.6%,transparent 66.75%);opacity:.4}
+.focus-box{position:absolute;left:50%;top:50%;width:110px;height:78px;transform:translate(-50%,-50%);border:1px solid #b8ff4f;box-shadow:0 0 22px rgba(184,255,79,.18);pointer-events:none}.focus-box:before,.focus-box:after{content:"";position:absolute;background:#b8ff4f}.focus-box:before{width:10px;height:1px;left:50%;top:50%;transform:translate(-50%,-50%)}.focus-box:after{width:1px;height:10px;left:50%;top:50%;transform:translate(-50%,-50%)}
+.cam-hud{position:absolute;inset:18px;pointer-events:none;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10px;letter-spacing:.06em}.hud-left,.hud-right{position:absolute;top:0;display:grid;gap:6px}.hud-left{left:0}.hud-right{right:0;text-align:right}.hud-bottom{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:end}.hud-pill{display:inline-flex;align-items:center;gap:6px;background:#06070bb8;border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:6px 9px}
+.flash{position:absolute;inset:0;background:white;opacity:0;pointer-events:none}.flash.fire{animation:flashFire .45s ease-out}@keyframes flashFire{0%{opacity:.95}100%{opacity:0}}
+.camera-bottom{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:12px;border-top:1px solid rgba(255,255,255,.12);background:#0a0b10}
+.filmstrip{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}.film-thumb{width:92px;aspect-ratio:16/10;flex:none;border:1px solid rgba(255,255,255,.12);padding:0;background:#111;cursor:pointer;border-radius:10px;overflow:hidden;opacity:.58;transition:.25s}.film-thumb.active{opacity:1;border-color:#b8ff4f;transform:translateY(-2px)}.film-thumb img{width:100%;height:100%;object-fit:cover}
+.cam-actions{display:flex;align-items:center;gap:8px}.cam-btn{border:1px solid rgba(255,255,255,.15);background:#ffffff08;color:#fff;padding:10px 12px;border-radius:12px;cursor:pointer;font-size:11px;font-weight:800}.cam-btn.primary{background:#ff514b;color:#fff;border-color:#ff514b}
+.edit-view{position:absolute;inset:0;display:none;background:#090a0f;padding:16px}.camera-stage.editing .camera-view{display:none}.camera-stage.editing .edit-view{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:12px}
+.edit-preview{position:relative;border:1px solid rgba(255,255,255,.12);border-radius:18px;overflow:hidden;background:#020306;display:grid;place-items:center}.edit-preview img{width:100%;height:100%;object-fit:cover;filter:saturate(1.18) contrast(1.08)}
+.edit-label{position:absolute;left:14px;top:14px;padding:7px 10px;border-radius:999px;background:#0009;border:1px solid rgba(255,255,255,.14);font-size:10px;font-weight:800}
+.timeline-ui{border:1px solid rgba(255,255,255,.12);border-radius:16px;background:#0e1016;padding:12px;overflow:hidden}.time-ruler{height:24px;border-bottom:1px solid rgba(255,255,255,.1);display:flex;justify-content:space-between;color:#777;font:9px ui-monospace,monospace}.tracks{display:grid;gap:7px;padding-top:9px;position:relative}.track-row{display:grid;grid-template-columns:55px 1fr;gap:8px;align-items:center}.track-name{font:9px ui-monospace,monospace;color:#8e94a3}.clips{display:flex;gap:4px;min-width:0}.clip{height:28px;border-radius:6px;min-width:52px;flex:1;background:linear-gradient(90deg,#5d6fff,#8a5cff);border:1px solid #ffffff22;position:relative;overflow:hidden}.clip:nth-child(2n){background:linear-gradient(90deg,#ff6a4d,#ff9d5a)}.clip.audio{background:repeating-linear-gradient(90deg,#a8ff52 0 3px,#21340f 3px 6px)}.playhead{position:absolute;top:0;bottom:0;width:1px;background:#ff514b;left:12%;box-shadow:0 0 12px #ff514b;animation:playhead 6s linear infinite}@keyframes playhead{to{left:94%}}
+.wave{position:absolute;inset:6px;opacity:.75;background:linear-gradient(180deg,transparent 45%,#fff 46% 54%,transparent 55%);mask-image:repeating-linear-gradient(90deg,#000 0 2px,transparent 2px 5px)}
+@media(max-width:720px){.camera-shell{inset:6px;border-radius:18px}.camera-top{padding:0 10px}.camera-brand span{display:none}.camera-bottom{grid-template-columns:1fr}.cam-actions{justify-content:space-between}.camera-stage{min-height:62vh}.film-thumb{width:74px}.hud-right{display:none}.edit-view{padding:8px}}
+@media(prefers-reduced-motion:reduce){.rec-dot,.playhead{animation:none}.camera-view img,.film-thumb{transition:none}}
+
+
+/* Industry worlds: transport / marketing / civil / software */
+.industry-worlds{padding:120px 0}
+.world-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.world{position:relative;min-height:520px;border:1px solid var(--line);border-radius:30px;overflow:hidden;background:#0b0d12;isolation:isolate}
+.world-label{position:absolute;left:18px;top:18px;z-index:5;font:800 10px/1.2 ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;padding:8px 10px;border:1px solid rgba(255,255,255,.15);border-radius:999px;background:#05070aa8;backdrop-filter:blur(12px)}
+.world h3{position:absolute;z-index:5;left:22px;bottom:20px;margin:0;font-size:clamp(30px,4vw,58px);line-height:.94;letter-spacing:-.045em;max-width:80%}
+.world p{position:absolute;z-index:5;right:20px;bottom:22px;margin:0;max-width:230px;color:#c3c6cf;font-size:12px}
+
+/* transport */
+.transport-world{background:linear-gradient(180deg,#091019,#06080c)}
+.road{position:absolute;left:50%;bottom:-6%;width:68%;height:118%;transform:translateX(-50%) perspective(700px) rotateX(66deg);transform-origin:50% 100%;background:linear-gradient(90deg,#202632 0 8%,#10151d 8% 46%,#1b212b 46% 54%,#10151d 54% 92%,#202632 92%);box-shadow:0 -30px 90px #0c72ff14 inset}
+.road:before{content:"";position:absolute;left:50%;top:0;width:4px;height:100%;transform:translateX(-50%);background:repeating-linear-gradient(180deg,#f8f8f8 0 30px,transparent 30px 60px);animation:roadDash 1.8s linear infinite}
+@keyframes roadDash{to{background-position-y:60px}}
+.truck{position:absolute;width:140px;height:62px;left:18%;top:34%;animation:truckMove 7s ease-in-out infinite}
+.truck-cabin{position:absolute;right:0;bottom:10px;width:48px;height:38px;background:#4f7cff;border-radius:8px 10px 4px 4px}.truck-box{position:absolute;left:0;bottom:10px;width:88px;height:46px;background:linear-gradient(145deg,#d8dde8,#8d97a9);border-radius:6px}.truck:before,.truck:after{content:"";position:absolute;bottom:0;width:22px;height:22px;border-radius:50%;background:#050608;border:5px solid #353c48}.truck:before{left:20px}.truck:after{right:15px}
+@keyframes truckMove{0%,100%{transform:translate3d(-20px,10px,0) scale(.9)}50%{transform:translate3d(190px,-95px,0) scale(1.05)}}
+.route-map{position:absolute;inset:0;background-image:radial-gradient(circle at 20% 20%,#4f7cff22 0 2px,transparent 3px),linear-gradient(#ffffff06 1px,transparent 1px),linear-gradient(90deg,#ffffff06 1px,transparent 1px);background-size:auto,42px 42px,42px 42px;opacity:.8}
+.route-line{position:absolute;left:14%;right:15%;top:23%;height:220px}
+.route-line svg{width:100%;height:100%}.route-line path{fill:none;stroke:#63a5ff;stroke-width:3;stroke-dasharray:12 10;animation:routeFlow 3s linear infinite}
+@keyframes routeFlow{to{stroke-dashoffset:-44}}
+.pin{position:absolute;width:12px;height:12px;border-radius:50%;background:#c8ff56;box-shadow:0 0 18px #c8ff56}.pin.a{left:22%;top:31%}.pin.b{right:18%;top:48%}.pin.c{left:48%;top:18%}
+
+/* marketing */
+.marketing-world{background:radial-gradient(circle at 80% 20%,#8b7cff33,transparent 30%),linear-gradient(145deg,#100c18,#090b10)}
+.ad-orbit{position:absolute;left:50%;top:43%;width:250px;height:250px;transform:translate(-50%,-50%);border:1px solid #ffffff1a;border-radius:50%;animation:ring 12s linear infinite}.ad-orbit:nth-of-type(2){width:370px;height:370px;animation-direction:reverse;animation-duration:18s}
+.ad-node{position:absolute;width:74px;height:74px;border-radius:20px;border:1px solid #ffffff18;background:#141722;display:grid;place-items:center;font-weight:900;font-size:11px;box-shadow:0 18px 40px #0005}.ad-node.meta{left:17%;top:20%;background:linear-gradient(145deg,#2165ff,#6e4eff)}.ad-node.google{right:16%;top:23%;background:linear-gradient(145deg,#f8f8f8,#d9dde5);color:#111}.ad-node.seo{left:25%;top:55%;background:linear-gradient(145deg,#c8ff56,#77c942);color:#0b0d12}.ad-node.video{right:22%;top:57%;background:linear-gradient(145deg,#ff5e3a,#ff8a3d)}
+.funnel{position:absolute;left:50%;top:42%;width:150px;height:170px;transform:translate(-50%,-50%);clip-path:polygon(0 0,100% 0,68% 52%,58% 52%,58% 100%,42% 100%,42% 52%,32% 52%);background:linear-gradient(180deg,#ffffff18,#8b7cff55);animation:funnelPulse 3s ease-in-out infinite}
+@keyframes funnelPulse{50%{filter:brightness(1.45);transform:translate(-50%,-50%) scale(1.05)}}
+.metric-float{position:absolute;right:8%;top:8%;padding:10px 12px;border-radius:14px;background:#0a0b10cc;border:1px solid #ffffff15;font-size:11px;animation:metricBob 4s ease-in-out infinite}.metric-float b{display:block;font-size:22px;color:#c8ff56}@keyframes metricBob{50%{transform:translateY(-10px)}}
+
+/* civil */
+.civil-world{background:linear-gradient(180deg,#11161e,#080a0f)}
+.blueprint{position:absolute;inset:0;background-color:#0d1a2a;background-image:linear-gradient(#4f7cff18 1px,transparent 1px),linear-gradient(90deg,#4f7cff18 1px,transparent 1px);background-size:28px 28px;mask-image:linear-gradient(to bottom,#000,transparent 90%)}
+.building{position:absolute;left:50%;bottom:19%;width:280px;height:260px;transform:translateX(-50%);display:flex;align-items:flex-end;gap:10px}
+.tower{position:relative;width:62px;background:linear-gradient(180deg,#9ca8b8,#4f5661);border:1px solid #ffffff18;animation:buildRise 5s ease-in-out infinite alternate;transform-origin:bottom}.tower:nth-child(2){height:220px;animation-delay:-1.3s}.tower:nth-child(1){height:160px}.tower:nth-child(3){height:195px;animation-delay:-2.4s}.tower:nth-child(4){height:130px;animation-delay:-3.2s}
+.tower:before{content:"";position:absolute;inset:12px;background:repeating-linear-gradient(180deg,#bde6ff66 0 8px,transparent 8px 20px)}
+@keyframes buildRise{0%{transform:scaleY(.72);filter:brightness(.75)}100%{transform:scaleY(1);filter:brightness(1.05)}}
+.crane{position:absolute;left:14%;top:14%;width:240px;height:260px;border-left:4px solid #ffc857}.crane:before{content:"";position:absolute;left:-2px;top:0;width:210px;height:4px;background:#ffc857;transform-origin:left;animation:craneSwing 6s ease-in-out infinite}.crane:after{content:"";position:absolute;left:120px;top:0;width:2px;height:110px;background:#ffc85780}
+@keyframes craneSwing{50%{transform:rotate(8deg)}}
+.scanline{position:absolute;left:0;right:0;top:0;height:2px;background:#4f7cff;box-shadow:0 0 16px #4f7cff;animation:civilScan 4s linear infinite}@keyframes civilScan{to{top:100%}}
+
+/* software */
+.software-world{background:radial-gradient(circle at 30% 20%,#4f7cff22,transparent 30%),linear-gradient(145deg,#080b12,#07080b)}
+.code-window{position:absolute;left:8%;right:8%;top:11%;bottom:19%;border:1px solid #ffffff14;border-radius:20px;background:#0b0e15;overflow:hidden;box-shadow:0 30px 70px #0006}
+.code-top{height:36px;border-bottom:1px solid #ffffff10;display:flex;align-items:center;gap:6px;padding:0 12px}.code-top i{width:8px;height:8px;border-radius:50%;background:#ffffff2b}
+.code-lines{padding:16px;font:11px/1.8 ui-monospace,SFMono-Regular,Menlo,monospace;color:#aeb6c6}.code-lines span{display:block;white-space:nowrap;overflow:hidden;width:0;animation:typeLine 6s steps(42,end) infinite}.code-lines span:nth-child(2){animation-delay:.6s;color:#c8ff56}.code-lines span:nth-child(3){animation-delay:1.2s;color:#8b7cff}.code-lines span:nth-child(4){animation-delay:1.8s;color:#ff8a67}.code-lines span:nth-child(5){animation-delay:2.4s;color:#86d5ff}
+@keyframes typeLine{0%,10%{width:0}40%,80%{width:100%}100%{width:0}}
+.software-chip{position:absolute;width:92px;height:92px;border-radius:24px;border:1px solid #ffffff16;background:#121722;display:grid;place-items:center;font-weight:900;box-shadow:0 24px 60px #0005;animation:chipFloat 6s ease-in-out infinite}.software-chip.a{right:8%;top:14%}.software-chip.b{left:7%;bottom:11%;animation-delay:-2s}.software-chip.c{right:12%;bottom:9%;animation-delay:-4s}@keyframes chipFloat{50%{transform:translateY(-12px) rotate(4deg)}}
+.data-stream{position:absolute;left:50%;top:50%;width:1px;height:70%;background:linear-gradient(180deg,transparent,#4f7cff,#c8ff56,transparent);transform:translate(-50%,-50%);box-shadow:0 0 18px #4f7cff;animation:dataPulse 2.4s ease-in-out infinite}@keyframes dataPulse{50%{opacity:.25;height:45%}}
+
+@media(max-width:900px){.world-grid{grid-template-columns:1fr}.world{min-height:460px}.world p{display:none}}
+@media(prefers-reduced-motion:reduce){.truck,.route-line path,.ad-orbit,.funnel,.metric-float,.tower,.crane:before,.scanline,.code-lines span,.software-chip,.data-stream{animation:none!important}}
+
+
+/* Cinema website line — Wedding Shedding inspired, rebuilt for AJAYNXT */
+.cinema-line{padding:120px 0;position:relative}
+.cinema-toolbar{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:0 0 24px}
+.cinema-theme{display:flex;gap:7px;padding:5px;border:1px solid var(--line);border-radius:999px;background:#ffffff08}
+.cinema-theme button{border:0;border-radius:999px;padding:9px 13px;background:transparent;color:inherit;font-size:10px;font-weight:900;letter-spacing:.1em;cursor:pointer}
+.cinema-theme button[aria-pressed="true"]{background:#f5f3ed;color:#0a0b0e}
+.cinema-board{--cbg:#08090d;--cpanel:#101218;--cink:#f7f6f1;--cmuted:#9fa5b2;--cline:rgba(255,255,255,.15);--cgold:#d8aa4d;background:var(--cbg);color:var(--cink);border:1px solid var(--cline);border-radius:34px;padding:clamp(14px,2vw,24px);transition:background .45s,color .45s,border-color .45s}
+.cinema-board[data-theme="light"]{--cbg:#f4f0e8;--cpanel:#fffdf8;--cink:#211d18;--cmuted:#766d64;--cline:#d8cfc3;--cgold:#9a6c24}
+.cinema-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}
+.cinema-card{position:relative;overflow:hidden;min-height:500px;border:1px solid var(--cline);border-radius:26px;background:var(--cpanel);transition:background .45s,border-color .45s}
+.cinema-card.wide{grid-column:1/-1;min-height:440px}
+.cinema-card-label{position:absolute;left:16px;top:15px;z-index:8;font:800 10px/1 ui-monospace,monospace;letter-spacing:.13em;text-transform:uppercase;color:var(--cmuted)}
+/* retro camera */
+.retro-camera{position:absolute;inset:54px 18px 18px;display:grid;grid-template-columns:minmax(0,1fr) 118px;gap:14px}
+.retro-screen{position:relative;overflow:hidden;border:10px solid color-mix(in srgb,var(--cpanel) 70%,#000 30%);border-radius:22px;background:#030405;box-shadow:inset 0 0 0 1px var(--cline)}
+.retro-slide{position:absolute;inset:0;opacity:0;transform:scale(1.035);transition:opacity .45s,transform 1.2s var(--ease)}
+.retro-slide.is-on{opacity:1;transform:scale(1)}
+.retro-slide img{width:100%;height:100%;object-fit:cover}
+.retro-glass{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#ffffff08,transparent 35%,#0003),radial-gradient(circle at center,transparent 48%,#0007)}
+.retro-grid{position:absolute;inset:0;background-image:linear-gradient(90deg,transparent 33%,#fff3 33.15%,transparent 33.3%,transparent 66.6%,#fff3 66.75%,transparent 66.9%),linear-gradient(transparent 33%,#fff3 33.15%,transparent 33.3%,transparent 66.6%,#fff3 66.75%,transparent 66.9%);opacity:.42}
+.retro-hud{position:absolute;inset:12px;color:#eaffd0;font:700 9px ui-monospace,monospace;letter-spacing:.06em;text-shadow:0 0 8px #b7ff7666}
+.retro-hud .tl{position:absolute;left:0;top:0}.retro-hud .tr{position:absolute;right:0;top:0;text-align:right}.retro-hud .bl{position:absolute;left:0;bottom:0}.retro-hud .br{position:absolute;right:0;bottom:0}
+.retro-af{position:absolute;left:50%;top:50%;width:86px;height:58px;border:1px solid #b7ff76;transform:translate(-50%,-50%);box-shadow:0 0 18px #b7ff7633}.retro-af:before,.retro-af:after{content:"";position:absolute;background:#b7ff76;left:50%;top:50%;transform:translate(-50%,-50%)}.retro-af:before{width:9px;height:1px}.retro-af:after{width:1px;height:9px}
+.retro-af.lock{animation:afLock .55s ease}@keyframes afLock{0%{transform:translate(-50%,-50%) scale(1.3);opacity:.2}100%{transform:translate(-50%,-50%) scale(1);opacity:1}}
+.retro-prog{position:absolute;left:0;right:0;bottom:0;height:2px;background:#ffffff20}.retro-prog i{display:block;height:100%;width:0;background:var(--cgold)}.retro-prog.run i{animation:retroProg 5s linear forwards}@keyframes retroProg{to{width:100%}}
+.retro-controls{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:13px;border-radius:20px;border:1px solid var(--cline);background:color-mix(in srgb,var(--cpanel) 92%,#000 8%);padding:12px}
+.dpad{display:grid;grid-template-columns:34px 34px 34px;grid-template-rows:34px 34px 34px;gap:4px}.dpad button,.retro-play{border:1px solid var(--cline);background:transparent;color:var(--cink);border-radius:9px;cursor:pointer;font-weight:900}.dpad .up{grid-column:2}.dpad .left{grid-column:1;grid-row:2}.dpad .ok{grid-column:2;grid-row:2;border-radius:50%;background:var(--cgold);color:#111}.dpad .right{grid-column:3;grid-row:2}.dpad .down{grid-column:2;grid-row:3}.retro-play{width:100%;min-height:38px;font-size:10px;letter-spacing:.08em}.dpad button:active,.retro-play:active{transform:scale(.92)}
+/* filmstrip */
+.filmstrip-stage{position:absolute;inset:58px 16px 18px;display:flex;flex-direction:column;justify-content:center;gap:18px}
+.film-edge{display:flex;justify-content:space-between;gap:16px;font:800 9px/1 ui-monospace,monospace;letter-spacing:.12em;color:var(--cmuted);white-space:nowrap;overflow:hidden}
+.film-rail{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:8px;border-block:12px solid var(--cink);background:var(--cink)}
+.film-frame{position:relative;aspect-ratio:4/5;overflow:hidden;background:#111;cursor:pointer;transition:transform .45s var(--ease),filter .45s}
+.film-frame img{width:100%;height:100%;object-fit:cover;filter:saturate(.78);transition:transform .65s var(--ease),filter .4s}
+.film-frame:hover,.film-frame.is-hot{transform:translateY(-10px) scale(1.045);z-index:3}.film-frame:hover img,.film-frame.is-hot img{filter:saturate(1.1);transform:scale(1.06)}
+.film-num{position:absolute;left:8px;top:7px;color:white;font:900 10px ui-monospace,monospace;text-shadow:0 1px 7px #000}.film-badge{position:absolute;left:8px;bottom:7px;padding:5px 7px;background:#090a0dcc;color:white;font:800 9px ui-monospace,monospace;letter-spacing:.08em}
+.film-labels{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.film-label{padding:9px 7px;border-top:1px solid var(--cline);color:var(--cmuted);font-size:10px}.film-label b{display:block;color:var(--cink);font-size:11px;margin-bottom:3px}
+/* accordion */
+.accordion-stage{position:absolute;inset:58px 16px 18px;display:flex;gap:6px;overflow:hidden}
+.acc-item{position:relative;flex:1;min-width:0;overflow:hidden;border-radius:18px;border:1px solid var(--cline);background:#111;transition:flex .8s var(--ease),filter .45s}
+.acc-item.is-active{flex:4}.acc-item img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.72) brightness(.75);transition:transform 1s var(--ease),filter .5s}.acc-item.is-active img{filter:saturate(1.08) brightness(.9);transform:scale(1.04)}
+.acc-shade{position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,#000c)}
+.acc-copy{position:absolute;left:16px;bottom:15px;right:16px;color:white;z-index:2}.acc-copy small{font:800 9px ui-monospace,monospace;letter-spacing:.12em}.acc-copy h3{font-size:clamp(20px,3vw,42px);margin:5px 0 0;line-height:.95;letter-spacing:-.04em}.acc-item:not(.is-active) .acc-copy h3{writing-mode:vertical-rl;transform:rotate(180deg);font-size:14px;letter-spacing:.02em}.acc-item:not(.is-active) .acc-copy small{display:none}
+.cinema-note{margin-top:14px;color:var(--cmuted);font-size:11px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:900px){.cinema-grid{grid-template-columns:1fr}.cinema-card,.cinema-card.wide{min-height:450px}.retro-camera{grid-template-columns:1fr}.retro-controls{position:absolute;right:10px;bottom:10px;width:108px;background:color-mix(in srgb,var(--cpanel) 84%,transparent)}.film-rail,.film-labels{grid-template-columns:repeat(4,minmax(110px,1fr));width:max-content}.filmstrip-stage{overflow-x:auto}.film-edge{display:none}}
+@media(max-width:600px){.cinema-line{padding:78px 0}.cinema-toolbar{align-items:flex-start;flex-direction:column}.cinema-card,.cinema-card.wide{min-height:390px}.retro-camera{inset:48px 10px 10px}.filmstrip-stage,.accordion-stage{inset:48px 10px 10px}.accordion-stage{gap:3px}.acc-item.is-active{flex:6}}
+@media(prefers-reduced-motion:reduce){.retro-slide,.film-frame,.film-frame img,.acc-item,.acc-item img{transition:none}.retro-prog.run i{animation:none}}
+
+
+/* Global dual theme for crazy.ajaynxt.com */
+.featured-ui{background:linear-gradient(135deg,#fff1dc,#ead0b2)!important;color:#4f321f!important;border-color:#b88b62!important;font-weight:850!important}
+.featured-crazy{background:linear-gradient(135deg,#ff5e3a,#8b7cff 58%,#4f7cff)!important;color:#fff!important;border-color:transparent!important;font-weight:900!important;box-shadow:0 8px 26px #8b7cff3d!important}
+.crazy-theme-toggle{cursor:pointer}
+html[data-crazy-theme="light"]{--bg:#f1eee7;--ink:#17191e;--muted:#666b76;--line:rgba(20,24,32,.15);--hot:#d94f38;--lime:#6b8f20;--violet:#6c5ce7}
+html[data-crazy-theme="light"] body{background:#f1eee7;color:#17191e}
+html[data-crazy-theme="light"] .top{background:rgba(245,242,235,.72)}
+html[data-crazy-theme="light"] .marquee{background:#e8e3d9}
+html[data-crazy-theme="light"] .panel,
+html[data-crazy-theme="light"] .browser-scene,
+html[data-crazy-theme="light"] .device-scene,
+html[data-crazy-theme="light"] .dash-main,
+html[data-crazy-theme="light"] .dash-side,
+html[data-crazy-theme="light"] .card3,
+html[data-crazy-theme="light"] .mix-card,
+html[data-crazy-theme="light"] .world,
+html[data-crazy-theme="light"] .topo-shell{background:#fffdf8!important;color:#17191e}
+html[data-crazy-theme="light"] .float-ui,
+html[data-crazy-theme="light"] .browser-shell,
+html[data-crazy-theme="light"] .code-window,
+html[data-crazy-theme="light"] .camera-shell{background:#f7f3eb!important;color:#17191e}
+html[data-crazy-theme="light"] .stroke{-webkit-text-stroke-color:rgba(23,25,30,.55)}
+html[data-crazy-theme="light"] .typewall b{color:#17191e}
+html[data-crazy-theme="light"] .typewall b:nth-child(2){color:transparent;-webkit-text-stroke-color:#17191e88}
+html[data-crazy-theme="light"] .noise{opacity:.025}
+html[data-crazy-theme="light"] .o1{background:#ff5e3a25}
+html[data-crazy-theme="light"] .o2{background:#8b7cff25}
+html[data-crazy-theme="light"] .o3{background:#4f7cff1f}
+@media(max-width:680px){.top nav .featured-ui{display:none}.crazy-theme-toggle{padding:9px 11px}}
+
+/* Colourful evolving Crazy Lab — less black, more film colour */
+:root{--crazy-a:#ff6b5f;--crazy-b:#7b61ff;--crazy-c:#42d7c6;--crazy-d:#ffd36a;--crazy-soft:rgba(123,97,255,.18)}
+body{
+  background:
+    radial-gradient(circle at 12% 12%,color-mix(in srgb,var(--crazy-a) 34%,transparent),transparent 32%),
+    radial-gradient(circle at 88% 24%,color-mix(in srgb,var(--crazy-b) 30%,transparent),transparent 31%),
+    radial-gradient(circle at 55% 86%,color-mix(in srgb,var(--crazy-c) 24%,transparent),transparent 36%),
+    linear-gradient(135deg,#17131d 0%,#15202b 48%,#201827 100%)!important;
+  transition:background 1.5s ease,color 1s ease
+}
+.top{background:linear-gradient(90deg,rgba(26,18,31,.66),rgba(18,31,39,.6))!important}
+.hero-card,.panel,.browser-scene,.device-scene,.dash-main,.dash-side,.card3,.mix-card,.world,.topo-shell{
+  background:
+    radial-gradient(circle at 82% 18%,color-mix(in srgb,var(--crazy-b) 24%,transparent),transparent 34%),
+    linear-gradient(145deg,color-mix(in srgb,var(--crazy-a) 10%,#20202a),color-mix(in srgb,var(--crazy-c) 8%,#111923))!important
+}
+.hero-card:before{background:radial-gradient(circle at var(--x,50%) var(--y,50%),color-mix(in srgb,var(--crazy-d) 34%,transparent),transparent 37%)!important}
+.marquee{background:linear-gradient(90deg,color-mix(in srgb,var(--crazy-a) 18%,#22202a),color-mix(in srgb,var(--crazy-b) 20%,#1d2330),color-mix(in srgb,var(--crazy-c) 16%,#1d2528))!important}
+.poster-canvas{background:linear-gradient(135deg,color-mix(in srgb,var(--crazy-a) 42%,#24202b),color-mix(in srgb,var(--crazy-b) 44%,#1d2431),color-mix(in srgb,var(--crazy-c) 38%,#1d2d2b))!important}
+.cinema-board{
+  --cbg:color-mix(in srgb,var(--crazy-b) 13%,#25242a);
+  --cpanel:color-mix(in srgb,var(--crazy-a) 9%,#2d2a30);
+  --cink:#fffaf3;--cmuted:#d3c8c2;--cline:rgba(255,255,255,.22);--cgold:var(--crazy-d);
+  background:
+    radial-gradient(circle at 8% 12%,color-mix(in srgb,var(--crazy-a) 32%,transparent),transparent 29%),
+    radial-gradient(circle at 92% 72%,color-mix(in srgb,var(--crazy-c) 28%,transparent),transparent 30%),
+    linear-gradient(135deg,color-mix(in srgb,var(--crazy-b) 18%,#28262c),color-mix(in srgb,var(--crazy-a) 11%,#252b31))!important;
+  box-shadow:0 30px 100px color-mix(in srgb,var(--crazy-b) 18%,transparent)
+}
+.cinema-card{
+  background:
+    linear-gradient(145deg,color-mix(in srgb,var(--crazy-a) 12%,var(--cpanel)),color-mix(in srgb,var(--crazy-c) 8%,var(--cpanel)))!important
+}
+.retro-screen{
+  border-color:color-mix(in srgb,var(--crazy-d) 28%,#3c3230)!important;
+  background:#171514!important;
+  box-shadow:inset 0 0 0 1px #ffffff24,0 22px 45px #3b1f1e2b!important
+}
+.retro-screen:before,.retro-screen:after{
+  content:"";position:absolute;z-index:7;left:0;right:0;height:15px;pointer-events:none;
+  background:
+    radial-gradient(ellipse at center,#171514 0 46%,transparent 49%) 0 0/24px 12px repeat-x,
+    linear-gradient(90deg,var(--crazy-d),color-mix(in srgb,var(--crazy-a) 70%,var(--crazy-d)),var(--crazy-d))
+}
+.retro-screen:before{top:0}.retro-screen:after{bottom:0;transform:rotate(180deg)}
+.retro-slide.is-on img{animation:filmGate .55s steps(3,end)}
+@keyframes filmGate{0%{transform:translate3d(-1px,1px,0) scale(1.015)}35%{transform:translate3d(2px,-1px,0) scale(1.012)}70%{transform:translate3d(-1px,0,0) scale(1.008)}100%{transform:none}}
+.retro-glass:after{content:"";position:absolute;inset:-20%;background:linear-gradient(105deg,transparent 35%,color-mix(in srgb,var(--crazy-a) 35%,transparent) 46%,color-mix(in srgb,var(--crazy-d) 28%,transparent) 53%,transparent 66%);transform:translateX(-90%);animation:filmLeak 9s ease-in-out infinite}
+@keyframes filmLeak{0%,62%,100%{transform:translateX(-90%);opacity:0}68%{opacity:.72}78%{transform:translateX(80%);opacity:.25}}
+.film-rail{
+  position:relative;
+  border-block:20px solid #4b3425!important;
+  background:linear-gradient(90deg,#6a4730,#bd8248,#6c4632)!important;
+  padding:8px 10px!important;
+  box-shadow:inset 0 2px #e5b57266,inset 0 -2px #24150e88
+}
+.film-rail:before,.film-rail:after{
+  content:"";position:absolute;left:0;right:0;height:11px;z-index:8;pointer-events:none;
+  background:repeating-linear-gradient(90deg,transparent 0 7px,#f3d3a1 7px 18px,transparent 18px 26px)
+}
+.film-rail:before{top:-16px}.film-rail:after{bottom:-16px}
+.film-frame{background:#35271e!important;border:2px solid #8c633f;box-shadow:0 0 0 1px #f0c99033}
+.film-frame img{filter:saturate(1.02) sepia(.08) contrast(1.03)!important}
+.film-frame.is-hot{box-shadow:0 14px 35px color-mix(in srgb,var(--crazy-a) 35%,transparent),0 0 0 2px var(--crazy-d)}
+.film-badge{background:linear-gradient(90deg,color-mix(in srgb,var(--crazy-a) 88%,#000),color-mix(in srgb,var(--crazy-b) 78%,#000))!important}
+.acc-item{border-color:color-mix(in srgb,var(--crazy-d) 35%,var(--cline))!important}
+.acc-item.is-active{box-shadow:0 20px 50px color-mix(in srgb,var(--crazy-b) 24%,transparent)}
+.crazy-live-name{
+  display:inline-flex;align-items:center;gap:8px;margin-top:9px;padding:7px 10px;border-radius:999px;
+  background:linear-gradient(90deg,var(--crazy-a),var(--crazy-b),var(--crazy-c));color:#fff;
+  font:900 10px ui-monospace,monospace;letter-spacing:.11em;text-transform:uppercase;
+  box-shadow:0 8px 22px color-mix(in srgb,var(--crazy-b) 25%,transparent);
+  transition:background 1s ease,transform .35s var(--ease)
+}
+.crazy-live-name:before{content:"●";color:var(--crazy-d);text-shadow:0 0 10px currentColor}
+.crazy-live-name.is-changing{transform:translateY(-3px) scale(1.025)}
+.section-kicker,.eyebrow{color:var(--crazy-d)!important}
+.chart path{stroke:var(--crazy-c)!important}
+.cta-box{background:linear-gradient(135deg,color-mix(in srgb,var(--crazy-a) 28%,transparent),color-mix(in srgb,var(--crazy-b) 26%,transparent),color-mix(in srgb,var(--crazy-c) 22%,transparent))!important}
+html[data-crazy-theme="light"] body{
+  background:
+    radial-gradient(circle at 14% 10%,color-mix(in srgb,var(--crazy-a) 18%,transparent),transparent 33%),
+    radial-gradient(circle at 86% 24%,color-mix(in srgb,var(--crazy-b) 16%,transparent),transparent 30%),
+    radial-gradient(circle at 52% 88%,color-mix(in srgb,var(--crazy-c) 15%,transparent),transparent 38%),
+    linear-gradient(135deg,#fff7ed,#f3f0ff 48%,#eefcf8)!important
+}
+html[data-crazy-theme="light"] .cinema-board{
+  --cbg:#fff8ef;--cpanel:#fffdf8;--cink:#28231f;--cmuted:#776b62;--cline:#d9c9b9;
+  background:linear-gradient(135deg,#fff1dc,#f1e9ff 54%,#eafbf6)!important
+}
+@media(prefers-reduced-motion:reduce){.retro-glass:after,.retro-slide.is-on img{animation:none!important}}
+
+</style>
+<link rel="stylesheet" href="https://crazy.ajaynxt.com/code-vault.css">
+<link rel="stylesheet" href="https://crazy.ajaynxt.com/lab-map.css">
+<link rel="stylesheet" href="https://crazy.ajaynxt.com/brand-system.css">
+<link rel="stylesheet" href="https://crazy.ajaynxt.com/mobile-polish.css">
+<link rel="stylesheet" href="https://crazy.ajaynxt.com/kinetic-type-fix.css">
+<link rel="stylesheet" href="https://crazy.ajaynxt.com/audit-polish.css">
+<link rel="stylesheet" href="https://crazy.ajaynxt.com/cinema-frame.css">
+<style id="light-speed-20261130">
+:root{color-scheme:light}
+html[data-crazy-theme="light"] .hero-card{background:linear-gradient(140deg,#fffdf9,#e8e7ff 55%,#ffe6d7)}
+html[data-crazy-theme="light"] .aj-hero-word{color:rgba(35,26,78,.09)}
+html[data-crazy-theme="light"] .aj-hero-word span{-webkit-text-stroke-color:rgba(35,26,78,.22)}
+html[data-crazy-theme="light"] .aj-hero-tagline,html[data-crazy-theme="light"] .aj-hero-mark{background:#fffdf2e8;color:#242035;border-color:#28213d22;backdrop-filter:none}
+html[data-crazy-theme="light"] .aj-hero-mark em{color:#544e67}
+.noise{display:none}.orb{animation:none;filter:blur(35px);opacity:.26}
+.speed-offscreen,.speed-offscreen *,.speed-offscreen *::before,.speed-offscreen *::after{animation-play-state:paused!important}
+iframe[data-preview-src]{background:linear-gradient(135deg,#fff9ed,#e6e9ff)}
+.library-pagination{display:flex;align-items:center;justify-content:center;gap:12px;padding:16px;flex-wrap:wrap}
+.library-pagination button{font:inherit;font-size:12px;font-weight:800;border:1px solid var(--line);background:#fff;color:#17191e;border-radius:999px;padding:10px 16px;cursor:pointer}
+.library-pagination button:disabled{opacity:.4;cursor:default}
+.library-pagination span{font-size:12px;color:var(--muted)}
+@media(max-width:700px){.orb{display:none}.top{backdrop-filter:none;background:#f1eee7!important}}
+</style>
+<style id="actual-projects-style">
+#all-experiments{scroll-margin-top:80px}.real-project-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding:18px}.real-site-card{display:flex;flex-direction:column;min-width:0;border:1px solid #2222331a;border-radius:20px;overflow:hidden;background:#fff;color:#181821;box-shadow:0 6px 24px #16162e0a;transition:transform .24s,box-shadow .24s}.real-site-card:hover,.real-site-card:focus-visible{transform:translateY(-4px);box-shadow:0 14px 32px #16162e1b}.real-site-cover{position:relative;aspect-ratio:16/10;background:linear-gradient(135deg,#e8e3ff,#ffefd5);overflow:hidden;display:grid;place-items:center}.real-site-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center}.real-site-fallback{font-size:clamp(16px,3vw,30px);font-weight:900;text-align:center;padding:16px;color:#2d2544}.real-site-body{display:grid;gap:8px;padding:14px}.real-site-body small{font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#6252a8}.real-site-body h3{font-size:clamp(17px,2vw,23px);margin:0;letter-spacing:-.03em}.real-site-link{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:12px;font-weight:800;color:#5441a0}.real-site-link span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.library-pagination[hidden]{display:none!important}@media(max-width:900px){.real-project-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:12px}}@media(max-width:490px){.real-project-grid{grid-template-columns:1fr}.real-site-body{padding:12px}}@media(prefers-reduced-motion:reduce){.real-site-card{transition:none}}
+</style><link rel="stylesheet" href="https://crazy.ajaynxt.com/device-stage.css?v=1">
+<style id="nx-world-style">.nx-world-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}.nx-world{display:block;min-width:0;overflow:hidden;border:1px solid #20232b16;background:#fff;border-radius:18px;color:#20232b;text-decoration:none;transition:transform .2s}.nx-world:hover{transform:translateY(-4px)}.nx-world:focus-visible{outline:3px solid #685ce0;outline-offset:3px}.nx-world-cover{aspect-ratio:16/10;position:relative;display:grid;place-items:center;overflow:hidden}.nx-world-cover>span{font-weight:800;font-size:20px}.nx-world-cover img{position:absolute;inset:0;object-fit:cover;width:100%;height:100%}.nx-world-meta{padding:15px;display:grid;gap:9px}.nx-world-meta small{font-size:10px;text-transform:uppercase;color:#5b6470;letter-spacing:.04em}.nx-world-meta strong{font-size:19px;display:flex;justify-content:space-between;gap:4px}.nx-world-meta strong span{color:#6357c1}@media(prefers-reduced-motion:reduce){.nx-world{transition:none}}</style>
+<style id="nx-world-fix">
+#immersive-experiences.nx-worlds{width:min(1380px,calc(100% - 48px));margin:28px auto 64px;padding:clamp(18px,3vw,40px);background:#ffffffd9;border:1px solid #20232b16;border-radius:26px;color:#20232b;scroll-margin-top:90px}
+#nx-world-title{font-size:clamp(36px,5vw,70px);line-height:1;letter-spacing:-.055em;margin:8px 0;color:#20232b}
+#immersive-experiences .nx-world-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+#immersive-experiences .nx-world{background:#fff;border:1px solid #20232b16;box-shadow:0 4px 14px #20232b08;overflow:hidden}
+#immersive-experiences .nx-world-cover{aspect-ratio:16/10;min-height:0}
+#immersive-experiences .nx-world-cover img[hidden]{display:none!important}
+#immersive-experiences .nx-world-cover>span{color:#20232b;text-align:center;padding:12px}
+#immersive-experiences .nx-world-meta{min-height:82px;display:flex;flex-direction:column;justify-content:space-between}
+#immersive-experiences .nx-world-meta small{color:#525e6d;line-height:1.4}
+#immersive-experiences .nx-world-meta strong{color:#20232b;line-height:1.2;font-size:clamp(16px,1.5vw,21px)}
+#immersive-experiences .nx-world:hover{box-shadow:0 10px 28px #20232b12}
+@media(max-width:1000px){#immersive-experiences .nx-world-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){#immersive-experiences.nx-worlds{width:calc(100% - 24px);padding:14px;margin:20px auto 40px;border-radius:18px;scroll-margin-top:75px}#immersive-experiences .nx-world-grid{gap:10px}#immersive-experiences .nx-world-meta{padding:11px;min-height:75px}#immersive-experiences .nx-world-meta small{font-size:9px}#immersive-experiences .nx-world-cover>span{font-size:15px}}
+@media(max-width:340px){#immersive-experiences .nx-world-grid{grid-template-columns:1fr}}
+</style>
+<!-- Direct-route fallback; the full Pages build mirrors all demos and concepts locally. Source revision: bd36f9b314cd412dc24468f836b0c17d2a1522a0 -->
+</head>
+<body>
+<div class="noise"></div><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+<header class="top"><a class="brand" href="https://ajaynxt.com/"><img src="https://ajaynxt.com/assets/brand/logo.png" alt="" width="32" height="32" decoding="async"><span>AJAYNXT / CRAZY LAB</span></a><nav><a class="pill hide-m featured-ui" href="https://ajaynxt.com/showcase.html">UI/UX Showcase</a><a class="pill hide-m" href="#lab-map">Lab Map</a><a class="pill hide-m" href="#all-experiments">121 Projects</a><a class="pill featured-crazy" href="#immersive-experiences">New designs</a><a class="pill" href="https://ajaynxt.com/">Home</a></nav></header>
+<main>
+<section class="hero"><div class="wrap hero-grid"><div><div class="eyebrow">Experimental interface / mixed motion</div><h1>EVERYTHING<br><span class="stroke">MOVES.</span><br>NOTHING FEELS SAME.</h1><p>AJAYNXT — explore cinematic websites, interactive interfaces and 121 original source experiments.</p><div class="nxhero-links"><a class="pill" href="#all-experiments">121 animations ↗</a><a class="pill" href="#immersive-experiences">New immersive designs ↗</a><a class="pill" href="#device-stage">3D Device Showcase ↗</a><a class="pill" href="#cinema">Camera &amp; motion ↗</a></div></div><div class="hero-card reveal nxhero" id="hero-card"><div class="nxhero-photo nxhero-p1"><img src="https://ajaynxt.com/assets/social-media/DgSed80h3cT.webp" alt="AJAYNXT creative preview" fetchpriority="high" loading="eager" decoding="async"></div><div class="nxhero-photo nxhero-p2"><img src="https://ajaynxt.com/assets/social-media/DgPdSVJExsK.webp" alt="AJAYNXT creative preview" decoding="async" loading="lazy"></div><div class="nxhero-photo nxhero-p3"><img src="https://ajaynxt.com/assets/social-media/De_CPNDyiNb.webp" alt="AJAYNXT creative preview" decoding="async" loading="lazy"></div></div></div></section>
+<section id="immersive-experiences" class="nx-worlds" aria-labelledby="nx-world-title"><div style="display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:22px"><div><div style="font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:#666">AJAYNXT / NEW EXPERIENCES</div><h2 id="nx-world-title">Immersive worlds.</h2></div><p style="max-width:350px;color:#555">Nine interactive websites. Choose a concept to explore the complete experience.</p></div><div class="nx-world-grid">
+<a class="nx-world" href="https://crazy.ajaynxt.com/concepts/wild/index.html"><div class="nx-world-cover" style="background:#f2f2f1"><span>Wild</span><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/726b168c-da47-4682-a255-cc3e02f89bae.jpg" width="640" height="400" loading="lazy" decoding="async" alt="" onerror="this.hidden=true"></div><div class="nx-world-meta"><small>01 / Travel · cinematic video</small><strong>Wild <span>↗</span></strong></div></a><a class="nx-world" href="https://crazy.ajaynxt.com/concepts/butterly/index.html"><div class="nx-world-cover" style="background:#dbe6ff"><span>Butterly</span><div style="border-radius:50% / 20%;background:linear-gradient(90deg,#2148ac,#5285f9,#2148ac);padding:26px;color:white;border:3px solid #ceab63;box-shadow:0 12px 25px #243d6544;font:italic bold 28px Georgia">Butterly</div></div><div class="nx-world-meta"><small>02 / Food · 3D product</small><strong>Butterly <span>↗</span></strong></div></a><a class="nx-world" href="https://crazy.ajaynxt.com/concepts/record-wall/index.html"><div class="nx-world-cover" style="background:#eceef0"><span>Record Wall</span><img src="https://images.higgs.ai/?default=1&amp;output=webp&amp;url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261130_090202_4d0fafbd-23da-4c57-9c79-70ab572912b6.png&amp;w=640&amp;q=75" width="640" height="400" loading="lazy" decoding="async" alt="" onerror="this.hidden=true"></div><div class="nx-world-meta"><small>03 / Interactive vinyl room</small><strong>Record Wall <span>↗</span></strong></div></a><a class="nx-world" href="https://crazy.ajaynxt.com/concepts/zestwell/index.html"><div class="nx-world-cover" style="background:#fff2ce"><span>Zestwell</span><img src="https://images.higgs.ai/?default=1&amp;output=webp&amp;url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261120_071134_02d2d6ba-ed91-4c3f-87c4-1354b61b5882.png&amp;w=580&amp;q=75" width="640" height="400" loading="lazy" decoding="async" alt="" onerror="this.hidden=true"></div><div class="nx-world-meta"><small>04 / Walkable art gallery</small><strong>Zestwell <span>↗</span></strong></div></a><a class="nx-world" href="https://ajaynxt.com/aeris.html"><div class="nx-world-cover" style="background:#e8e9f0"><span>AERIS Sky Homes</span><img src="https://ajaynxt.com/assets/showcase-first-frames/aeris.webp" width="640" height="400" loading="lazy" decoding="async" alt="" onerror="this.hidden=true"></div><div class="nx-world-meta"><small>05 / Infinite architectural zoom</small><strong>AERIS Sky Homes <span>↗</span></strong></div></a><a class="nx-world" href="https://ajaynxt.com/tidewell.html"><div class="nx-world-cover" style="background:#f1ecea"><span>Tidewell</span><img src="https://images.higgs.ai/?default=1&amp;output=webp&amp;url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261118_061436_77e1a13d-60a0-4746-bf7b-53b2365609f5.png&amp;w=640&amp;q=75" width="640" height="400" loading="lazy" decoding="async" alt="" onerror="this.hidden=true"></div><div class="nx-world-meta"><small>06 / Coastal scroll story</small><strong>Tidewell <span>↗</span></strong></div></a><a class="nx-world" href="https://ajaynxt.com/vinyl.html"><div class="nx-world-cover" style="background:#f1ecea"><span>Vinyl</span><img src="https://images.higgs.ai/?default=1&amp;output=webp&amp;url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260908_122011_59c97465-4d23-4fdc-ac40-f6832f573e28.png&amp;w=640&amp;q=75" width="640" height="400" loading="lazy" decoding="async" alt="" onerror="this.hidden=true"></div><div class="nx-world-meta"><small>07 / Cinematic video hero</small><strong>Vinyl <span>↗</span></strong></div></a><a class="nx-world" href="https://ajaynxt.com/viktor-oddy.html"><div class="nx-world-cover" style="background:#f1ecea"><span>Viktor Oddy</span><img src="https://images.higgs.ai/?default=1&amp;output=webp&amp;url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260330_103804_7aa5494f-4d5b-432e-9dc7-20715275f143.png&amp;w=640&amp;q=75" width="640" height="400" loading="lazy" decoding="async" alt="" onerror="this.hidden=true"></div><div class="nx-world-meta"><small>08 / Studio portfolio</small><strong>Viktor Oddy <span>↗</span></strong></div></a><a class="nx-world" href="https://ajaynxt.com/viktor-motion.html"><div class="nx-world-cover" style="background:#f6e6f4"><span>Viktor Motion</span><img src="https://ajaynxt.com/assets/showcase-first-frames/viktor-motion.svg" width="960" height="600" loading="lazy" decoding="async" alt="Illustrative portfolio cover"></div><div class="nx-world-meta"><small>09 / Cinematic video hero</small><strong>Viktor Motion <span>↗</span></strong></div></a></div></section>
+<section id="device-stage" class="nxstage" aria-labelledby="nxstage-title">
+  <div class="nxstage-head"><div><span class="nxstage-kicker">AJAYNXT / CENTER STAGE · 01—05</span><h2 id="nxstage-title">Digital work.<br><em>In motion.</em></h2></div><p>Five cinematic perspectives on real websites. Responsive screens, precise movement and the character of each brand.</p></div>
+  <div class="nxstage-shell" data-scene="multi">
+    <div class="nxstage-top"><span><i></i> <b data-nx-brand>Safar Sathi</b> <small> / SELECTED WORK</small></span><span data-nx-count>01 / 05</span></div>
+    <div class="nxstage-scene" aria-hidden="true">
+      <div class="nxstage-assembly">
+        <div class="nxstage-device nxstage-primary"><div class="nxstage-chrome"><i></i><i></i><i></i><span data-nx-host>safarsathi.in</span></div><div class="nxstage-screen"><img data-nx-image src="https://ajaynxt.com/assets/client-previews/safar-sathi-home-800w.webp" width="800" height="500" loading="lazy" decoding="async" alt=""></div><div class="nxstage-laptop-base"></div></div>
+        <div class="nxstage-device nxstage-phone nxstage-phone-left"><div class="nxstage-screen"><img data-nx-image width="480" height="600" loading="lazy" decoding="async" alt=""></div></div>
+        <div class="nxstage-device nxstage-phone nxstage-phone-right"><div class="nxstage-screen"><img data-nx-image width="480" height="600" loading="lazy" decoding="async" alt=""></div></div>
+      </div>
+    </div>
+    <div class="nxstage-bottom"><div><small data-nx-label>01 / RESPONSIVE</small><strong data-nx-title>Multi-device panorama</strong></div><a data-nx-link href="https://safarsathi.in/">Visit project <span aria-hidden="true">↗</span></a></div>
+  </div>
+  <div class="nxstage-controls" role="group" aria-label="Select animation"><button type="button" data-nx-scene="0" aria-pressed="true"><span>01</span> Multi-device</button><button type="button" data-nx-scene="1" aria-pressed="false"><span>02</span> Scroll card</button><button type="button" data-nx-scene="2" aria-pressed="false"><span>03</span> Silver spin</button><button type="button" data-nx-scene="3" aria-pressed="false"><span>04</span> Black zoom</button><button type="button" data-nx-scene="4" aria-pressed="false"><span>05</span> Brand browser</button><button type="button" data-nx-pause aria-pressed="false" aria-label="Pause automatic animation">Ⅱ <span>Pause</span></button></div>
+  <div class="nxstage-note"><span>CSS 3D · Real project screenshots · No 3D engine</span><a href="#all-experiments">Explore the full animation library ↘</a></div>
+</section>
+
+<section class="experiment-library" id="all-experiments"><div class="wrap"><div class="library-shell reveal">
+ <div class="library-head"><div><div class="section-kicker">14 / complete source index</div><h2>All 121.<br>Nothing hidden.</h2><p>Explore all 121 source-based experiments in compact pages. Filter by branch, watch live previews, and open the interactive demo. Original assets or dependencies that are missing are clearly identified.</p></div><div class="library-count">121<small>projects</small></div></div>
+ <div class="library-tools">
+ <input class="library-search" id="library-search" type="search" placeholder="Search 121 projects…" aria-label="Search project library">
+ <button class="library-filter is-active" type="button" data-library-filter="all">All</button>
+ <button class="library-filter" type="button" data-library-filter="3d">3D</button>
+ <button class="library-filter" type="button" data-library-filter="particles">Particles</button>
+ <button class="library-filter" type="button" data-library-filter="ui">UI</button>
+ <button class="library-filter" type="button" data-library-filter="cursor">Cursor</button>
+ <button class="library-filter" type="button" data-library-filter="gallery">Gallery</button>
+ <button class="library-filter" type="button" data-library-filter="games">Games</button>
+ <button class="library-filter" type="button" data-library-filter="stories">Stories</button>
+ <button class="library-filter" type="button" data-library-filter="experiments">Experiments</button>
+ <span class="library-meta" id="library-meta">121 projects</span>
+ </div>
+ <div class="library-grid" id="experiment-grid" aria-live="polite"></div><nav class="library-pagination" id="library-pagination" aria-label="Experiment pages"></nav><div class="library-empty" id="library-empty">No matching project in this branch.</div>
+ </div></div></section>
+
+<div class="marquee"><div class="track"><span>Motion UI</span><span>Live Web Frames</span><span>Kinetic Type</span><span>Spatial UX</span><span>3D Cards</span><span>Reactive Light</span><span>Dashboards</span><span>Scroll Motion</span><span>Motion UI</span><span>Live Web Frames</span><span>Kinetic Type</span><span>Spatial UX</span><span>3D Cards</span><span>Reactive Light</span><span>Dashboards</span><span>Scroll Motion</span></div></div>
+<section class="lab-map" id="lab-map"><div class="wrap"><div class="lab-map-shell reveal">
+ <div class="lab-map-top"><div><div class="section-kicker">AJAYNXT / LAB MAP</div><h2>Choose a branch.<br>Explore the system.</h2></div><p>Featured live experiments stay visual and interactive. The complete 121-project source collection is organised below so nothing gets lost in one giant page.</p></div>
+ <div class="lab-branches">
+ <button class="lab-branch" type="button" data-lab-filter="3d"><small>Branch 01</small><b>3D / DEPTH</b><span data-branch-count="3d">7 projects</span></button>
+ <button class="lab-branch" type="button" data-lab-filter="particles"><small>Branch 02</small><b>PARTICLES / WORLDS</b><span data-branch-count="particles">17 projects</span></button>
+ <button class="lab-branch" type="button" data-lab-filter="ui"><small>Branch 03</small><b>UI / INTERFACES</b><span data-branch-count="ui">28 projects</span></button>
+ <button class="lab-branch" type="button" data-lab-filter="cursor"><small>Branch 04</small><b>CURSOR / INTERACTION</b><span data-branch-count="cursor">10 projects</span></button>
+ <button class="lab-branch" type="button" data-lab-filter="gallery"><small>Branch 05</small><b>GALLERY / MOTION</b><span data-branch-count="gallery">6 projects</span></button>
+ <button class="lab-branch" type="button" data-lab-filter="games"><small>Branch 06</small><b>GAMES / PLAY</b><span data-branch-count="games">6 projects</span></button>
+ <button class="lab-branch" type="button" data-lab-filter="stories"><small>Branch 07</small><b>STORIES / SEASONAL</b><span data-branch-count="stories">28 projects</span></button>
+ <button class="lab-branch" type="button" data-lab-filter="experiments"><small>Branch 08</small><b>EXPERIMENTS</b><span data-branch-count="experiments">19 projects</span></button>
+ </div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><a class="pill" href="#cinema">Film / Camera line ↘</a><a class="pill" href="#scroll-gallery">Live websites ↘</a><a class="pill" href="#code-vault">Featured code worlds ↘</a><a class="pill" href="#all-experiments">Full 121 library ↘</a></div>
+ </div></div></section>
+<section class="section" id="live-ui"><div class="wrap"><div class="head reveal"><div><div class="section-kicker">01 / live interfaces</div><h2 class="big-title">Real UI.<br>Still moving.</h2></div><p>Live AJAYNXT demos embedded directly into the composition instead of static screenshots.</p></div><div class="motion-grid">
+<div class="browser-scene reveal"><div class="browser-shell"><div class="browser-head"><i></i><i></i><i></i><span style="margin-left:8px;font-size:11px;color:var(--muted)">motion-lab.html</span></div><img class="aj-site-poster" src="https://ajaynxt.com/assets/showcase-first-frames/motion-lab.webp?v=3" alt="motion lab preview" loading="lazy" decoding="async"><iframe class="browser-frame" data-preview-src="https://ajaynxt.com/motion-lab.html" title="AJAYNXT motion lab live preview" loading="lazy"></iframe><a class="aj-site-open" href="https://ajaynxt.com/motion-lab.html">OPEN LIVE ↗</a><div class="browser-overlay"></div></div></div>
+<div class="device-scene reveal"><div class="phone one"><div class="phone-screen"><div class="dot"></div><b>Motion-first<br>mobile UI</b><span></span><span></span><div class="tile"></div></div></div><div class="phone two"><div class="phone-screen"><div class="dot"></div><b>Layered<br>interaction</b><span></span><span></span><div class="tile"></div></div></div></div>
+</div></div></section>
+
+<section class="lab"><div class="wrap"><div class="head reveal"><h2>Five motion languages.<br>One giant canvas.</h2><p>Different effects are intentionally mixed so no two sections behave the same.</p></div><div class="deck">
+<article class="panel p1 reveal"><span class="tag">02 / kinetic interface</span><div class="typewall"><b>DESIGN</b><b>MOTION</b><b>SYSTEM</b></div><h3>Kinetic typography.</h3></article>
+<article class="panel p2 reveal"><span class="tag">03 / orbit</span><div class="rings"><i></i><i></i><i></i></div><h3>Spatial rhythm.</h3></article>
+<article class="panel p3 reveal"><span class="tag">04 / cursor field</span><div class="cursor-field" id="cursor-field"></div><h3>Reactive light.</h3></article>
+<article class="panel p4 reveal"><span class="tag">05 / layered cards</span><div class="stack"><span></span><span></span><span></span></div><h3>Depth without clutter.</h3></article>
+<article class="panel p5 reveal"><span class="tag">06 / motion timeline</span><div class="scan"></div><div class="timeline"><i></i><i></i><i></i><i></i></div><h3>Motion explains progress.</h3></article>
+</div></div></section>
+
+<section class="sticky-wrap" id="scroll-gallery"><div class="sticky-stage"><div class="horizontal-track" id="horizontal-track">
+<div class="h-card"><img class="aj-site-poster" src="https://ajaynxt.com/assets/showcase-first-frames/noche-viva.webp?v=3" alt="noche viva preview" loading="lazy" decoding="async"><iframe data-preview-src="https://ajaynxt.com/noche-viva.html" title="Noche Viva live UI" loading="lazy"></iframe><a class="aj-site-open" href="https://ajaynxt.com/noche-viva.html">OPEN LIVE ↗</a><span class="label">Noche Viva / editorial motion</span></div>
+<div class="h-card"><img class="aj-site-poster" src="https://ajaynxt.com/assets/showcase-first-frames/studio-workspace.webp?v=3" alt="studio workspace preview" loading="lazy" decoding="async"><iframe data-preview-src="https://ajaynxt.com/studio-workspace.html" title="Studio workspace live UI" loading="lazy"></iframe><a class="aj-site-open" href="https://ajaynxt.com/studio-workspace.html">OPEN LIVE ↗</a><span class="label">Studio Workspace / dashboard motion</span></div>
+<div class="h-card"><img class="aj-site-poster" src="https://ajaynxt.com/assets/showcase-first-frames/frostgate-kitchen.webp?v=3" alt="frostgate kitchen preview" loading="lazy" decoding="async"><iframe data-preview-src="https://ajaynxt.com/frostgate-kitchen.html" title="Frostgate live UI" loading="lazy"></iframe><a class="aj-site-open" href="https://ajaynxt.com/frostgate-kitchen.html">OPEN LIVE ↗</a><span class="label">Frostgate / cinematic web</span></div>
+<div class="h-card"><img class="aj-site-poster" src="https://ajaynxt.com/assets/showcase-first-frames/nova-ai.webp?v=3" alt="nova ai preview" loading="lazy" decoding="async"><iframe data-preview-src="https://ajaynxt.com/nova-ai.html" title="Nova AI live UI" loading="lazy"></iframe><a class="aj-site-open" href="https://ajaynxt.com/nova-ai.html">OPEN LIVE ↗</a><span class="label">Nova AI / product interface</span></div>
+<div class="h-card"><img class="aj-site-poster" src="https://ajaynxt.com/assets/showcase-first-frames/savarra.webp?v=3" alt="savarra preview" loading="lazy" decoding="async"><iframe data-preview-src="https://ajaynxt.com/savarra.html" title="Savarra live UI" loading="lazy"></iframe><a class="aj-site-open" href="https://ajaynxt.com/savarra.html">OPEN LIVE ↗</a><span class="label">Savarra / scroll narrative</span></div>
+</div></div></section>
+
+<section class="section"><div class="wrap"><div class="head reveal"><div><div class="section-kicker">07 / dashboard motion</div><h2 class="big-title">Data can<br>move too.</h2></div><p>Animated metrics, activity states and a chart that draws itself continuously.</p></div><div class="dashboard">
+<div class="dash-main reveal"><div class="dash-ui"><div class="dash-top"><div><small class="muted">Performance / this week</small><h3 style="font-size:34px;margin:5px 0 0">Growth overview</h3></div><div class="avatar"></div></div><div class="metric-row"><div class="metric"><b>+48%</b><small>engagement</small></div><div class="metric"><b>3.7×</b><small>interaction depth</small></div><div class="metric"><b>92</b><small>motion score</small></div></div><div class="chart"><svg viewBox="0 0 700 250" preserveAspectRatio="none"><path d="M0 210 C80 180 80 130 150 150 S250 220 320 120 S430 30 510 90 S610 160 700 40"/></svg></div></div></div>
+<div class="dash-side reveal"><div class="activity"><h3>Live activity</h3><div class="activity-item"><i></i><div><b>Frame transition</b><small class="muted">smooth depth change</small></div></div><div class="activity-item"><i></i><div><b>Cursor response</b><small class="muted">light follows motion</small></div></div><div class="activity-item"><i></i><div><b>Scroll state</b><small class="muted">scene-based movement</small></div></div><div class="activity-item"><i></i><div><b>Live preview</b><small class="muted">real interface loaded</small></div></div></div></div>
+</div></div></section>
+
+<section class="section"><div class="wrap"><div class="head reveal"><div><div class="section-kicker">08 / dimensional cards</div><h2 class="big-title">UI with<br>physical depth.</h2></div><p>Floating 3D-style cards with distinct visual cores and slow spatial movement.</p></div><div class="cards-3d"><article class="card3 reveal"><small>Visual system 01</small><div class="core"></div><h3>Violet depth</h3></article><article class="card3 reveal"><small>Visual system 02</small><div class="core"></div><h3>Heat field</h3></article><article class="card3 reveal"><small>Visual system 03</small><div class="core"></div><h3>Signal core</h3></article></div></div></section>
+
+<section class="poster-section"><div class="wrap"><div class="poster-canvas reveal" id="poster-canvas"><div class="poster-ring pr1"></div><div class="poster-ring pr2"></div><div class="poster-word pw1" data-speed=".08">AJAY</div><div class="poster-word pw2" data-speed="-.12">NXT</div><div class="poster-word pw3" data-speed=".16">MOTION</div></div></div></section>
+
+<section class="section"><div class="wrap"><div class="head reveal"><div><div class="section-kicker">09 / second live scene</div><h2 class="big-title">One page.<br>Many worlds.</h2></div><p>This final live scene uses another real AJAYNXT experience to keep the page from feeling like repeated decorative effects.</p></div><div class="browser-scene reveal" style="grid-column:auto;min-height:680px"><div class="browser-shell" style="inset:26px"><div class="browser-head"><i></i><i></i><i></i><span style="margin-left:8px;font-size:11px;color:var(--muted)">embers-foundry.html</span></div><img class="aj-site-poster" src="https://ajaynxt.com/assets/showcase-first-frames/embers-foundry.webp?v=3" alt="embers foundry preview" loading="lazy" decoding="async"><iframe class="browser-frame" data-preview-src="https://ajaynxt.com/embers-foundry.html" title="Embers Foundry live preview" loading="lazy"></iframe><a class="aj-site-open" href="https://ajaynxt.com/embers-foundry.html">OPEN LIVE ↗</a><div class="browser-overlay"></div></div></div></div></section>
+
+<section class="topo-wrap"><div class="wrap"><div class="topo-head reveal"><div><div class="section-kicker">10 / topographic motion field</div><h2>Contours.<br>In motion.</h2></div><p class="muted">22 layered elevation lines move forward through a tilted depth field with blue glow, fog and interactive lift.</p></div><div class="topo-shell reveal" id="topo-shell"><div class="topography-container"><canvas class="topography-canvas" id="topography-canvas" aria-label="Animated topographic line field"></canvas></div><div class="topo-vignette"></div><div class="topo-chip">Topography / interactive</div><div class="topo-copy"><h3>Depth drawn<br>with lines.</h3><p>Hover lifts the terrain. Click sends a pulse through the contour field. Motion stays subtle enough to keep the UI readable.</p></div></div></div></section><section class="free-mix"><div class="wrap"><div class="head reveal"><div><div class="section-kicker">11 / free UI mix</div><h2 class="big-title">Borrow the idea.<br>Rebuild the identity.</h2></div><p>Interaction patterns inspired by open-source UI libraries, rebuilt in AJAYNXT styling instead of copied as-is.</p></div><div class="free-mix-grid">
+<article class="mix-card mix-a reveal"><div class="mix-inner"><span class="mix-sub">moving border / kinetic frame</span><div class="beam-track"><div class="beam-trail"></div><div class="beam-dot"></div></div><h3 class="mix-title">Tracing beam +<br>living border.</h3></div></article>
+<article class="mix-card mix-b reveal"><span class="mix-sub">infinite cards</span><div class="infinite-row"><span>WEB DESIGN</span><span>UI / UX</span><span>MOTION</span><span>3D WEB</span><span>AI</span><span>WEB DESIGN</span><span>UI / UX</span><span>MOTION</span><span>3D WEB</span><span>AI</span></div><h3 class="mix-title">Infinite motion rail.</h3></article>
+<article class="mix-card mix-c reveal" id="mix-grid"><span class="mix-sub">reactive grid</span><div class="grid-field"></div><div class="grid-glow"></div><h3 class="mix-title">Cursor grid field.</h3></article>
+<article class="mix-card mix-d reveal"><span class="mix-sub">magnetic CTA</span><div class="magnetic-wrap"><div class="magnetic-orbit"></div><a class="magnetic-btn" id="magnetic-btn" href="https://ajaynxt.com/showcase.html">EXPLORE UI ↗</a></div><h3 class="mix-title">Magnetic interaction.</h3></article>
+</div></div></section><section class="industry-worlds"><div class="wrap"><div class="head reveal"><div><div class="section-kicker">12 / industry motion worlds</div><h2 class="big-title">Different industries.<br>Different motion language.</h2></div><p>Transport, digital marketing, civil engineering and software each get their own visual system instead of one repeated template.</p></div><div class="world-grid">
+<article class="world transport-world reveal"><span class="world-label">Transport / logistics</span><div class="route-map"></div><div class="route-line"><svg viewBox="0 0 700 220"><path d="M20 170 C160 20 290 210 430 70 S620 60 680 140"/></svg></div><i class="pin a"></i><i class="pin b"></i><i class="pin c"></i><div class="road"></div><div class="truck"><div class="truck-box"></div><div class="truck-cabin"></div></div><h3>Routes that feel alive.</h3><p>Live movement, route tracing, logistics telemetry and fleet motion.</p></article>
+<article class="world marketing-world reveal"><span class="world-label">Digital marketing agency</span><div class="ad-orbit"></div><div class="ad-orbit"></div><div class="funnel"></div><div class="ad-node meta">META</div><div class="ad-node google">GOOGLE</div><div class="ad-node seo">SEO</div><div class="ad-node video">VIDEO</div><div class="metric-float"><b>+184%</b>campaign lift</div><h3>Campaigns in orbit.</h3><p>Ads, SEO, content and video flowing into one animated conversion system.</p></article>
+<article class="world civil-world reveal"><span class="world-label">Civil engineering</span><div class="blueprint"></div><div class="crane"></div><div class="building"><div class="tower"></div><div class="tower"></div><div class="tower"></div><div class="tower"></div></div><div class="scanline"></div><h3>Blueprint to structure.</h3><p>Animated plans, crane motion, construction progress and technical scan lines.</p></article>
+<article class="world software-world reveal"><span class="world-label">Software / SaaS</span><div class="code-window"><div class="code-top"><i></i><i></i><i></i></div><div class="code-lines"><span>const product = buildExperience();</span><span>analytics.track('growth');</span><span>interface.mount({ motion: true });</span><span>deploy({ region: 'global' });</span><span>return scale(product);</span></div></div><div class="data-stream"></div><div class="software-chip a">API</div><div class="software-chip b">AI</div><div class="software-chip c">SaaS</div><h3>Software that moves.</h3><p>Code, data, AI and product UI presented as a living system.</p></article>
+</div></div></section><section class="code-vault" id="code-vault"><div class="wrap">
+<div class="code-vault-head reveal"><div><div class="section-kicker">13 / selected motion studies</div><h2>Collected code.<br>Rebuilt as worlds.</h2></div><p>Selected interaction ideas from the animation collection are rebuilt into one AJAYNXT system instead of pasted as separate demos. Each experiment stays lightweight, responsive and theme-aware.</p></div>
+<div class="vault-grid">
+
+<article class="vault-card large reveal vault-carousel">
+<span class="vault-label">01 / pure CSS 3D carousel</span>
+<div class="vault-stage"><div class="vault-carousel-ring">
+<div class="vault-carousel-item" style="--i:0"><img src="https://ajaynxt.com/assets/social-media/DgSed80h3cT.webp" alt="" loading="lazy" decoding="async"></div><div class="vault-carousel-item" style="--i:1"><img src="https://ajaynxt.com/assets/social-media/DgPdSVJExsK.webp" alt="" loading="lazy" decoding="async"></div><div class="vault-carousel-item" style="--i:2"><img src="https://ajaynxt.com/assets/social-media/DfRI-RZyx7I.webp" alt="" loading="lazy" decoding="async"></div><div class="vault-carousel-item" style="--i:3"><img src="https://ajaynxt.com/assets/social-media/DgRWzqIzcn0.webp" alt="" loading="lazy" decoding="async"></div><div class="vault-carousel-item" style="--i:4"><img src="https://ajaynxt.com/assets/social-media/De_CPNDyiNb.webp" alt="" loading="lazy" decoding="async"></div><div class="vault-carousel-item" style="--i:5"><img src="https://ajaynxt.com/assets/social-media/DgSed80h3cT.webp" alt="" loading="lazy" decoding="async"></div><div class="vault-carousel-item" style="--i:6"><img src="https://ajaynxt.com/assets/social-media/DgPdSVJExsK.webp" alt="" loading="lazy" decoding="async"></div><div class="vault-carousel-item" style="--i:7"><img src="https://ajaynxt.com/assets/social-media/DfRI-RZyx7I.webp" alt="" loading="lazy" decoding="async"></div>
+</div></div>
+<div class="vault-copy"><h3>Orbiting<br>visual archive.</h3><p>Eight frames rotate in real 3D perspective with no library dependency.</p></div>
+</article>
+
+<article class="vault-card small reveal vault-liquid">
+<img class="vault-photo-bg" src="https://ajaynxt.com/assets/social-media/DgSRj3Fy4hz.webp" alt="" loading="lazy" decoding="async"><span class="vault-photo-shade"></span>
+<span class="vault-label">02 / liquid navigation</span>
+<div class="liquid-nav-demo" id="vault-liquid-nav"><i class="liquid-pill" id="vault-liquid-pill"></i><button class="liquid-btn active" data-vault-liquid>Home</button><button class="liquid-btn" data-vault-liquid>Work</button><button class="liquid-btn" data-vault-liquid>Films</button><button class="liquid-btn" data-vault-liquid>Lab</button></div>
+<div class="vault-copy"><h3>Wet glass<br>navigation.</h3><p>Moving active pill, caustic highlights and colorful ambient mesh.</p></div>
+</article>
+
+<article class="vault-card full reveal vault-duo" id="vault-duo">
+<span class="vault-label">03 + 04 / interactive frame</span>
+<div class="vault-duo-tabs" role="tablist" aria-label="Portal and particle demos">
+<button type="button" class="is-active" data-vault-duo="portal" role="tab" aria-selected="true">3D PORTAL</button>
+<button type="button" data-vault-duo="particles" role="tab" aria-selected="false">PARTICLES</button>
+</div>
+
+<section class="vault-duo-panel vault-portal is-active" data-vault-duo-panel="portal">
+<div class="portal-photo"><img src="https://ajaynxt.com/assets/social-media/DgSqe1KTq3o.webp" alt="" loading="lazy" decoding="async"></div>
+<div class="portal-core" id="vault-portal-core"><div class="portal-glow"></div><div class="portal-door left"></div><div class="portal-door right"></div><i class="portal-line"></i><button class="portal-button" id="vault-portal-button" type="button">OPEN PORTAL</button></div>
+<div class="vault-copy"><h3>Open another<br>interface world.</h3><p>Perspective doors pivot in 3D.</p></div>
+</section>
+
+<section class="vault-duo-panel vault-particles" data-vault-duo-panel="particles" aria-hidden="true">
+<img class="vault-photo-bg" src="https://ajaynxt.com/assets/social-media/DgSvQP8zSVF.webp" alt="" loading="lazy" decoding="async">
+<canvas id="vault-particle-canvas" aria-label="Morphing colorful particle field"></canvas>
+<div class="particle-mode"><button type="button" data-particle-mode="sphere">SPHERE</button><button type="button" data-particle-mode="wave">WAVE</button><button type="button" data-particle-mode="spiral">SPIRAL</button></div>
+<div class="vault-copy"><h3>Shape made<br>from motion.</h3><p>Sphere, wave and spiral modes.</p></div>
+</section>
+</article>
+
+<article class="vault-card full reveal vault-slider">
+<div class="slider-backdrop"><img src="https://ajaynxt.com/assets/social-media/DgUDXCgTUjB.webp" alt="" loading="lazy" decoding="async"></div>
+<span class="vault-label">05 / circular interactive slider</span>
+<div class="slider-orbit" id="vault-slider-orbit">
+<div class="s-item active" style="--i:0"><img src="https://ajaynxt.com/assets/social-media/DgSed80h3cT.webp" alt="" loading="lazy" decoding="async"></div><div class="s-item" style="--i:1"><img src="https://ajaynxt.com/assets/social-media/DgPdSVJExsK.webp" alt="" loading="lazy" decoding="async"></div><div class="s-item" style="--i:2"><img src="https://ajaynxt.com/assets/social-media/DfRI-RZyx7I.webp" alt="" loading="lazy" decoding="async"></div><div class="s-item" style="--i:3"><img src="https://ajaynxt.com/assets/social-media/DgRWzqIzcn0.webp" alt="" loading="lazy" decoding="async"></div><div class="s-item" style="--i:4"><img src="https://ajaynxt.com/assets/social-media/De_CPNDyiNb.webp" alt="" loading="lazy" decoding="async"></div><div class="s-item" style="--i:5"><img src="https://ajaynxt.com/assets/social-media/DgSed80h3cT.webp" alt="" loading="lazy" decoding="async"></div>
+</div>
+<div class="slider-info"><b id="vault-slider-title">CAMERA WORLD</b><span id="vault-slider-meta">01 / 06 · COLOR SYSTEM</span><div class="slider-arrows"><button id="vault-slider-prev" type="button" aria-label="Previous">←</button><button id="vault-slider-next" type="button" aria-label="Next">→</button></div></div>
+</article>
+
+<article class="vault-card large reveal">
+<span class="vault-label">06 / photo depth cards</span>
+<div class="photo-product-stage">
+<div class="photo-product-card"><img src="https://ajaynxt.com/assets/social-media/DgUDXCgTUjB.webp" alt="" loading="lazy" decoding="async"><div class="photo-product-meta"><span>01 / campaign</span><b>Editorial frame</b></div></div>
+<div class="photo-product-card"><img src="https://ajaynxt.com/assets/social-media/DgUx-0yTI2W.webp" alt="" loading="lazy" decoding="async"><div class="photo-product-meta"><span>02 / motion</span><b>Visual direction</b></div></div>
+<div class="photo-product-card"><img src="https://ajaynxt.com/assets/social-media/De3z-KDhHGA.webp" alt="" loading="lazy" decoding="async"><div class="photo-product-meta"><span>03 / web</span><b>Live story</b></div></div>
+</div>
+<div class="vault-copy"><h3>Photos with<br>physical depth.</h3><p>Real AJAYNXT imagery carries the design; motion only adds depth and focus.</p></div>
+</article>
+
+<article class="vault-card small reveal vault-cursor">
+<img class="vault-photo-bg" src="https://ajaynxt.com/assets/social-media/De3z-KDhHGA.webp" alt="" loading="lazy" decoding="async">
+<span class="vault-label">07 / multicolor cursor trail</span>
+<canvas id="vault-cursor-canvas" aria-label="Interactive multicolor cursor trail"></canvas><div class="cursor-hint">MOVE<br>HERE</div>
+<div class="vault-copy"><h3>Color follows<br>the pointer.</h3><p>Canvas spring trail inspired by the tubes cursor, rebuilt without heavy WebGL.</p></div>
+</article>
+
+</div></div></section><section class="cinema-line" id="cinema"><div class="wrap"><div class="head"><div><div class="section-kicker">AJAYNXT / CAMERA &amp; FILMS</div><h2 class="big-title">Through the viewfinder.</h2></div><p>One vintage camera frame. Photography and curated motion references.</p></div></div><div class="nkf" id="nkf" aria-label="AJAYNXT camera playback" data-init="1" style="--dur: 3000ms;">
+    <div class="nkf__scene">
+      <span class="nkf__depth" aria-hidden="true"></span>
+      <div class="nkf__cam">
+        <span class="nkf__inner" aria-hidden="true"></span>
+        <!-- Camera Reticle Corner Marks (CAMRE WALE NISAN) -->
+        <div class="nkf__corners" aria-hidden="true">
+          <span class="tl"></span>
+          <span class="tr"></span>
+          <span class="bl"></span>
+          <span class="br"></span>
+        </div>
+        <div class="nkf__spec-tag" aria-hidden="true">AJAYNXT &middot; MOTION STUDIO</div>
+        <!-- Top Plate with Vintage Viewfinder & Prism -->
+        <div class="nkf__plate" aria-hidden="true">
+          <svg class="nkf__hump" viewBox="0 0 260 56">
+            <defs>
+              <linearGradient id="nkfHump" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2620"/><stop offset="1" stop-color="#1f1c17"/></linearGradient>
+              <linearGradient id="nkfHumpLight" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E5E0D6"/></linearGradient>
+              <linearGradient id="nkfVF" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b3140"/><stop offset=".5" stop-color="#0b0d12"/><stop offset="1" stop-color="#050505"/></linearGradient>
+            </defs>
+            <path class="hb" d="M0 56 L40 12 Q45 5 53 5 H207 Q215 5 220 12 L260 56" />
+            <rect class="cv" x="0.5" y="53.5" width="259" height="5" />
+            <rect class="shoe" x="104" y="-6" width="52" height="11" rx="2" />
+            <rect class="cup" x="96" y="18" width="68" height="30" rx="12" />
+            <rect class="vf" x="106" y="24" width="48" height="18" rx="5" />
+            <text class="brand" x="220" y="48" text-anchor="end">AJ</text>
+          </svg>
+          <span class="nkf__lever"></span><span class="nkf__dial"></span><span class="nkf__shutter"><i></i></span>
+          <span class="nkf__lug nkf__lug--l"></span><span class="nkf__lug nkf__lug--r"></span>
+        </div>
+
+        <!-- Camera LCD Screen & Controls -->
+        <div class="nkf__main">
+          <div class="nkf__screenwrap">
+            <div class="nkf__screen" role="region" aria-roledescription="carousel" aria-label="Recent work playback" tabindex="0">
+              <div class="nkf__glass">
+                <figure class="nkf__slide is-on"><img src="https://ajaynxt.com/assets/social-media/DgSed80h3cT.webp" alt="Creative frame" loading="lazy" decoding="async"></figure><video id="aj-ws-video" muted playsinline loop preload="none" hidden></video><!-- Camera Focus Bracket (4 corners) -->
+                <div class="nkf__af lock" aria-hidden="true">
+                  <i></i><i></i><i></i><i></i>
+                </div>
+
+                <!-- Camera HUD Overlays -->
+                <div class="nkf__hud" aria-hidden="true">
+                  <div class="nkf__hud-t">
+                    <span><em class="nkf__mode" style="font-style:normal;font-weight:700;">P</em> <span class="nkf__hide-m">4K RAW</span></span>
+                    <span><span>1/250</span><span>F2.8</span><span>ISO 100</span></span>
+                    <span><span class="nkf__hide-m">[RAW]</span><span class="nkf__batt"></span></span>
+                  </div>
+                  <div class="nkf__hud-b">
+                    <span class="nkf__cap"><b class="nkf__cat">AJAYNXT</b><span class="nkf__ttl">Creative frame</span></span>
+                    <span class="nkf__ctr">01/06</span>
+                  </div>
+                </div>
+                <span class="nkf__prog" aria-hidden="true" ></span>
+              </div>
+            </div>
+            <div class="nkf__screen-lbl" aria-hidden="true">
+              <span class="nkf__led">Playback</span>
+              <span>AJAYNXT &middot; NX-01</span>
+            </div>
+          </div>
+
+          <!-- D-Pad Navigation Controls -->
+          <div class="nkf__ctrl">
+            <div class="nkf__col"><button type="button" class="nkf__b nkf__sm nkf__info" aria-label="Toggle screen info" aria-pressed="true"><span>INFO</span></button><span class="nkf__cap-lbl" aria-hidden="true">Info</span></div>
+            <div class="nkf__pad" role="group" aria-label="Browse photos">
+              <button type="button" class="nkf__arr nkf__arr--u" aria-label="Previous photo"><svg viewBox="0 0 10 10"><path d="M5 1l4 7H1z"/></svg></button>
+              <button type="button" class="nkf__arr nkf__arr--l" aria-label="Previous photo"><svg viewBox="0 0 10 10"><path d="M5 1l4 7H1z"/></svg></button>
+              <button type="button" class="nkf__b nkf__ok" aria-label="Pause slideshow"><span>OK</span></button>
+              <button type="button" class="nkf__arr nkf__arr--r" aria-label="Next photo"><svg viewBox="0 0 10 10"><path d="M5 1l4 7H1z"/></svg></button>
+              <button type="button" class="nkf__arr nkf__arr--d" aria-label="Next photo"><svg viewBox="0 0 10 10"><path d="M5 1l4 7H1z"/></svg></button>
+            </div>
+            <div class="nkf__col"><button type="button" class="nkf__b nkf__sm nkf__play" aria-label="Pause slideshow"><svg class="i-pause" viewBox="0 0 12 12"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg><svg class="i-play" viewBox="0 0 12 12" style="display:none"><path d="M3 1l8 5-8 5z"/></svg></button><span class="nkf__cap-lbl" aria-hidden="true">Play</span></div>
+          </div>
+
+          <!-- Brand Profile -->
+          <div class="nkf__brand"><p class="nkf__name">AJAYNXT</p><p class="nkf__sub">Digital Studio &amp; Motion Lab</p><p class="nkf__tag">Creative direction · Websites · Motion design</p><div class="aj-camera-tabs"><button type="button" data-aj-camera="photos" aria-pressed="true">PHOTO</button><button type="button" data-aj-camera="videos" aria-pressed="false">VIDEO</button></div><div class="aj-camera-strip" aria-label="Select frame"></div><a class="aj-camera-work" href="https://ajaynxt.com/showcase.html">EXPLORE WORK ↗</a></div></div></div></div></div></section><section class="footer-big"><div class="wrap reveal"><div class="section-kicker">AJAYNXT / motion portfolio</div><h2>MAKE THE<br>INTERFACE<br>FEEL ALIVE.</h2><div class="footer-links"><a class="pill" href="https://ajaynxt.com/showcase.html">Explore full showcase ↗</a><a class="pill" href="https://ajaynxt.com/">Back to AJAYNXT ↗</a><a class="pill" href="https://wa.me/919929562585?text=Hi%20AJAYNXT%2C%20I%20saw%20the%20Crazy%20UI%2FUX%20Motion%20Lab%20and%20want%20something%20similar." target="_blank" rel="noopener">Start a project ↗</a></div></div></section>
+</main><script>
+(()=>{const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const hero=document.getElementById("hero-card"),field=document.getElementById("cursor-field");
+function point(el,e,xVar,yVar){const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*100,y=(e.clientY-r.top)/r.height*100;el.style.setProperty(xVar,x+"%");el.style.setProperty(yVar,y+"%")}
+if(!reduce){hero?.addEventListener("pointermove",e=>point(hero,e,"--x","--y"));field?.parentElement?.addEventListener("pointermove",e=>point(field.parentElement,e,"--cx","--cy"));
+document.querySelectorAll(".panel,.card3").forEach(p=>p.addEventListener("pointermove",e=>{const r=p.getBoundingClientRect(),rx=((e.clientY-r.top)/r.height-.5)*-3.5,ry=((e.clientX-r.left)/r.width-.5)*3.5;p.style.transform="perspective(950px) rotateX("+rx+"deg) rotateY("+ry+"deg) translateY(-4px)"}));
+document.querySelectorAll(".panel,.card3").forEach(p=>p.addEventListener("pointerleave",()=>p.style.transform=""));
+}
+if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll(".reveal").forEach(el=>io.observe(el))}else document.querySelectorAll(".reveal").forEach(el=>el.classList.add("in"));
+const sticky=document.getElementById("scroll-gallery"),track=document.getElementById("horizontal-track");
+const posterWords=[...document.querySelectorAll(".poster-word")].map(w=>({w,canvas:w.closest(".poster-canvas"),speed:Number(w.dataset.speed||0)})).filter(x=>x.canvas);
+function onScroll(){if(reduce||document.hidden)return;const vh=innerHeight,vw=innerWidth;const writes=[];if(sticky&&track&&vw>960){const r=sticky.getBoundingClientRect();if(r.bottom>=-vh&&r.top<=vh*2){const max=Math.max(1,sticky.offsetHeight-vh),p=Math.max(0,Math.min(1,-r.top/max)),travel=Math.max(0,track.scrollWidth-vw+vw*.12);writes.push([track,"translate3d("+(-travel*p)+"px,0,0)"])}}const rects=new Map();for(const {w,canvas,speed} of posterWords){let r=rects.get(canvas);if(!r){r=canvas.getBoundingClientRect();rects.set(canvas,r)}if(r.bottom<0||r.top>vh)continue;const p=(vh-r.top)/(vh+r.height);writes.push([w,"translate3d("+(p*vw*speed)+"px,0,0)"])}for(const [el,value] of writes)el.style.transform=value}
+
+const topo=document.getElementById("topography-canvas"),topoShell=document.getElementById("topo-shell");
+if(topo&&topoShell){
+  const ctx=topo.getContext("2d"),dpr=Math.min(2,window.devicePixelRatio||1);
+  let w=0,h=0,t=0,hover=0,pulse=0,mouseX=.5,mouseY=.5,rafTopo=0,topoVisible=false;
+  const lineCount=22,color=[79,124,255],tilt=32*Math.PI/180,speed=.25,elevation=1,glow=.6,fog=.35;
+  function resizeTopo(){const r=topoShell.getBoundingClientRect();w=Math.max(1,Math.floor(r.width));h=Math.max(1,Math.floor(r.height));topo.width=Math.floor(w*dpr);topo.height=Math.floor(h*dpr);topo.style.width=w+"px";topo.style.height=h+"px";ctx.setTransform(dpr,0,0,dpr,0,0)}
+  function noise(x,z,time){return Math.sin(x*.013+time*.7)*18+Math.sin(z*.021-time*.45)*14+Math.sin((x+z)*.009+time*.25)*11}
+  function drawTopo(){
+    ctx.clearRect(0,0,w,h);t+=.0065*speed*4;
+    const horizon=h*.22,depth=h*.95,spread=w*1.2;
+    ctx.save();ctx.translate(w/2,h*.04);ctx.rotate(-tilt*.05);ctx.translate(-w/2,-h*.04);
+    for(let i=0;i<lineCount;i++){
+      const q=i/(lineCount-1),z=(q+t*.08)%1,zz=z*z;
+      const y=horizon+zz*depth;
+      const alpha=(.16+(1-z)*.52)*(1-fog*z*.65);
+      const lw=1.2*(.55+(1-z)*.9);
+      ctx.beginPath();
+      for(let x=-80;x<=w+80;x+=8){
+        const nx=(x-w/2)/spread;
+        const ridge=noise(x,z*900,t)*elevation;
+        const centerLift=Math.exp(-Math.pow(nx*2.5,2))*32;
+        const hoverLift=hover*Math.exp(-Math.pow((x/w-mouseX)*5,2))*26*(1-z);
+        const pulseWave=pulse*Math.sin((x/w)*18-z*16+t*8)*12*(1-z);
+        const yy=y-ridge*(.25+.75*(1-z))-centerLift-hoverLift-pulseWave;
+        if(x===-80)ctx.moveTo(x,yy);else ctx.lineTo(x,yy);
+      }
+      ctx.strokeStyle=`rgba(${color[0]},${color[1]},${color[2]},${alpha})`;
+      ctx.lineWidth=lw;ctx.shadowColor=`rgba(${color[0]},${color[1]},${color[2]},${glow*.7})`;ctx.shadowBlur=8*glow*(1-z+.2);ctx.stroke();
+    }
+    ctx.restore();
+    if(pulse>0)pulse*=.955;
+    if(!reduce&&topoVisible&&!document.hidden)rafTopo=requestAnimationFrame(drawTopo)
+  }
+  topoShell.addEventListener("pointermove",e=>{const r=topoShell.getBoundingClientRect();mouseX=(e.clientX-r.left)/r.width;mouseY=(e.clientY-r.top)/r.height;hover+=(1-hover)*.22;topoShell.classList.add("is-lifted")});
+  topoShell.addEventListener("pointerleave",()=>{hover=0;topoShell.classList.remove("is-lifted")});
+  topoShell.addEventListener("click",()=>{pulse=1});
+  new ResizeObserver(resizeTopo).observe(topoShell);resizeTopo();
+  function updateTopo(){cancelAnimationFrame(rafTopo);if(topoVisible&&!document.hidden)drawTopo()}
+  if("IntersectionObserver" in window){new IntersectionObserver(([e])=>{topoVisible=e.isIntersecting;updateTopo()},{threshold:.02}).observe(topoShell)}else{topoVisible=true;updateTopo()}
+  document.addEventListener("visibilitychange",updateTopo);
+}
+
+const mixGrid=document.getElementById("mix-grid"),mixGlow=mixGrid?.querySelector(".grid-glow"),magBtn=document.getElementById("magnetic-btn");
+if(!reduce&&mixGrid&&mixGlow){mixGrid.addEventListener("pointermove",e=>{const r=mixGrid.getBoundingClientRect();mixGlow.style.setProperty("--gx",((e.clientX-r.left)/r.width*100)+"%");mixGlow.style.setProperty("--gy",((e.clientY-r.top)/r.height*100)+"%")})}
+if(!reduce&&magBtn){const host=magBtn.closest(".mix-card");host?.addEventListener("pointermove",e=>{const r=magBtn.getBoundingClientRect(),dx=(e.clientX-(r.left+r.width/2))*.12,dy=(e.clientY-(r.top+r.height/2))*.12;magBtn.style.transform="translate("+dx+"px,"+dy+"px)"});host?.addEventListener("pointerleave",()=>magBtn.style.transform="")}
+
+const cinemaBoard=document.getElementById("cinema-board");
+document.querySelectorAll("[data-cinema-theme]").forEach(btn=>btn.addEventListener("click",()=>{const theme=btn.dataset.cinemaTheme;cinemaBoard?.setAttribute("data-theme",theme);document.querySelectorAll("[data-cinema-theme]").forEach(x=>x.setAttribute("aria-pressed",String(x===btn)))}));
+const retroSlides=[...document.querySelectorAll(".retro-slide")],retroAf=document.getElementById("retro-af"),retroCat=document.getElementById("retro-cat"),retroTitle=document.getElementById("retro-title"),retroCount=document.getElementById("retro-count"),retroProg=document.getElementById("retro-prog"),retroPlay=document.getElementById("retro-play"),retroScreen=document.getElementById("retro-screen");
+let retroIndex=0,retroPlaying=false,retroTimer=0,retroVisible=true;
+function retroShow(n){if(!retroSlides.length)return;retroSlides[retroIndex]?.classList.remove("is-on");retroIndex=(n+retroSlides.length)%retroSlides.length;const s=retroSlides[retroIndex];s.classList.add("is-on");if(retroCat)retroCat.textContent=s.dataset.cat||"";if(retroTitle)retroTitle.textContent=s.dataset.title||"";if(retroCount)retroCount.textContent=String(retroIndex+1).padStart(2,"0")+"/"+String(retroSlides.length).padStart(2,"0");retroAf?.classList.remove("lock");void retroAf?.offsetWidth;retroAf?.classList.add("lock");retroRestart()}
+function retroRestart(){clearTimeout(retroTimer);retroProg?.classList.remove("run");void retroProg?.offsetWidth;if(retroPlaying&&retroVisible&&!document.hidden&&!reduce){retroProg?.classList.add("run");retroTimer=setTimeout(()=>retroShow(retroIndex+1),5000)}}
+function retroSetPlay(on){retroPlaying=on;if(retroPlay)retroPlay.textContent=on?"PAUSE":"PLAY";retroRestart()}
+document.querySelectorAll("[data-retro]").forEach(b=>b.addEventListener("click",()=>retroShow(retroIndex+Number(b.dataset.retro))));
+document.getElementById("retro-ok")?.addEventListener("click",()=>retroSetPlay(!retroPlaying));retroPlay?.addEventListener("click",()=>retroSetPlay(!retroPlaying));
+retroScreen?.addEventListener("keydown",e=>{if(["ArrowRight","ArrowDown"].includes(e.key)){e.preventDefault();retroShow(retroIndex+1)}else if(["ArrowLeft","ArrowUp"].includes(e.key)){e.preventDefault();retroShow(retroIndex-1)}else if(e.key===" "||e.key==="Enter"){e.preventDefault();retroSetPlay(!retroPlaying)}});
+if(retroScreen&&"IntersectionObserver"in window)new IntersectionObserver(([e])=>{retroVisible=e.isIntersecting;retroRestart()},{threshold:.2}).observe(retroScreen);
+document.querySelectorAll(".film-frame").forEach(frame=>{frame.addEventListener("pointerenter",()=>{document.querySelectorAll(".film-frame").forEach(x=>x.classList.toggle("is-hot",x===frame))})});
+const acc=[...document.querySelectorAll("#cinema-accordion .acc-item")];let accIndex=0,accTimer=0,accVisible=true;
+function accGo(i){if(!acc.length)return;accIndex=(i+acc.length)%acc.length;acc.forEach((x,j)=>x.classList.toggle("is-active",j===accIndex))}
+acc.forEach((x,i)=>{x.addEventListener("pointerenter",()=>accGo(i));x.addEventListener("click",()=>accGo(i))});
+function accLoop(){clearInterval(accTimer);if(!reduce&&accVisible&&!document.hidden)accTimer=setInterval(()=>accGo(accIndex+1),4200)}
+const accRoot=document.getElementById("cinema-accordion");if(accRoot&&"IntersectionObserver"in window)new IntersectionObserver(([e])=>{accVisible=e.isIntersecting;accLoop()},{threshold:.15}).observe(accRoot);else accLoop();
+document.addEventListener("visibilitychange",()=>{retroRestart();accLoop()});
+let scrollFrame=0;function queueScroll(){if(!scrollFrame)scrollFrame=requestAnimationFrame(()=>{scrollFrame=0;onScroll()})}addEventListener("scroll",queueScroll,{passive:true});addEventListener("resize",queueScroll,{passive:true});queueScroll();
+
+function initCameraLab(){
+const camFab=document.getElementById("camera-fab"),camModal=document.getElementById("camera-modal"),camClose=document.getElementById("camera-close"),camStage=document.getElementById("camera-stage"),camView=document.getElementById("camera-view"),camImg=document.getElementById("camera-main-img"),editImg=document.getElementById("edit-main-img"),flash=document.getElementById("camera-flash"),grade=document.getElementById("grade-toggle"),capture=document.getElementById("capture-btn");
+camFab?.addEventListener("click",()=>{if(typeof camModal?.showModal==="function")camModal.showModal();else camModal?.setAttribute("open","")});
+camClose?.addEventListener("click",()=>camModal?.close?.());
+camModal?.addEventListener("click",e=>{if(e.target===camModal)camModal.close?.()});
+document.querySelectorAll(".camera-tab").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".camera-tab").forEach(x=>x.classList.toggle("active",x===btn));camStage?.classList.toggle("editing",btn.dataset.mode==="edit")}));
+document.querySelectorAll(".film-thumb").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".film-thumb").forEach(x=>x.classList.toggle("active",x===btn));const src=btn.dataset.src;if(src){camImg.src=src;editImg.src=src}}));
+grade?.addEventListener("click",()=>{camView?.classList.toggle("is-grade");grade.textContent=camView?.classList.contains("is-grade")?"GRADE ON":"COLOR GRADE"});
+capture?.addEventListener("click",()=>{flash?.classList.remove("fire");void flash?.offsetWidth;flash?.classList.add("fire");capture.textContent="✓ CAPTURED";setTimeout(()=>capture.textContent="● CAPTURE",900)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&camModal?.open)camModal.close()});
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",initCameraLab,{once:true});else initCameraLab();
+})();
+</script>
+<button class="camera-fab" id="camera-fab" type="button"><span class="rec-dot"></span><span>Camera / Edit Lab</span></button>
+<dialog class="camera-modal" id="camera-modal" aria-label="AJAYNXT camera and video editing lab">
+  <div class="camera-shell">
+    <div class="camera-top">
+      <div class="camera-brand"><b>● REC</b><span>AJAYNXT / CAMERA + EDIT LAB</span></div>
+      <div class="camera-tabs"><button class="camera-tab active" data-mode="camera" type="button">CAMERA</button><button class="camera-tab" data-mode="edit" type="button">EDIT</button></div>
+      <button class="camera-close" id="camera-close" type="button" aria-label="Close">×</button>
+    </div>
+    <div class="camera-stage" id="camera-stage">
+      <div class="camera-view" id="camera-view">
+        <img id="camera-main-img" src="https://ajaynxt.com/assets/social-media/DgSed80h3cT.webp" alt="AJAYNXT creative preview" loading="lazy" decoding="async">
+        <div class="camera-vignette"></div><div class="camera-grid"></div><div class="focus-box"></div><div class="flash" id="camera-flash"></div>
+        <div class="cam-hud"><div class="hud-left"><span class="hud-pill">4K / 25P</span><span>SHUTTER 1/50</span><span>ISO 400</span></div><div class="hud-right"><span>WB 4300K</span><span>AF-C / FACE</span><span>LOG3</span></div><div class="hud-bottom"><span class="hud-pill">● 00:00:12:18</span><span class="hud-pill">F2.8 · 50MM</span></div></div>
+      </div>
+      <div class="edit-view">
+        <div class="edit-preview"><img id="edit-main-img" src="https://ajaynxt.com/assets/social-media/DgSed80h3cT.webp" alt="" loading="lazy" decoding="async"><span class="edit-label">GRADE / AJAYNXT CINEMATIC</span></div>
+        <div class="timeline-ui"><div class="time-ruler"><span>00:00</span><span>00:03</span><span>00:06</span><span>00:09</span><span>00:12</span></div><div class="tracks"><div class="playhead"></div><div class="track-row"><span class="track-name">V1 MAIN</span><div class="clips"><div class="clip"></div><div class="clip"></div><div class="clip"></div><div class="clip"></div></div></div><div class="track-row"><span class="track-name">V2 TEXT</span><div class="clips"><div class="clip" style="flex:.6"></div><div class="clip" style="flex:1.4"></div><div class="clip" style="flex:.8"></div></div></div><div class="track-row"><span class="track-name">A1 MUSIC</span><div class="clips"><div class="clip audio"><div class="wave"></div></div></div></div></div></div>
+      </div>
+    </div>
+    <div class="camera-bottom">
+      <div class="filmstrip" id="camera-filmstrip">
+        <button class="film-thumb active" type="button" data-src="https://ajaynxt.com/assets/social-media/DgSed80h3cT.webp"><img src="https://ajaynxt.com/assets/social-media/DgSed80h3cT.webp" alt="" loading="lazy" decoding="async"></button>
+        <button class="film-thumb" type="button" data-src="https://ajaynxt.com/assets/social-media/DgPdSVJExsK.webp"><img src="https://ajaynxt.com/assets/social-media/DgPdSVJExsK.webp" alt="" loading="lazy" decoding="async"></button>
+        <button class="film-thumb" type="button" data-src="https://ajaynxt.com/assets/social-media/DfRI-RZyx7I.webp"><img src="https://ajaynxt.com/assets/social-media/DfRI-RZyx7I.webp" alt="" loading="lazy" decoding="async"></button>
+        <button class="film-thumb" type="button" data-src="https://ajaynxt.com/assets/social-media/DgRWzqIzcn0.webp"><img src="https://ajaynxt.com/assets/social-media/DgRWzqIzcn0.webp" alt="" loading="lazy" decoding="async"></button>
+        <button class="film-thumb" type="button" data-src="https://ajaynxt.com/assets/social-media/De_CPNDyiNb.webp"><img src="https://ajaynxt.com/assets/social-media/De_CPNDyiNb.webp" alt="" loading="lazy" decoding="async"></button>
+      </div>
+      <div class="cam-actions"><button class="cam-btn" id="grade-toggle" type="button">COLOR GRADE</button><button class="cam-btn primary" id="capture-btn" type="button">● CAPTURE</button></div>
+    </div>
+  </div>
+</dialog>
+
+
+<script src="https://crazy.ajaynxt.com/code-vault.js" defer></script>
+<script src="https://crazy.ajaynxt.com/lab-map.js" defer></script>
+<script src="https://crazy.ajaynxt.com/brand-system.js" defer></script>
+<script src="https://crazy.ajaynxt.com/mobile-polish.js" defer></script>
+<script src="https://crazy.ajaynxt.com/audit-polish.js" defer></script>
+<script src="https://crazy.ajaynxt.com/cinema-frame.js" defer></script>
+<script id="light-speed-runtime">(()=>{const frames=[...document.querySelectorAll("iframe[data-preview-src]")],visible=new Map();let active=null,timer;function sync(){const next=!document.hidden&&!matchMedia("(max-width:760px), (prefers-reduced-motion: reduce)").matches&&!navigator.connection?.saveData?[...visible].filter(([f,v])=>v>=.35).sort((a,b)=>b[1]-a[1])[0]?.[0]:null;if(next===active)return;if(active){active.removeAttribute("src");active.classList.remove("ready")}active=next;if(active){const f=active;f.addEventListener("load",()=>{if(f===active&&f.hasAttribute("src"))f.classList.add("ready")},{once:true});f.src=f.dataset.previewSrc}}if("IntersectionObserver"in window){const io=new IntersectionObserver(es=>{for(const e of es)visible.set(e.target,e.isIntersecting?e.intersectionRatio:0);clearTimeout(timer);timer=setTimeout(sync,200)},{threshold:[0,.35,.6]});frames.forEach(f=>io.observe(f))}document.addEventListener("visibilitychange",sync);addEventListener("resize",sync,{passive:true})})();</script>
+<script src="https://crazy.ajaynxt.com/device-stage.js?v=1" defer></script>
+</body>
+</html>
