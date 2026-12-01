@@ -52,12 +52,30 @@ jobs:
           path: _crazy_source
           persist-credentials: false
 
+      - name: Restore Crazy preview cache
+        uses: actions/cache@v4
+        with:
+          path: _crazy_source/previews
+          key: crazy-preview-v2-${{ hashFiles('_crazy_source/demos/**', '_crazy_source/scripts/capture-previews.cjs') }}
+
+      - name: Prepare Crazy source and capture previews
+        continue-on-error: true
+        timeout-minutes: 12
+        env:
+          NODE_PATH: ${{ runner.temp }}/crazy-capture/node_modules
+        run: |
+          python3 _crazy_source/scripts/prepare-demos.py
+          npm install --prefix "$RUNNER_TEMP/crazy-capture" --no-save --no-package-lock playwright
+          "$RUNNER_TEMP/crazy-capture/node_modules/.bin/playwright" install --with-deps chromium
+          node _crazy_source/scripts/capture-previews.cjs
+
       - name: Synchronize Crazy Lab and all 121 demos
         run: |
           python3 _crazy_source/scripts/prepare-demos.py
           mkdir -p crazy
           cp -r _crazy_source/demos crazy/
           cp -r _crazy_source/concepts crazy/
+          if [ -d _crazy_source/previews ]; then cp -r _crazy_source/previews crazy/; fi
           cp _crazy_source/*.css _crazy_source/*.js _crazy_source/demo-audit.json crazy/
           python3 - <<'PY'
           from pathlib import Path
