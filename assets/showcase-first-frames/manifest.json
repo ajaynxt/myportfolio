@@ -352,5 +352,11 @@
     "captureVersion": 3,
     "score": 11.8,
     "capturedAtMs": 15500
+  },
+  "aurora-sign-up": {
+    "path": "/assets/showcase-first-frames/aurora-sign-up.webp",
+    "captureVersion": 3,
+    "score": 8.92,
+    "capturedAtMs": 15500
   }
 }
