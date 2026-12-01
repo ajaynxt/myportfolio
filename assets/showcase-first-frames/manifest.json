@@ -358,5 +358,11 @@
     "captureVersion": 3,
     "score": 8.92,
     "capturedAtMs": 15500
+  },
+  "poke-pal": {
+    "path": "/assets/showcase-first-frames/poke-pal.webp",
+    "captureVersion": 3,
+    "score": 10.62,
+    "capturedAtMs": 15500
   }
 }
