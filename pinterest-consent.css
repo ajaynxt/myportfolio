@@ -15,3 +15,6 @@
 .nx-pinterest-consent :focus-visible,.nx-consent-manage:focus-visible{outline-color:#805333}
 .nx-privacy-choices input[type=checkbox]{accent-color:#805333}
 @media(prefers-reduced-motion:reduce){.nx-pinterest-consent .nx-consent-actions button{transition:none}}
+
+/* Shared site navigation: suppress retired design-lab destinations even if an older menu is injected. */
+:is(header,nav,[role="navigation"]) a:is([href="/crazy"],[href^="/crazy/"],[href^="/crazy?"],[href="https://ajaynxt.com/crazy"],[href^="https://ajaynxt.com/crazy/"],[href^="https://ajaynxt.com/crazy?"],[href="https://crazy.ajaynxt.com"],[href^="https://crazy.ajaynxt.com/"]){display:none!important}
