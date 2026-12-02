@@ -71,7 +71,7 @@ function describe(el){
  const sec=section(el),out={ui_section:sec};
  const type=el.tagName.toLowerCase();
  // Fixed DOM identifiers only. Never read textContent, field values, or user-generated content.
- const explicit=token(el.getAttribute("data-track-id"))||token(el.id);
+ const explicit=token(el.getAttribute("data-track-id"))||token(el.id)||token(el.closest(".nx-ws-card")?.dataset.id);
  out.ui_element=explicit||type;
  const raw=el.getAttribute("href");
  if(raw){
@@ -111,7 +111,7 @@ document.addEventListener("click",event=>{
  else if(el.closest(".nx-j-card"))emit("related_service_click",p);
  else if(u.origin===location.origin&&u.pathname==="/"&&u.hash==="#contact")emit("enquiry_cta_click",p);
  else if(el.closest("nav,header,.nx-mac-dock,.nx-j-actions,.nx-return-home,.nx-pp-links"))emit("navigation_click",p);
- else if(el.closest(".project-card,.design-card,.work-card,.nx-pp-card,.nx-market-card,[data-project-item]"))emit("portfolio_item_click",p);
+ else if(el.closest(".project-card,.design-card,.work-card,.nx-pp-card,.nx-market-card,.nx-ws-card,.nx-crazy-demo,.nx-hero-photo-selection,.compact-media-card,.nx-social-photo-card,[data-project-item]"))emit("portfolio_item_click",p);
  else emit("ui_click",p);
 },{capture:true,passive:true});
 function onScroll(){
