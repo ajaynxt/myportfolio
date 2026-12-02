@@ -1,0 +1,4 @@
+node_modules/
+dist/
+src/upstream/
+public/licenses/
