@@ -1,0 +1,4 @@
+# AJAYNXT Motion Experience
+This source project uses six actual React Bits components inside an AJAYNXT website experience. It is not a redistribution of the component library. Source dependencies are downloaded at install from the official pinned revision 249231e58bac4a16e209634509ace340beab6e6e; original license notices are preserved. No paid registry or license key is used. White layout and red accent are deliberate customizations.
+
+Run Node 22: `npm install`, `npm run build`, then `npm run preview`. Review all interactions and screenshots on mobile and desktop, check console and reduced motion, then publish built dist contents under /motion-experiences/ and integrate with the existing Showcase category navigation. Do not replace the main website with this standalone build. This source is staged for testing; deployment is not confirmed.
