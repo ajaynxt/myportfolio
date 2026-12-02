@@ -16,3 +16,13 @@
 .nx-real-preview .nx-preview-poster{display:block!important}
 .nx-real-preview .nx-preview-poster[hidden]{display:none!important}
 .nx-real-preview.is-ready:not(.is-error) .nx-real-frame[hidden]{display:none!important}
+
+/* Real media only: remove the decorative white sweep and white gutters. */
+#nx-ws-grid .nx-ws-cover::after{content:none!important;display:none!important;animation:none!important;background:none!important}
+#nx-ws-grid .nx-ws-card:has(.nx-real-preview) .nx-ws-cover,.nx-ws-preview-visual:has(.nx-real-preview),.nx-real-preview{background:transparent!important}
+#nx-ws-grid .nx-real-preview .nx-preview-poster,.nx-ws-preview-visual .nx-real-preview .nx-preview-poster{object-fit:cover!important;background:transparent!important}
+.nx-real-preview .nx-real-frame{height:var(--nx-frame-height,760px)!important;background:transparent!important}
+.nx-real-preview .nx-real-video{object-fit:cover!important;background:transparent!important}
+.nx-real-preview[data-preview-mode="video"] .nx-real-frame,.nx-real-preview[data-preview-mode="frame"] .nx-real-video{opacity:0!important;visibility:hidden!important}
+.nx-real-preview.is-ready[data-preview-mode="video"] .nx-real-video,.nx-real-preview.is-ready[data-preview-mode="frame"] .nx-real-frame{opacity:1;visibility:visible}
+.nx-real-preview .nx-real-fallback{background:transparent!important}
