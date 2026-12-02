@@ -11,10 +11,32 @@ function paintLike(button,yes,title,preview=false){const heart=make("span","nx-l
 function syncSaved(){entries.forEach(c=>{const b=c.querySelector(".nx-ws-save");if(b)paintLike(b,saved.has(c.dataset.id),c.dataset.title)});if(current)paintLike($("nx-ws-preview-save"),saved.has(current.dataset.id),current.dataset.title,true)}
 window.addEventListener("storage",e=>{if(e.key!==key)return;try{saved=new Set(JSON.parse(e.newValue||"[]"))}catch{return}if(category==="saved")render(false);else{syncSaved();counts()}});
 function toggle(card){const id=card.dataset.id;if(saved.has(id))saved.delete(id);else saved.add(id);try{localStorage.setItem(key,JSON.stringify([...saved]))}catch{}syncSaved();if(category==="saved"){render(false);if(current){const i=filtered.indexOf(current);$("nx-ws-preview-prev").disabled=i<=0;$("nx-ws-preview-next").disabled=i<0||i>=filtered.length-1}}else counts()}
-function counts(){side.querySelectorAll("[data-category]").forEach(b=>{const k=b.dataset.category,n=k==="all"?entries.length:k==="saved"?entries.filter(c=>saved.has(c.dataset.id)).length:k==="motion-gallery"?null:entries.filter(c=>c.dataset.category===k).length;const t=b.querySelector(".nx-ws-total");if(t)t.textContent=n==null?"":String(n);b.setAttribute("aria-pressed",String(category===k))})}
+function counts(){side.querySelectorAll("[data-category]").forEach(b=>{const k=b.dataset.category,n=k==="all"?entries.length:k==="saved"?entries.filter(c=>saved.has(c.dataset.id)).length:entries.filter(c=>c.dataset.category===k).length;const t=b.querySelector(".nx-ws-total");if(t)t.textContent=n==null?"":String(n);b.setAttribute("aria-pressed",String(category===k))})}
 function refreshIndustries(){const old=industry.value,values=[...new Set(entries.map(c=>c.dataset.industry).filter(Boolean))].sort((a,b)=>a.localeCompare(b));industry.replaceChildren(new Option("All industries",""),...values.map(v=>new Option(v,v)));if(values.includes(old))industry.value=old}
-function render(animate=true){const motion=category==="motion-gallery";$("nx-ws-browser").hidden=motion;$("nx-ws-motion").hidden=!motion;counts();if(motion)return;
-filtered=entries.filter(matches);if(sort.value==="az")filtered.sort((a,b)=>a.dataset.title.localeCompare(b.dataset.title));if(sort.value==="za")filtered.sort((a,b)=>b.dataset.title.localeCompare(a.dataset.title));const visible=filtered;const visibleSet=new Set(visible);entries.forEach(c=>{c.hidden=!visibleSet.has(c)});for(const c of visible)grid.append(c);$("nx-ws-count").textContent=filtered.length+" designs";$("nx-ws-paging").hidden=true;$("nx-ws-bottom-paging").hidden=true;$("nx-ws-empty").hidden=filtered.length!==0;const empty=$("nx-ws-empty");empty.querySelector("h2").textContent=category==="social"&&!search.value.trim()?"Social projects": "No matching designs";empty.querySelector("p").textContent=category==="social"&&!search.value.trim()?"No social projects match your current selection.":"Try a different search or category.";$("nx-ws-browse-tip").textContent=filtered.length?"Scroll to explore all matching designs · previews play only while visible.":"Try another category or search.";syncSaved()}
+function render(animate=true){
+const gallery=category==="motion-gallery";
+$("nx-ws-browser").hidden=false;
+$("nx-ws-motion").hidden=!gallery;
+const feature=$("interactive-3d");if(feature)feature.hidden=!gallery;
+counts();
+filtered=entries.filter(matches);
+if(sort.value==="az")filtered.sort((a,b)=>a.dataset.title.localeCompare(b.dataset.title));
+if(sort.value==="za")filtered.sort((a,b)=>b.dataset.title.localeCompare(a.dataset.title));
+const visibleSet=new Set(filtered);entries.forEach(c=>{c.hidden=!visibleSet.has(c)});
+grid.querySelectorAll(".nx-ws-group-title").forEach(el=>el.remove());
+if(category==="all"){
+const groups=[["client","Client projects"],["website","Website concepts"],["dashboard","Dashboards"],["motion","Motion & 3D"],["motion-gallery","3D galleries"],["typography","Text animations"],["effects","Backgrounds & effects"],["components","UI components"],["social","Social projects"]];
+const used=new Set();for(const [key,title] of groups){const cards=filtered.filter(c=>c.dataset.category===key);if(!cards.length)continue;const h=make("h2","nx-ws-group-title",title+" · "+cards.length);grid.append(h);for(const c of cards){grid.append(c);used.add(c)}}
+const other=filtered.filter(c=>!used.has(c));if(other.length){grid.append(make("h2","nx-ws-group-title","Other designs · "+other.length));for(const c of other)grid.append(c)}
+filtered=[...grid.querySelectorAll(".nx-ws-card")].filter(c=>visibleSet.has(c));
+}else for(const c of filtered)grid.append(c);
+$("nx-ws-count").textContent=filtered.length+" designs";
+$("nx-ws-paging").hidden=true;$("nx-ws-bottom-paging").hidden=true;
+$("nx-ws-empty").hidden=filtered.length!==0;
+const empty=$("nx-ws-empty");empty.querySelector("h2").textContent="No matching designs";empty.querySelector("p").textContent="Try a different search or category.";
+$("nx-ws-browse-tip").textContent=filtered.length?(category==="all"?"Browse by category or scroll through the grouped collection.":"Explore designs in this category."):"Try another category or search.";
+syncSaved()
+}
 function select(k){category=k;search.value="";industry.value="";render()}
 side.addEventListener("click",e=>{const b=e.target.closest("[data-category]");if(b)select(b.dataset.category)});search.addEventListener("input",()=>{render(false)});industry.addEventListener("change",()=>{render()});sort.addEventListener("change",()=>{render()});$("nx-ws-reset").onclick=()=>select("all");
 function preview(card,trigger){if(!card)return;current=card;if(trigger)lastTrigger=trigger;const d=data(card),visual=$("nx-ws-preview-visual");$("nx-ws-preview-title").textContent=d.title;$("nx-ws-preview-kind").textContent=d.kind+" · "+d.industry;$("nx-ws-preview-desc").textContent=d.desc;visual.classList.remove("nx-social-player");visual.replaceChildren();if(card.dataset.socialEmbed){socialPlayer(card,visual)}else if(d.img){const i=make("img");i.src=d.img;i.alt=d.title+" preview";i.decoding="async";visual.append(i)}else{const a=make("div","nx-ws-art");a.append(make("strong","",d.art),make("small","","Interactive demo · graphic cover"));visual.append(a)}const live=$("nx-ws-preview-open");live.hidden=!d.href;live.href=d.href||"#";live.textContent=card.dataset.socialPlatform?(card.classList.contains("nx-social-post")?"View on ":"Watch on ")+card.dataset.socialPlatform+" ↗":d.kind==="Client project"?"Visit client website ↗":"Open full experience ↗";const ask=$("nx-ws-preview-request");ask.href=request(d.title);const i=filtered.indexOf(card);$("nx-ws-preview-prev").disabled=i<=0;$("nx-ws-preview-next").disabled=i<0||i>=filtered.length-1;syncSaved();if(!dialog.open){if(typeof dialog.showModal==="function")dialog.showModal();else{if(d.href)location.href=d.href;else window.open(request(d.title),"_blank","noopener");return}}window.trackAJAYNXT?.("showcase_design_view",{design_id:d.id,design_category:d.category,industry:d.industry})}
