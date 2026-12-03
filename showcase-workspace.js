@@ -13,6 +13,16 @@ window.addEventListener("storage",e=>{if(e.key!==key)return;try{saved=new Set(JS
 function toggle(card){const id=card.dataset.id;if(saved.has(id))saved.delete(id);else saved.add(id);try{localStorage.setItem(key,JSON.stringify([...saved]))}catch{}syncSaved();if(category==="saved"){render(false);if(current){const i=filtered.indexOf(current);$("nx-ws-preview-prev").disabled=i<=0;$("nx-ws-preview-next").disabled=i<0||i>=filtered.length-1}}else counts()}
 function counts(){side.querySelectorAll("[data-category]").forEach(b=>{const k=b.dataset.category,n=k==="all"?entries.length:k==="saved"?entries.filter(c=>saved.has(c.dataset.id)).length:entries.filter(c=>c.dataset.category===k).length;const t=b.querySelector(".nx-ws-total");if(t)t.textContent=n==null?"":String(n);b.setAttribute("aria-pressed",String(category===k))})}
 function refreshIndustries(){const old=industry.value,values=[...new Set(entries.map(c=>c.dataset.industry).filter(Boolean))].sort((a,b)=>a.localeCompare(b));industry.replaceChildren(new Option("All industries",""),...values.map(v=>new Option(v,v)));if(values.includes(old))industry.value=old}
+const pageSize=9;
+let pageIndex=0, lastQuery="";
+for(const prefix of ["nx-ws-","nx-ws-bottom-"]){
+  for(const [button,delta] of [["prev",-1],["next",1]]){
+    $(prefix+button).addEventListener("click",()=>{
+      pageIndex+=delta;render(false);
+      grid.querySelector(".nx-ws-card:not([hidden]) .nx-ws-cover")?.focus();
+    });
+  }
+}
 function render(animate=true){
 const gallery=category==="motion-gallery";
 $("nx-ws-browser").hidden=false;
@@ -22,19 +32,38 @@ counts();
 filtered=entries.filter(matches);
 if(sort.value==="az")filtered.sort((a,b)=>a.dataset.title.localeCompare(b.dataset.title));
 if(sort.value==="za")filtered.sort((a,b)=>b.dataset.title.localeCompare(a.dataset.title));
-const visibleSet=new Set(filtered);entries.forEach(c=>{c.hidden=!visibleSet.has(c)});
+const groups=[
+  ["client","Client projects"],["website","Website concepts"],["dashboard","Dashboards"],
+  ["motion","Motion & 3D"],["motion-gallery","3D galleries"],["typography","Text animations"],
+  ["effects","Backgrounds & effects"],["components","UI components"],["social","Social projects"]
+];
+const titles=new Map(groups), order=new Map(groups.map(([key],i)=>[key,i]));
+if(category==="all") filtered.sort((a,b)=>(order.get(a.dataset.category)??groups.length)-(order.get(b.dataset.category)??groups.length));
+const queryKey=JSON.stringify([category,search.value,sort.value,industry.value]);
+if(queryKey!==lastQuery) pageIndex=0;
+lastQuery=queryKey;
+const pages=Math.ceil(filtered.length/pageSize);
+pageIndex=Math.max(0,Math.min(pageIndex,pages-1));
+const shown=filtered.slice(pageIndex*pageSize,(pageIndex+1)*pageSize);
+const visibleSet=new Set(shown);
+entries.forEach(card=>{card.hidden=!visibleSet.has(card)});
 grid.querySelectorAll(".nx-ws-group-title").forEach(el=>el.remove());
-if(category==="all"){
-const groups=[["client","Client projects"],["website","Website concepts"],["dashboard","Dashboards"],["motion","Motion & 3D"],["motion-gallery","3D galleries"],["typography","Text animations"],["effects","Backgrounds & effects"],["components","UI components"],["social","Social projects"]];
-const used=new Set();for(const [key,title] of groups){const cards=filtered.filter(c=>c.dataset.category===key);if(!cards.length)continue;const h=make("h2","nx-ws-group-title",title+" · "+cards.length);grid.append(h);for(const c of cards){grid.append(c);used.add(c)}}
-const other=filtered.filter(c=>!used.has(c));if(other.length){grid.append(make("h2","nx-ws-group-title","Other designs · "+other.length));for(const c of other)grid.append(c)}
-filtered=[...grid.querySelectorAll(".nx-ws-card")].filter(c=>visibleSet.has(c));
-}else for(const c of filtered)grid.append(c);
+let lastHeading="";
+for(const card of shown){
+  const title=titles.get(card.dataset.category)||"Other designs";
+  if(category==="all"&&title!==lastHeading){grid.append(make("h2","nx-ws-group-title",title));lastHeading=title}
+  grid.append(card);
+}
 $("nx-ws-count").textContent=filtered.length+" designs";
-$("nx-ws-paging").hidden=true;$("nx-ws-bottom-paging").hidden=true;
+for(const prefix of ["nx-ws-","nx-ws-bottom-"]){
+  $(prefix+"paging").hidden=pages<2;
+  $(prefix+"prev").disabled=pageIndex===0;
+  $(prefix+"next").disabled=pageIndex+1>=pages;
+  $(prefix+"page").textContent=pages?"Page "+(pageIndex+1)+" of "+pages:"";
+}
 $("nx-ws-empty").hidden=filtered.length!==0;
 const empty=$("nx-ws-empty");empty.querySelector("h2").textContent="No matching designs";empty.querySelector("p").textContent="Try a different search or category.";
-$("nx-ws-browse-tip").textContent=filtered.length?(category==="all"?"Browse by category or scroll through the grouped collection.":"Explore designs in this category."):"Try another category or search.";
+$("nx-ws-browse-tip").textContent=filtered.length?(category==="all"?"Choose a category or browse the collection by page.":"Explore designs in this category."):"Try another category or search.";
 syncSaved()
 }
 function select(k){category=k;search.value="";industry.value="";render()}

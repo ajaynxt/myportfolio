@@ -25,9 +25,9 @@ const list=[...document.querySelectorAll("main h1, main h2, main .reel-heading h
 const observer=new IntersectionObserver(entries=>{
  for(const entry of entries){if(!entry.isIntersecting)continue;const el=entry.target;observer.unobserve(el);if(off()||!el.getClientRects().length)continue;
  const small=el.matches(".ey,.eyebrow");const isTitle=el.matches("h1,.hero-title");const animation=el.animate([
- {opacity:small?.88:.68,filter:small?"blur(0px)":"blur(3px)",translate:small?"0 3px":"0 8px"},
- {opacity:1,filter:"blur(0px)",translate:"0 0"}
- ],{duration:small?300:isTitle?650:520,delay:small?0:55,easing:"cubic-bezier(.22,.8,.25,1)",fill:"none"});
+ {opacity:.94,translate:small?"0 2px":"0 5px"},
+ {opacity:1,translate:"0 0"}
+ ],{duration:small?160:isTitle?300:230,delay:0,easing:"cubic-bezier(.22,.8,.25,1)",fill:"none"});
  active.add(animation);animation.finished.then(()=>active.delete(animation),()=>active.delete(animation));
  }
 },{threshold:.08});list.forEach(el=>observer.observe(el));
