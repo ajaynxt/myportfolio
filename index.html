@@ -1,6 +1,15 @@
 <!doctype html>
 <html lang="en-IN">
 <head>
+<script>
+/* Keep the homepage address clean before analytics and app initialization. */
+(function(){
+  if ((location.hostname === "ajaynxt.com" || location.hostname === "www.ajaynxt.com") && /^\/(?:index\.html|home(?:\.html)?\/?|index\.html\/?)$/i.test(location.pathname)) {
+    try { history.replaceState(history.state, "", "/" + location.search + location.hash); }
+    catch (_) { location.replace("/" + location.search + location.hash); }
+  }
+})();
+</script>
 <!-- GTM-K65RVPV5 reserved for reviewed container deployment; GA4 uses shared consent-controlled ga4.js. -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
