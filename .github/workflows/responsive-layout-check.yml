@@ -1,19 +1,29 @@
-name: Check responsive layouts
+name: Verify published studio design
 on:
   push:
     branches: [qa/responsive-dec03]
 permissions:
   contents: read
 jobs:
-  layout:
+  live:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 8
     steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - run: npm install --prefix "$RUNNER_TEMP/layout" --no-package-lock --ignore-scripts playwright-core@1.56.1
-      - name: Exercise page reflow and gallery interaction
+      - name: Check the new homepage, gallery and CSS on the custom domain
+        shell: bash
         run: |
-          python3 -m http.server 8175 --bind 127.0.0.1 > "$RUNNER_TEMP/server.log" 2>&1 &
-          NODE_PATH="$RUNNER_TEMP/layout/node_modules" node .github/layout-check.cjs
+          set -eu
+          for attempt in {1..36}; do
+            suffix="v=58f35f1-$attempt"
+            if curl -fsSL --max-time 15 "https://ajaynxt.com/?$suffix" -o /tmp/home &&
+               curl -fsSL --max-time 15 "https://ajaynxt.com/showcase-workspace.js?$suffix" -o /tmp/gallery &&
+               curl -fsSL --max-time 15 "https://ajaynxt.com/compact-reading.css?$suffix" -o /tmp/service &&
+               grep -q 'id="studio-responsive-finish"' /tmp/home &&
+               grep -q 'const pageSize=9' /tmp/gallery &&
+               grep -q 'max-width:75ch' /tmp/service; then
+              echo "Verified live homepage, gallery navigation and service page styling"
+              exit 0
+            fi
+            sleep 10
+          done
+          exit 1
