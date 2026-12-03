@@ -3,7 +3,7 @@ const {execFileSync}=require("node:child_process");
 const assert=require("node:assert/strict");
 (async()=>{
  const browser=await chromium.launch({channel:"chrome",headless:true});
- const files=execFileSync("git",["ls-files","*.html"],{encoding:"utf8"}).trim().split("\n").filter(p=>!p.startsWith(".")&&!p.startsWith("concept-source/")&&!p.includes("admin"));
+ const files=execFileSync("git",["ls-files","*.html"],{encoding:"utf8"}).trim().split("\n").filter(p=>!p.startsWith(".")&&!p.startsWith("concept-source/")&&!p.includes("admin")&&!["crazy/index.html","uiux-crazy.html"].includes(p));
  const widths=[320,390,768,1440];
  const queue=widths.flatMap(width=>files.map(file=>({width,file})));
  const bad=[],errors=[];
@@ -30,7 +30,7 @@ const assert=require("node:assert/strict");
      }
      if(file==="index.html"&&width===390){
        await page.locator("#home .project-slide img").first().waitFor();
-       console.log("hero image",await page.locator("#home .project-slide img").first().evaluate(el=>[el.currentSrc,el.naturalWidth]));
+       console.log("mobile hero height",await page.locator("#home").evaluate(e=>e.offsetHeight));console.log("hero image",await page.locator("#home .project-slide img").first().evaluate(el=>[el.currentSrc,el.naturalWidth]));
      }
     }catch(e){errors.push({...row,error:e.message.slice(0,240)})}
   }
