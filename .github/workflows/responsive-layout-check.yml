@@ -1,0 +1,19 @@
+name: Check responsive layouts
+on:
+  push:
+    branches: [qa/responsive-dec03]
+permissions:
+  contents: read
+jobs:
+  layout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: npm install --prefix "$RUNNER_TEMP/layout" --no-package-lock --ignore-scripts playwright-core@1.56.1
+      - name: Exercise page reflow and gallery interaction
+        run: |
+          python3 -m http.server 8175 --bind 127.0.0.1 > "$RUNNER_TEMP/server.log" 2>&1 &
+          NODE_PATH="$RUNNER_TEMP/layout/node_modules" node .github/layout-check.cjs
