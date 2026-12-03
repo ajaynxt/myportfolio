@@ -31,7 +31,7 @@ const contactMethods=new Set(["whatsapp","email","phone"]);
 const services=new Map([
  ["Website design & development","website_design"],["E-commerce website","ecommerce"],
  ["SEO / keyword research","seo"],["Digital marketing","digital_marketing"],
- ["Google Ads","google_ads"],["Google Ads / PPC","google_ads"],["Meta Ads","meta_ads"],["Meta Ads / Facebook & Instagram","meta_ads"],["Pinterest marketing / Ads","pinterest_marketing"],["Social media marketing","social_media"],["Social media & video editing","social_video"],["UGC videos & Instagram reels","ugc"],["AI-assisted workflows","ai_workflows"],["White-label agency partnership","white_label"],
+ ["Google Ads","google_ads"],["Google Ads / PPC","google_ads"],["Meta Ads","meta_ads"],["Meta Ads / Facebook & Instagram","meta_ads"],["Pinterest marketing / Ads","pinterest_marketing"],["Social media marketing","social_media"],["Social media & video editing","social_video"],["HTML email design & Gmail branding","email_design"],["UGC videos & Instagram reels","ugc"],["AI-assisted workflows","ai_workflows"],["White-label agency partnership","white_label"],
  ["AI workflows","ai_workflows"],["UGC video","ugc"],["Video editing","video_editing"],["Animation","animation"]
 ]);
 const visibleSections=new Set(),depths=new Set();
