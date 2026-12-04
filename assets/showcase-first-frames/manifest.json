@@ -370,5 +370,11 @@
     "captureVersion": 3,
     "score": 10.04,
     "capturedAtMs": 15500
+  },
+  "ajaynxt-night-valley": {
+    "path": "/assets/showcase-first-frames/ajaynxt-night-valley.webp",
+    "captureVersion": 3,
+    "score": 8.99,
+    "capturedAtMs": 11500
   }
 }
