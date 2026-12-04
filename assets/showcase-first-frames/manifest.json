@@ -376,5 +376,11 @@
     "captureVersion": 3,
     "score": 8.99,
     "capturedAtMs": 11500
+  },
+  "ajaynxt-marketing-hero": {
+    "path": "/assets/showcase-first-frames/ajaynxt-marketing-hero.webp",
+    "captureVersion": 3,
+    "score": 10.68,
+    "capturedAtMs": 15500
   }
 }
