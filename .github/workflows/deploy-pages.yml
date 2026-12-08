@@ -103,6 +103,22 @@ jobs:
           PY
           rm -rf _crazy_source
 
+      - name: Restore mobile website preview cache
+        uses: actions/cache@v4
+        with:
+          path: assets/website-mobile-previews
+          key: website-mobile-previews-v1-${{ hashFiles('scripts/capture-website-mobile-previews.cjs') }}
+
+      - name: Capture real responsive mobile website previews
+        continue-on-error: true
+        timeout-minutes: 12
+        env:
+          NODE_PATH: ${{ runner.temp }}/mobile-preview-capture/node_modules
+        run: |
+          npm install --prefix "$RUNNER_TEMP/mobile-preview-capture" --no-save --no-package-lock playwright sharp
+          "$RUNNER_TEMP/mobile-preview-capture/node_modules/.bin/playwright" install --with-deps chromium
+          node scripts/capture-website-mobile-previews.cjs
+
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 

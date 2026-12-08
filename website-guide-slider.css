@@ -6,6 +6,11 @@
 #services .nx-guide-web-carousel .guide-laptop img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:contain;background:#fff;border:5px solid #343335;border-bottom-width:8px;border-radius:8px 8px 3px 3px;box-sizing:border-box}
 #services .nx-guide-web-carousel .guide-laptop::after{content:"";position:absolute;top:100%;left:-3%;width:106%;height:6px;background:#9e9d9e;border-radius:1px 1px 8px 8px}
 #services .nx-guide-web-carousel .guide-phone{position:absolute;z-index:2;bottom:2%;right:1%;width:24%;height:auto;aspect-ratio:280/582;border:3px solid #302c2d;border-radius:10px;box-shadow:0 4px 10px #2716112b;background:#fff;box-sizing:border-box;object-fit:cover;object-position:top center}
-#services .nx-guide-web-carousel .nx-guide-phone-crop{object-position:top left}
-#services .nx-guide-web-carousel .nx-guide-phone-anubha{object-position:right center}
+
 @media(max-width:660px){#services .nx-guide-web-carousel .guide-screens{max-width:340px}}
+
+/* Real mobile viewport previews. */
+#services .nx-guide-web-carousel .nx-guide-phone-real{display:block;overflow:hidden;aspect-ratio:390/810;object-fit:initial}
+#services .nx-guide-phone-real img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:contain;object-position:top center;background:#fff}
+#services .nx-guide-phone-real img[hidden]{display:none!important}
+#services .nx-guide-phone-fallback{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:#635751;background:#f8f5f3;font:600 clamp(7px,1vw,10px)/1.35 system-ui,sans-serif;padding:3px}
