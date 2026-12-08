@@ -490,6 +490,7 @@ if (aiWidget && aiToggle && aiModal && aiMessages) {
   const demoCatalog = [
     { title: "Diamond Restaurants", category: "Client Work", url: "https://diamondrestaurants.com/", desc: "Restaurant, bakery & sweets full ordering platform." },
     { title: "Wedding Shedding", category: "Client Work", url: "https://weddingshedding.in/", desc: "Luxury wedding photography & 4K cinematic films studio." },
+    { title: "Anubha Thakur Makeover", category: "Client Work", url: "https://anubhathakur.in/", desc: "Luxury bridal makeup website, responsive portfolio and local SEO." },
     { title: "Celestique Jewellery", category: "Luxury Retail", url: "https://jewellery.ajaynxt.com/", desc: "Editorial luxury storefront for fine jewelry." },
     { title: "Rajmahal Lake Palace", category: "Luxury Hospitality", url: "https://hotel.ajaynxt.com/", desc: "Heritage luxury palace hotel guest experience." },
     { title: "Mediora Diagnostics", category: "Healthcare", url: "https://diagnostic.ajaynxt.com/", desc: "Patient-first medical lab & diagnostic booking." },
@@ -524,7 +525,7 @@ if (aiWidget && aiToggle && aiModal && aiMessages) {
       • <strong>UI/UX Design & AI Workflows:</strong> Modern interactive prototypes, AI chatbots, automated business pipelines.<br>
       <br>👉 <a href="projects.html">Explore 28 Live Websites & Demos</a>`,
 
-    reviews: `Explore AJAYNXT’s client project context and work delivered:<br>• Diamond Restaurants — Amann Sharma (owner)<br>• Wedding Shedding — Sonu Kumar<br>• Safar Sathi — Happy Dhaiman<br> <a href="/case-studies/">Read client case studies</a>`,
+    reviews: `Explore AJAYNXT’s client project context and work delivered:<br>• Diamond Restaurants — Amann Sharma (owner)<br>• Wedding Shedding — Sonu Kumar<br>• Safar Sathi — Happy Dhaiman<br>• Anubha Thakur Makeover — Anubha Thakur<br> <a href="/case-studies/">Read client case studies</a>`,
 
     tech: `Ajay's full engineering & creative technology stack:<br>
       • <strong>Frontend:</strong> React, Next.js, Modern JavaScript (ES6+), HTML5, CSS3 (Grid & Flexbox), Tailwind CSS<br>
@@ -553,7 +554,7 @@ if (aiWidget && aiToggle && aiModal && aiMessages) {
     demos: `Ajay has built a live archive of <strong>28 specialized websites & live demos</strong>:<br><br>
       💼 <strong>Live Client Websites:</strong><br>
       • <a href="https://diamondrestaurants.com/" target="_blank" rel="noopener noreferrer">Diamond Restaurants (Live Client) ↗</a><br>
-      • <a href="https://weddingshedding.in/" target="_blank" rel="noopener noreferrer">Wedding Shedding (Live Client) ↗</a><br>• <a href="https://safarsathi.in/" target="_blank" rel="noopener noreferrer">Safar Sathi (Live Client) ↗</a><br><br>
+      • <a href="https://weddingshedding.in/" target="_blank" rel="noopener noreferrer">Wedding Shedding (Live Client) ↗</a><br>• <a href="https://safarsathi.in/" target="_blank" rel="noopener noreferrer">Safar Sathi (Live Client) ↗</a><br>• <a href="https://anubhathakur.in/" target="_blank" rel="noopener noreferrer">Anubha Thakur Makeover (Live Client) ↗</a><br><br>
       💍 <strong>Weddings & Film Services:</strong><br>
       • <a href="https://weddingshedding.in/" target="_blank" rel="noopener noreferrer">Wedding Shedding (Live Client) ↗</a> · <a href="https://wedding.ajaynxt.com/" target="_blank" rel="noopener noreferrer">Wedding Planner & Films ↗</a><br><br>
       🏢 <strong>Real Estate & Construction:</strong><br>
