@@ -13,4 +13,6 @@
 #services .nx-guide-web-carousel .nx-guide-phone-real{display:block;overflow:hidden;aspect-ratio:390/810;object-fit:initial}
 #services .nx-guide-phone-real img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:contain;object-position:top center;background:#fff}
 #services .nx-guide-phone-real img[hidden]{display:none!important}
-#services .nx-guide-phone-fallback{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:#635751;background:#f8f5f3;font:600 clamp(7px,1vw,10px)/1.35 system-ui,sans-serif;padding:3px}
+
+
+#services .nx-guide-phone-real[hidden]{display:none!important}

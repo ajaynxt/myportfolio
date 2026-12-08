@@ -89,16 +89,19 @@ jobs:
               content=content.replace('href="/">← Crazy','href="/crazy/">← Crazy')
               page.write_text(content)
           assert len(list(Path("crazy/concepts").glob("*/index.html"))) >= 4
-          assert 'id="immersive-experiences"' in source
-          assert 'id="device-stage"' in source
-          assert '/crazy/concepts/butterly/index.html' in source
+          redirect_to_showcase = 'url=https://ajaynxt.com/showcase.html' in source
+          if not redirect_to_showcase:
+              assert 'id="immersive-experiences"' in source
+              assert 'id="device-stage"' in source
+              assert '/crazy/concepts/butterly/index.html' in source
           source=source.replace('rel="canonical" href="https://crazy.ajaynxt.com/"','rel="canonical" href="https://ajaynxt.com/crazy/"')
           Path("crazy/index.html").write_text(source)
           assert len(list(Path("crazy/demos").glob("*/index.html")))==121
-          assert 'src="/crazy/lab-map.js"' in source
-          assert 'data-crazy-theme="light"' in source
-          assert 'id="nkf"' in source
-          assert "All 121." in source
+          if not redirect_to_showcase:
+              assert 'src="/crazy/lab-map.js"' in source
+              assert 'data-crazy-theme="light"' in source
+              assert 'id="nkf"' in source
+              assert "All 121." in source
           print("Main site synchronized: 121 projects")
           PY
           rm -rf _crazy_source
