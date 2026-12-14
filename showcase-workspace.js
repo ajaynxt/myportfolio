@@ -13,7 +13,7 @@ window.addEventListener("storage",e=>{if(e.key!==key)return;try{saved=new Set(JS
 function toggle(card){const id=card.dataset.id;if(saved.has(id))saved.delete(id);else saved.add(id);try{localStorage.setItem(key,JSON.stringify([...saved]))}catch{}syncSaved();if(category==="saved"){render(false);if(current){const i=filtered.indexOf(current);$("nx-ws-preview-prev").disabled=i<=0;$("nx-ws-preview-next").disabled=i<0||i>=filtered.length-1}}else counts()}
 function counts(){side.querySelectorAll("[data-category]").forEach(b=>{const k=b.dataset.category,n=k==="all"?entries.length:k==="saved"?entries.filter(c=>saved.has(c.dataset.id)).length:entries.filter(c=>c.dataset.category===k).length;const t=b.querySelector(".nx-ws-total");if(t)t.textContent=n==null?"":String(n);b.setAttribute("aria-pressed",String(category===k))})}
 function refreshIndustries(){const old=industry.value,values=[...new Set(entries.map(c=>c.dataset.industry).filter(Boolean))].sort((a,b)=>a.localeCompare(b));industry.replaceChildren(new Option("All industries",""),...values.map(v=>new Option(v,v)));if(values.includes(old))industry.value=old}
-const pageSize=9;
+const pageSize=12;
 let pageIndex=0, lastQuery="";
 for(const prefix of ["nx-ws-","nx-ws-bottom-"]){
   for(const [button,delta] of [["prev",-1],["next",1]]){
@@ -51,7 +51,7 @@ grid.querySelectorAll(".nx-ws-group-title").forEach(el=>el.remove());
 let lastHeading="";
 for(const card of shown){
   const title=titles.get(card.dataset.category)||"Other designs";
-  if(category==="all"&&title!==lastHeading){grid.append(make("h2","nx-ws-group-title",title));lastHeading=title}
+  if(category==="all"&&title!==lastHeading){lastHeading=title}
   grid.append(card);
 }
 $("nx-ws-count").textContent=filtered.length+" designs";
@@ -73,6 +73,22 @@ grid.addEventListener("click",e=>{const card=e.target.closest(".nx-ws-card");if(
 $("nx-ws-preview-close").onclick=()=>dialog.close();$("nx-ws-preview-save").onclick=()=>current&&toggle(current);$("nx-ws-preview-prev").onclick=()=>preview(filtered[filtered.indexOf(current)-1]);$("nx-ws-preview-next").onclick=()=>preview(filtered[filtered.indexOf(current)+1]);dialog.addEventListener("click",e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}});dialog.addEventListener("close",()=>{$("nx-ws-preview-visual").querySelector(".nx-social-iframe")?.remove();current=null;if(lastTrigger?.isConnected&&!lastTrigger.closest("[hidden]"))lastTrigger.focus();else search.focus()});document.addEventListener("keydown",e=>{if(dialog.open)return;if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="k"){e.preventDefault();if(category==="motion-gallery")select("all");search.focus()}});
 function makePublic(doc){const item=doc.data(),title=esc(item.title).trim();if(!title)return null;const id="public-"+doc.id,cat=item.category==="Dashboards"?"dashboard":item.category==="Social"?"social":"website",kind=item.category==="Social"?"Social creative":item.category==="Dashboards"?"Dashboard concept":"Website concept",img=safeUrl(item.imageUrl||"");const card=make("article","nx-ws-card");Object.assign(card.dataset,{id,title,category:cat,industry:esc(item.industry||"General"),desc:esc(item.summary||"A published visual concept from the AJAYNXT library."),href:"",img,art:title,kind});const cover=link("",request(title),"nx-ws-cover");cover.setAttribute("aria-label","Preview "+title);if(img){const im=make("img");im.src=img;im.alt=title+" design preview";im.loading="lazy";im.decoding="async";cover.append(im)}else{const a=make("div","nx-ws-art");a.append(make("strong","",title),make("small","","Published concept"));cover.append(a)}cover.append(make("span","nx-ws-kind",kind));const save=make("button","nx-ws-save","♡");save.type="button";save.setAttribute("aria-pressed","false");const body=make("div","nx-ws-card-body");body.append(make("p","",card.dataset.industry),make("h2","",title));const foot=make("div","nx-ws-card-foot");foot.append(link("Request design ↗",request(title),"nx-ws-open"));body.append(foot);card.append(cover,save,body);return card}
 refreshIndustries();render(false);
+/* Rotate twelve-design pages without interrupting browsing or reduced motion. */
+const autoButton=make("button","nx-ws-reset","Pause auto-scroll");
+autoButton.type="button";autoButton.setAttribute("aria-pressed","false");
+$("nx-ws-browse-tip").after(autoButton);
+let autoPaused=false,autoVisible=false,autoHold=0;
+autoButton.onclick=()=>{autoPaused=!autoPaused;autoButton.textContent=autoPaused?"Resume auto-scroll":"Pause auto-scroll";autoButton.setAttribute("aria-pressed",String(autoPaused))};
+const browser=$("nx-ws-browser");
+if("IntersectionObserver" in window)new IntersectionObserver(([e])=>{autoVisible=e.isIntersecting},{threshold:.1}).observe(grid);else autoVisible=true;
+for(const event of ["pointerdown","keydown","wheel","touchstart"])browser.addEventListener(event,()=>{autoHold=Date.now()+15000},{passive:true});
+setInterval(()=>{
+ const pages=Math.ceil(filtered.length/pageSize);
+ if(autoPaused||!autoVisible||reduce.matches||document.hidden||dialog.open||browser.matches(":hover")||browser.contains(document.activeElement)||Date.now()<autoHold||pages<2)return;
+ pageIndex=(pageIndex+1)%pages;render(false);
+ if(grid.animate)grid.animate([{transform:"translateX(14px)",opacity:.65},{transform:"translateX(0)",opacity:1}],{duration:350,easing:"ease-out"});
+},6500);
+
 
 /* Public social videos: approved platforms only; embeds are loaded after visitor clicks. */
 function socialSource(raw){
