@@ -106,7 +106,7 @@ document.addEventListener("click",event=>{
  if(el.matches("[data-showcase-request]"))emit("showcase_prompt_request",p);
  else if((u.hostname==="wa.me"&&u.pathname.replace(/\/$/,"")==="/919929562585")||(u.hostname==="api.whatsapp.com"&&u.searchParams.get("phone")==="919929562585"))emit("whatsapp_click",{...p,contact_method:"whatsapp"});
  else if(u.protocol==="tel:"&&u.pathname.replace(/[^0-9]/g,"").endsWith("9929562585"))emit("phone_click",{...p,contact_method:"phone"});
- else if(u.protocol==="mailto:"&&u.pathname.toLowerCase()==="ajayx3neha@gmail.com")emit("email_click",{...p,contact_method:"email"});
+ else if(u.protocol==="mailto:"&&["hello@ajaynxt.com","support@ajaynxt.com","ajayx3neha@gmail.com"].includes(u.pathname.toLowerCase()))emit("email_click",{...p,contact_method:"email"});
  else if(socialPlatform(u.hostname)&&["http:","https:"].includes(u.protocol))emit(socialPlatform(u.hostname)+"_click",p);
  else if(el.closest(".nx-j-card"))emit("related_service_click",p);
  else if(u.origin===location.origin&&u.pathname==="/"&&u.hash==="#contact")emit("enquiry_cta_click",p);
