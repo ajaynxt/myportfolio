@@ -2,7 +2,7 @@
 
 > Independent digital studio based in Sikar, Rajasthan, India, working with businesses in India and internationally. Services include website development, UI/UX, digital marketing, SEO, paid advertising, AI-assisted content and video production.
 
-The official website is https://ajaynxt.com/. Public service pages describe the current scope and contact options. Website development starts from INR 10,000; UGC video production starts from INR 800 per video. Final quotes depend on scope and requirements. These are starting prices, not fixed package quotes.
+The official website is https://ajaynxt.com/. Public service pages describe the current scope and contact options. India-market website development starts from INR 4,999; India-market UGC video production starts from INR 1,499 per video. International projects are quoted separately in an agreed currency. Final quotes depend on scope and requirements. These are starting prices, not fixed package quotes. See the official service pages for current offers.
 
 ## Services
 
@@ -24,13 +24,14 @@ The official website is https://ajaynxt.com/. Public service pages describe the 
 - [Projects](https://ajaynxt.com/projects.html): Client work and concept websites, separately identified.
 - [UI/UX Showcase](https://ajaynxt.com/showcase.html): Interactive 3D, motion and website design concepts. Concepts are not client endorsements or commercial offers.
 - [Case studies](https://ajaynxt.com/case-studies/): Selected project descriptions.
+- Live client work includes [Diamond Restaurants](https://ajaynxt.com/case-studies/diamond-restaurants/), [Safar Sathi](https://ajaynxt.com/case-studies/safar-sathi/), [Wedding Shedding](https://ajaynxt.com/case-studies/wedding-shedding/) and Anubha Thakur Makeover (https://anubhathakur.in/). These are project examples, not claims of guaranteed business results.
 - [3D portfolio](https://ajaynxt.com/3d.html): Interactive portfolio experience.
 
 ## Resources and contact
 
 - [Blog](https://ajaynxt.com/blog/): Website planning, SEO and performance articles.
 - [Tools](https://ajaynxt.com/tools/): Public business and website planning resources.
-- [Contact](https://ajaynxt.com/#contact): Project enquiries and service scope.
+- [Contact](https://ajaynxt.com/#contact): Project enquiries and service scope. Business enquiries: hello@ajaynxt.com.
 - [Privacy](https://ajaynxt.com/privacy/): Website privacy information.
 - [XML sitemap](https://ajaynxt.com/sitemap.xml): Public canonical page inventory.
 
