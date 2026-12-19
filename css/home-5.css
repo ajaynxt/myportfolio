@@ -1,0 +1,32 @@
+/* ---- nx-floto-ux-a11y-fixes ---- */
+/* Keep live project and UI/UX previews; simplify the primary enquiry actions. */
+body.compact-flow #main #home .hero-actions .btn.secondary{background:transparent!important;box-shadow:none!important;border-color:transparent!important;color:#8a2034!important;-webkit-text-fill-color:#8a2034!important;text-decoration:underline;text-underline-offset:.2em}
+body.compact-flow #main #home .hero-actions .btn.secondary:focus-visible{outline:2px solid #8a2034;outline-offset:3px}
+/* The international agency section needs a clean, unobstructed reading surface. */
+body.compact-flow #main #locations[data-nx-bg]>.nx-section-backdrop img.is-active,body.compact-flow #main #locations[data-nx-bg]>.nx-section-backdrop .nx-section-video.is-playing{opacity:0!important}
+body.compact-flow #main #locations[data-nx-bg]>.nx-section-backdrop:after{background:transparent!important}
+#locations .nx-international-partnerships{padding:16px 0 24px;overflow-wrap:anywhere}
+#locations .nx-partnership-actions{display:flex;flex-wrap:wrap;gap:8px 20px;margin:0 0 12px}
+/* More specific than the older alternating-card colour rules. */
+body.compact-flow #main :is(#work-expertise,#expertise).nx-capabilities .nx-cap-track a:nth-child(n) strong{color:#fff!important;-webkit-text-fill-color:#fff!important}
+body.compact-flow #main :is(#work-expertise,#expertise).nx-capabilities .nx-cap-track a:nth-child(n) :is(.nx-cap-link,.nx-cap-link span){color:#e0d6cc!important;-webkit-text-fill-color:#e0d6cc!important}
+body.compact-flow #main :is(#work-expertise,#expertise).nx-capabilities .nx-cap-track a:nth-child(n) .nx-cap-index{color:#d6b35b!important;-webkit-text-fill-color:#d6b35b!important}
+body.compact-flow #main :is(#work-expertise,#expertise).nx-capabilities .nx-cap-track a:nth-child(n):is(:hover,:focus-visible) strong{color:#e8cb7a!important;-webkit-text-fill-color:#e8cb7a!important}
+/* Keep hero metadata legible across video frames and fit the desktop fold cleanly above the dock. */
+body.compact-flow #main #home .editorial-top{padding:7px 14px;border:1px solid rgba(105,65,43,.15);border-radius:10px;background:rgba(255,250,244,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#30241d}
+body.compact-flow #main #home .editorial-top a{color:#8a2034;font-weight:800}
+body.compact-flow #main #home .editorial-bottom{padding:7px 14px;border:1px solid rgba(105,65,43,.12);border-radius:10px;background:rgba(255,250,244,.88);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#30241d}
+body.compact-flow #main #home .editorial-bottom a{color:#69412b}
+@media(min-width:1100px){
+body.compact-flow #main #home{padding-top:10px!important;padding-bottom:14px!important}
+body.compact-flow #main #home .editorial-grid{padding:12px 0 10px!important;gap:clamp(20px,2.6vw,38px)!important}
+body.compact-flow #main #home h1{font-size:clamp(42px,4.8vw,74px)!important;margin:8px 0 10px!important}
+body.compact-flow #main #home .hero-actions{margin:12px 0!important}
+body.compact-flow #main #home .nx-hero-photo-selection{margin-top:10px!important}
+body.compact-flow #main #home .nx-hero-photo-stack{height:clamp(76px,8.2vw,104px)}
+body.compact-flow #main #contact{padding-top:24px!important;padding-bottom:88px!important}
+body.compact-flow #main #contact .contact-form{padding:12px 14px;gap:3px}
+body.compact-flow #main #contact .contact-form label{font-size:12px;margin-top:2px}
+body.compact-flow #main #contact .contact-form input,body.compact-flow #main #contact .contact-form select{min-height:36px;padding:5px 8px}
+body.compact-flow #main #contact .contact-form textarea{min-height:44px;height:48px;padding:6px 8px}
+}

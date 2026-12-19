@@ -126,7 +126,6 @@ function updateCrane(len=restCable){trolley.position.set(trolleyX,railY-6,6);con
 function hangTarget(c){
  if(!portrait){const bodyH=Math.max(218*k,Math.min(170,vh*.42))/k,fitH=bodyH,fitW=2.5*bodyH,s=Math.min(fitW/c.L,fitH/c.H);return{pos:new THREE.Vector3(centre.x,railY-48*Math.min(1,bodyH/218)-bodyH/2,70),s}}
  const pileTopScreen=Math.min(...SPECS.map(s=>(-s.pos[1]-ty)*-k));const pileTop=toWorld(vw/2,Math.max(150,pileTopScreen+30)).y;const upper=railY-40,gap=Math.abs(upper-pileTop),fitW=vw*(vw<360?.93:.86)/k,fitH=Math.min(.62*fitW,gap*.8),s=Math.min(fitW/c.L,fitH/c.H);return{pos:new THREE.Vector3(centre.x,(upper+pileTop)/2+10,70),s}}
-}
 function easeInOutCubic(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}function easeOutQuad(t){return 1-(1-t)*(1-t)}function easeInQuad(t){return t*t}function easeOutCubic(t){return 1-Math.pow(1-t,3)}
 function tween(sec,fn,ease=t=>t){if(REDUCE){fn(1);return Promise.resolve()}return new Promise(res=>{const st=performance.now(),dur=sec*1000;function f(now){const p=Math.min(1,(now-st)/dur);fn(ease(p));if(p<1)requestAnimationFrame(f);else res()}requestAnimationFrame(f)})}
 const wait=s=>REDUCE?Promise.resolve():new Promise(r=>setTimeout(r,s*1000));

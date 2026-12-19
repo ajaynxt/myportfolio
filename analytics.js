@@ -176,7 +176,7 @@
 
   // 4. Clarity Bootloader (Auto-starts if Clarity ID is present)
   const initClarity = (clarityId) => {
-    if (!clarityId || window.__clarity_loaded) return;
+    if (!clarityId || !/^[a-z0-9]{6,20}$/i.test(String(clarityId)) || window.__clarity_loaded) return;
     window.__clarity_loaded = true;
     try {
       (function(c,l,a,r,i,t,y){
@@ -197,6 +197,9 @@
   }
 
   // 5. Visual Dashboard UI
+  // Logged labels come from page text, so escape everything placed into the dashboard HTML.
+  const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
   const createDashboardModal = () => {
     const existing = document.getElementById('ajaynxt-analytics-dashboard');
     if (existing) existing.remove();
@@ -209,16 +212,16 @@
       .slice(0, 5)
       .map(([name, count]) => `
         <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid rgba(255,255,255,0.06);font-size:13px;">
-          <span style="color:#e2e8f0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:240px;">${name}</span>
-          <b style="color:#d4af37;">${count} clicks</b>
+          <span style="color:#e2e8f0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:240px;">${esc(name)}</span>
+          <b style="color:#d4af37;">${esc(count)} clicks</b>
         </div>
       `).join('') || '<p style="color:#94a3b8;font-size:12px;margin:8px 0;">No demo clicks recorded yet.</p>';
 
     const logsHtml = logs.slice(0, 15).map(l => `
       <tr style="border-bottom:1px solid rgba(255,255,255,0.05);font-size:11px;">
-        <td style="padding:6px 8px;color:#94a3b8;">${l.time.split(' ')[1] || l.time}</td>
-        <td style="padding:6px 8px;"><span style="background:rgba(212,175,55,0.15);color:#f1c40f;padding:2px 6px;border-radius:4px;font-weight:600;text-transform:uppercase;font-size:9px;">${l.category}</span></td>
-        <td style="padding:6px 8px;color:#e2e8f0;max-width:180px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${l.label}</td>
+        <td style="padding:6px 8px;color:#94a3b8;">${esc(String(l.time || '').split(' ')[1] || l.time)}</td>
+        <td style="padding:6px 8px;"><span style="background:rgba(212,175,55,0.15);color:#f1c40f;padding:2px 6px;border-radius:4px;font-weight:600;text-transform:uppercase;font-size:9px;">${esc(l.category)}</span></td>
+        <td style="padding:6px 8px;color:#e2e8f0;max-width:180px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(l.label)}</td>
       </tr>
     `).join('') || '<tr><td colspan="3" style="padding:12px;text-align:center;color:#94a3b8;">No click events logged yet.</td></tr>';
 
@@ -246,19 +249,19 @@
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:20px;">
           <div style="background:#151c2d;padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,0.06);text-align:center;">
             <div style="font-size:11px;color:#94a3b8;text-transform:uppercase;font-weight:600;">WhatsApp Clicks</div>
-            <div style="font-size:26px;font-weight:800;color:#22c55e;margin-top:4px;">${stats.whatsappClicks}</div>
+            <div style="font-size:26px;font-weight:800;color:#22c55e;margin-top:4px;">${esc(stats.whatsappClicks)}</div>
           </div>
           <div style="background:#151c2d;padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,0.06);text-align:center;">
             <div style="font-size:11px;color:#94a3b8;text-transform:uppercase;font-weight:600;">Demo Visits</div>
-            <div style="font-size:26px;font-weight:800;color:#38bdf8;margin-top:4px;">${stats.demoClicks}</div>
+            <div style="font-size:26px;font-weight:800;color:#38bdf8;margin-top:4px;">${esc(stats.demoClicks)}</div>
           </div>
           <div style="background:#151c2d;padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,0.06);text-align:center;">
             <div style="font-size:11px;color:#94a3b8;text-transform:uppercase;font-weight:600;">Calls / Emails</div>
-            <div style="font-size:26px;font-weight:800;color:#f59e0b;margin-top:4px;">${stats.callClicks + stats.emailClicks}</div>
+            <div style="font-size:26px;font-weight:800;color:#f59e0b;margin-top:4px;">${esc((Number(stats.callClicks) || 0) + (Number(stats.emailClicks) || 0))}</div>
           </div>
           <div style="background:#151c2d;padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,0.06);text-align:center;">
             <div style="font-size:11px;color:#94a3b8;text-transform:uppercase;font-weight:600;">Films / Reels</div>
-            <div style="font-size:26px;font-weight:800;color:#e879f9;margin-top:4px;">${stats.filmPlays}</div>
+            <div style="font-size:26px;font-weight:800;color:#e879f9;margin-top:4px;">${esc(stats.filmPlays)}</div>
           </div>
         </div>
 
