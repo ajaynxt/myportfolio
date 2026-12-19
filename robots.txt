@@ -2,8 +2,6 @@
 # AI/search crawlers inherit the same existing public crawl rules.
 User-agent: *
 Allow: /
-Disallow: /showcase-admin.html
-Disallow: /showcase-admin.js
 
 Sitemap: https://ajaynxt.com/sitemap.xml
 

@@ -11,7 +11,7 @@ function walk(dir='.') {
     return e.isDirectory()?walk(p):e.name.endsWith('.html')?[p]:[];
   });
 }
-const files=walk().filter(p=>!['404.html','showcase-admin.html'].includes(p));
+const files=walk().filter(p=>!['404.html'].includes(p));
 const routes=files.map(p=>p==='index.html'?'/':'/'+p.replace(/\/index\.html$/,'/'));
 async function main(){
  const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
