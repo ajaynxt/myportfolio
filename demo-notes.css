@@ -1,0 +1,17 @@
+/* Keep the control out of embedded gallery previews and print. */
+.nx-info[hidden]{display:none!important}
+.nx-info:not([hidden]){
+ all:initial;position:fixed;display:block;top:64%;right:max(8px,env(safe-area-inset-right));z-index:2147482998;
+ color:#221d1b;font:400 15px/1.5 system-ui,sans-serif;text-align:left;letter-spacing:normal;text-transform:none;
+}
+.nx-info details,.nx-info summary,.nx-info div,.nx-info h2,.nx-info p,.nx-info a{all:revert;box-sizing:border-box;color:inherit;font:inherit;letter-spacing:normal;white-space:normal;text-transform:none;cursor:auto}
+.nx-info summary{display:grid;place-items:center;list-style:none;background:#fffdf7f2;color:#2b221d;border:1px solid #20191238;border-radius:50%;width:32px;height:32px;box-shadow:0 2px 8px #0002;cursor:pointer}
+.nx-info summary::-webkit-details-marker{display:none}
+.nx-info summary::before{content:'i';font:italic 700 19px Georgia,serif}
+.nx-info details[open] summary::before{content:'×';font:22px sans-serif}
+.nx-info div{position:absolute;right:40px;top:50%;transform:translateY(-55%);padding:18px 20px;width:min(324px,calc(100vw - 76px));max-height:70dvh;overflow:auto;background:#fffdf8;box-shadow:0 10px 48px #0003;border:1px solid #20191229;border-radius:16px;overscroll-behavior:contain}
+.nx-info h2{display:block;font:600 20px/1.22 system-ui,sans-serif;margin:0 0 10px}
+.nx-info p{margin:0 0 14px}
+.nx-info a{font-weight:600;color:#842a19;text-decoration:underline;cursor:pointer}
+.nx-info :focus-visible{outline:3px solid #dc5426;outline-offset:3px}
+@media print{.nx-info:not([hidden]){display:none}}

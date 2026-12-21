@@ -16,10 +16,21 @@
 @media(prefers-reduced-motion:reduce){html.js .rv{opacity:1}.rv,.card,.card>*{transition:none!important;animation:none!important}}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
-<meta name="description" content="Operate a gantry crane and explore seven shipping containers in a portfolio designed as a working freight depot."><link rel="canonical" href="https://ajaynxt.com/nadia-depot.html"><meta name="robots" content="index,follow,max-image-preview:large"></head>
+<meta name="description" content="Operate a gantry crane and explore seven shipping containers in a portfolio designed as a working freight depot."><link rel="canonical" href="https://ajaynxt.com/nadia-depot.html"><meta name="robots" content="index,follow,max-image-preview:large"><meta property="og:url" content="https://ajaynxt.com/nadia-depot.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Nadia’s Depot | Interactive 3D Portfolio | AJAYNXT">
+<meta property="og:description" content="Operate a gantry crane and explore seven shipping containers in a portfolio designed as a working freight depot.">
+<meta property="og:image" content="https://ajaynxt.com/assets/showcase-first-frames/nadia-depot.webp">
+<meta property="og:image:alt" content="Nadia’s Depot — Product design &amp; 3D portfolio website preview">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Nadia’s Depot | Interactive 3D Portfolio | AJAYNXT">
+<meta name="twitter:description" content="Operate a gantry crane and explore seven shipping containers in a portfolio designed as a working freight depot.">
+<meta name="twitter:image" content="https://ajaynxt.com/assets/showcase-first-frames/nadia-depot.webp">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="stylesheet" href="/demo-notes.css"></head>
 <body>
 <main class="stage">
-  <div class="word rv"><span id="word">PROJECTS</span></div>
+  <h1 class="word rv" style="margin:0;font:inherit" aria-label="Nadia’s Depot projects"><span id="word">PROJECTS</span></h1>
   <canvas id="gl"></canvas>
   <nav class="nav">
     <a class="logo rv" href="/showcase.html">nadia</a>
@@ -125,7 +136,7 @@ function craneYFromLen(len){return railY-31-len}
 function updateCrane(len=restCable){trolley.position.set(trolleyX,railY-6,6);const sy=craneYFromLen(len);spreader.position.set(trolleyX,sy,6);const top=railY-31,mid=(top+sy)/2;cable.position.set(trolleyX,mid,6);cable.scale.set(1,Math.max(1,top-sy),1)}
 function hangTarget(c){
  if(!portrait){const bodyH=Math.max(218*k,Math.min(170,vh*.42))/k,fitH=bodyH,fitW=2.5*bodyH,s=Math.min(fitW/c.L,fitH/c.H);return{pos:new THREE.Vector3(centre.x,railY-48*Math.min(1,bodyH/218)-bodyH/2,70),s}}
- const pileTopScreen=Math.min(...SPECS.map(s=>(-s.pos[1]-ty)*-k));const pileTop=toWorld(vw/2,Math.max(150,pileTopScreen+30)).y;const upper=railY-40,gap=Math.abs(upper-pileTop),fitW=vw*(vw<360?.93:.86)/k,fitH=Math.min(.62*fitW,gap*.8),s=Math.min(fitW/c.L,fitH/c.H);return{pos:new THREE.Vector3(centre.x,(upper+pileTop)/2+10,70),s}}
+ const pileTopScreen=Math.min(...SPECS.map(s=>(-s.pos[1]-ty)*-k));const pileTop=toWorld(vw/2,Math.max(150,pileTopScreen+30)).y;const upper=railY-40,gap=Math.abs(upper-pileTop),fitW=vw*(vw<360?.93:.86)/k,fitH=Math.min(.62*fitW,gap*.8),s=Math.min(fitW/c.L,fitH/c.H);return{pos:new THREE.Vector3(centre.x,(upper+pileTop)/2+10,70),s}
 }
 function easeInOutCubic(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}function easeOutQuad(t){return 1-(1-t)*(1-t)}function easeInQuad(t){return t*t}function easeOutCubic(t){return 1-Math.pow(1-t,3)}
 function tween(sec,fn,ease=t=>t){if(REDUCE){fn(1);return Promise.resolve()}return new Promise(res=>{const st=performance.now(),dur=sec*1000;function f(now){const p=Math.min(1,(now-st)/dur);fn(ease(p));if(p<1)requestAnimationFrame(f);else res()}requestAnimationFrame(f)})}
@@ -170,5 +181,5 @@ function frame(){renderer.render(scene,camera);requestAnimationFrame(frame)}requ
 if(new URLSearchParams(location.search).has("showcase_preview")){document.querySelector(".eyebrow").style.opacity=".75"}
 </script>
 <!-- AJAYNXT demo attribution --><style>#nx-demo-credit{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));z-index:2147483000;display:inline-flex;align-items:center;gap:8px;padding:7px 11px;background:#faf6ef;color:#422d20;border:1px solid #bc795380;border-radius:12px;box-shadow:0 3px 16px #0002;text-decoration:none;font:500 10px/1.25 system-ui,sans-serif;white-space:nowrap}#nx-demo-credit strong{display:block;font:750 12px/1.25 system-ui,sans-serif}#nx-demo-credit small{display:block;font:500 10px/1.25 system-ui,sans-serif;color:#79543f}@media(max-width:600px){#nx-demo-credit{right:8px;bottom:8px;padding:5px 8px}#nx-demo-credit small{display:none}}@media print{#nx-demo-credit{display:none!important}}</style><a id="nx-demo-credit" href="https://ajaynxt.com/" target="_top" rel="noopener noreferrer"><span><strong>← Back to AJAYNXT</strong><small>Main website</small></span></a><script>(function(){var p=new URLSearchParams(location.search);if(window.self!==window.top||p.has("showcase_preview")||p.get("rec")==="1")document.getElementById("nx-demo-credit").hidden=true})();</script>
-</body>
+<aside id="nx-info-nadia-depot" class="nx-info" aria-label="About this design" hidden><details><summary aria-label="Design notes for Nadia’s Depot" title="Design notes"></summary><div><h2>Operating the depot</h2><p>Choose one of the seven containers and follow the crane. Each container opens a different part of the portfolio. The navigation also gives direct access to work and contact details.</p><a href="/showcase.html">Explore more designs ↗</a></div></details></aside><script src="/demo-notes.js" defer></script></body>
 </html>
