@@ -1222,7 +1222,7 @@ body.compact-flow #work .client-static-grid .work-info h3{font-size:18px!importa
 body.compact-flow #work .client-static-grid .work-info p{font-size:12px!important;line-height:1.4!important;margin:5px 0!important}
 body.compact-flow #work .client-static-grid .project-links{gap:4px 8px!important;padding-top:2px!important}
 body.compact-flow #work .client-static-grid .project-links a{min-height:34px!important;font-size:11px!important}
-@media(max-width:760px){body.compact-flow #main #home{padding-block:10px!important}body.compact-flow #home .editorial-grid{grid-template-columns:minmax(0,1fr)!important;gap:18px!important;padding:16px 0!important}body.compact-flow #home .project-preview{width:100%!important;max-width:440px!important}body.compact-flow #home h1{font-size:clamp(38px,9vw,57px)!important}body.compact-flow #work .section-head h2{font-size:27px!important}body.compact-flow #work .client-static-grid{display:grid!important;grid-template-columns:repeat(3,minmax(240px,80%))!important;overflow-x:auto!important;scroll-snap-type:x mandatory;scrollbar-width:thin}body.compact-flow #work .client-static-grid .work-card{scroll-snap-align:start}body.compact-flow #work-expertise .nx-cap-track,body.compact-flow #work-expertise .nx-cap-track a:nth-child(n){height:36px!important;max-height:36px!important}}
+@media(max-width:760px){body.compact-flow #main #home{padding-block:10px!important}body.compact-flow #home .editorial-grid{grid-template-columns:minmax(0,1fr)!important;gap:18px!important;padding:16px 0!important}body.compact-flow #home .project-preview{width:100%!important;max-width:440px!important}body.compact-flow #home h1{font-size:clamp(38px,9vw,57px)!important}body.compact-flow #work .section-head h2{font-size:27px!important}body.compact-flow #work .client-static-grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;overflow:visible!important;gap:18px!important}body.compact-flow #work .client-static-grid .work-card{width:100%;min-width:0;max-width:100%}body.compact-flow #work-expertise .nx-cap-track,body.compact-flow #work-expertise .nx-cap-track a:nth-child(n){height:36px!important;max-height:36px!important}}
 </style>
 <style id="nx-hide-duplicate-home-nav">body.compact-flow .nx-top-contact .nx-global-nav{display:none!important}body.compact-flow .nx-top-contact .nx-contact-actions{margin-left:auto}</style>
 <style id="nx-uiux-studio-effects">
@@ -1699,6 +1699,16 @@ body.compact-flow #main #contact .contact-form textarea{min-height:44px;height:4
 #gp-show .gp-end,#gp-show .gp-head{display:flex;position:static;justify-content:space-between;align-items:center;background:none;padding:0;height:auto;gap:8px;flex-wrap:wrap}
 #gp-show article{padding:28px 0;min-height:250px}
 @media(max-width:800px){#growth-plan .gp-grid{grid-template-columns:minmax(0,1fr)}#growth-plan .gp-action{width:100%}}
+</style>
+<style id="nx-client-mobile">
+@media(max-width:760px){
+ #main #work .work-grid.client-static-grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-auto-flow:row!important;max-width:100%;overflow:visible!important}
+ body.compact-flow #main #work .client-static-grid .work-card .work-image.site-shot img{max-height:none!important;width:100%!important;height:auto!important;aspect-ratio:16/10!important;object-fit:contain!important}
+ body.compact-flow #main #work .client-static-grid .work-card .work-info{padding:14px!important;overflow-wrap:anywhere}
+ body.compact-flow #main #work .client-static-grid .work-info p{font-size:14px!important;line-height:1.5!important}
+ body.compact-flow #main #work .client-static-grid .work-card .project-links{display:flex!important;flex-wrap:wrap!important;gap:4px 14px!important}
+ body.compact-flow #main #work .client-static-grid .work-card .project-links a{display:inline-flex;align-items:center;min-height:44px!important;font-size:13px!important;white-space:normal}
+}
 </style>
 </head>
 <body id="top" class="compact-flow">
