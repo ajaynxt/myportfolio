@@ -77,7 +77,7 @@ const og=["og:title","og:description","og:image"];
 const ogMissing=og.filter(key=>!doc.querySelector('meta[property="'+key+'"]'));
 checks.push(check("Open Graph metadata",6,ogMissing.length===0?"pass":ogMissing.length===3?"warn":"warn",ogMissing.length===0?"Open Graph title, description and image are present.":"Missing: "+ogMissing.join(", ")+". Add these if the page will be shared on social platforms."));
 const robots=[doc.querySelector('meta[name="robots" i]')?.content||"",doc.querySelector('meta[name="googlebot" i]')?.content||""].join(" ").toLowerCase();
-checks.push(check("Indexability directive",8,/noindex/.test(robots)?"fail":"pass",/noindex/.test(robots)?"A noindex directive was found. Confirm that this page is intentionally excluded from search.":robots?"Robots directives found without noindex. Check the intended crawl settings.":"No meta robots noindex directive found in the supplied HTML. This does not confirm server or robots.txt access."));
+checks.push(check("Indexability directive",8,/\bnoindex\b/.test(robots)?"fail":"pass",/\bnoindex\b/.test(robots)?"A noindex directive was found. Confirm that this page is intentionally excluded from search.":robots?"Robots directives found without noindex. Check the intended crawl settings.":"No meta robots noindex directive found in the supplied HTML. This does not confirm server or robots.txt access."));
 return checks
 }
 function render(results){
