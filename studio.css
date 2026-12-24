@@ -638,3 +638,5 @@ h1,h2,h3,.saying p{letter-spacing:-.025em;-webkit-font-smoothing:auto}
   #resources .guides li:nth-child(n+5){display:none}
 }
 @media(max-width:359px){.trades ul{gap:0 10px}.trades li a{gap:7px;font-size:1rem}.trades .ic{width:17px;height:17px}}
+.saying{text-align:center}.saying p{max-width:none;margin-inline:auto;font-size:clamp(1.875rem,1rem + 3.4vw,4rem);text-wrap:balance}
+.media .name{overflow-wrap:anywhere}
