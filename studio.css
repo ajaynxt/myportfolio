@@ -599,8 +599,8 @@ h1,h2,h3,.saying p{letter-spacing:-.025em;-webkit-font-smoothing:auto}
   .motion .rail>*{transition:transform .6s var(--ease),opacity .4s}
   .motion .rail:not(.in)>*{transform:translateX(110px);opacity:0}
   .motion .rail>:nth-child(2){transition-delay:.09s}.motion .rail>:nth-child(3){transition-delay:.18s}.motion .rail>:nth-child(4){transition-delay:.27s}.motion .rail>:nth-child(n+5){transition-delay:.36s}
-  .motion .founder>img{transition:clip-path .7s var(--ease);clip-path:inset(0)}
-  .motion .founder:not(.in)>img{clip-path:inset(0 0 100%)}
+  .motion .founder .me img{transition:clip-path .7s var(--ease);clip-path:inset(0)}
+  .motion .founder:not(.in) .me img{clip-path:inset(0 0 100%)}
   .motion .steps li>*{transition:transform .5s var(--ease),opacity .4s}
   .motion .steps li:nth-child(2)>*{transition-delay:.18s}.motion .steps li:nth-child(3)>*{transition-delay:.36s}.motion .steps li:nth-child(4)>*{transition-delay:.54s}
   .motion .steps:not(.seen) li>*{transform:translateY(18px);opacity:0}
@@ -614,6 +614,11 @@ h1,h2,h3,.saying p{letter-spacing:-.025em;-webkit-font-smoothing:auto}
 @media(prefers-reduced-motion:no-preference){.ribbon p{animation:band 38s linear infinite}.ribbon.held p{animation-play-state:paused}}
 @media(prefers-reduced-motion:no-preference) and (max-width:899px){.ribbon p{animation-duration:24s}}
 
-/* About: a large portrait that runs to the edge of the window */
-.founder>img{width:calc(100% + 2*var(--edge));max-width:none;height:auto;margin-inline:calc(-1*var(--edge));aspect-ratio:4/5;object-fit:cover;object-position:50% 20%}
-@media(min-width:900px){.founder{grid-template-columns:minmax(0,.92fr) minmax(0,1fr);align-items:stretch}.founder>img{width:calc(100% + var(--edge));height:100%;min-height:680px;margin-right:0;aspect-ratio:auto}.founder>div{align-self:center;padding-block:clamp(24px,3vw,56px)}}
+/* About: a large portrait that runs to the edge of the window, with a few words below it */
+.me{display:flex;flex-direction:column;margin:0 calc(-1*var(--edge))}
+.founder .me img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 0}
+.me figcaption{display:grid;gap:4px 24px;padding:20px var(--edge) 0}
+.me strong{color:var(--burgundy);font:400 clamp(2.5rem,2rem + 1.6vw,3.5rem)/1 var(--script);-webkit-text-stroke:.017em currentColor}
+.me span{max-width:44ch;color:var(--cocoa);font-size:clamp(1.0625rem,1rem + .3vw,1.1875rem);line-height:1.5}
+@media(min-width:900px){.founder{grid-template-columns:minmax(0,.92fr) minmax(0,1fr);align-items:stretch}.me{margin-right:0}.founder .me img{flex:1 1 640px;min-height:0;aspect-ratio:auto}.me figcaption{padding-right:0}.founder>div{align-self:center;padding-block:clamp(24px,3vw,56px)}}
+@media(min-width:1200px){.me figcaption{grid-template-columns:auto minmax(0,1fr);align-items:center}}
