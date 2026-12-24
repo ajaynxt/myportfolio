@@ -109,6 +109,14 @@ if("IntersectionObserver"in window){
   }
 }
 
+/* The word band: one small button to hold it still. */
+for(const r of document.querySelectorAll("[data-ribbon]")){
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches)break;
+  const b=document.createElement("button");b.type="button";
+  const draw=()=>{const on=!r.classList.contains("held");b.setAttribute("aria-label",on?"Pause the moving words":"Play the moving words");b.innerHTML=`<svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#${on?"pause":"play"}"/></svg>`;};
+  b.addEventListener("click",()=>{r.classList.toggle("held");draw();});draw();r.append(b);
+}
+
 /* Catalogue: search, category, order, likes and a step at a time. Every card is in the page without this. */
 for(const box of document.querySelectorAll("[data-catalogue]")){
   const grid=$(".cat",box),all=[...grid.children],find=$("input[type=search]",box),sort=$("select",box),chips=[...box.querySelectorAll("[data-chip]")],more=$("[data-more]",box),count=$("[data-count]",box),none=$("[data-none]",box),step=+box.dataset.step,noun=box.dataset.noun,KEY="ajaynxt-showcase-saved-v1";

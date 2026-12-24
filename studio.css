@@ -124,8 +124,11 @@ h3{font-size:clamp(1.5625rem,1.4rem + .7vw,2rem);line-height:1.2;letter-spacing:
 }
 
 /* Moving line of services. It follows the scroll and never runs by itself. */
-.ribbon{overflow:hidden;background:var(--burgundy);color:var(--paper)}
-.ribbon p{display:flex;gap:clamp(28px,4vw,72px);width:max-content;padding:clamp(16px,2vw,30px) 0;font:400 clamp(1.75rem,1.1rem + 2.8vw,4rem)/1.1 var(--display);letter-spacing:-.01em;white-space:nowrap}
+.ribbon{position:relative;overflow:hidden;background:var(--burgundy);color:var(--paper)}
+.tape{display:flex;width:max-content}
+.ribbon button{position:absolute;right:0;top:0;bottom:0;display:grid;place-items:center;width:52px;border:0;background:var(--burgundy);cursor:pointer}
+.ribbon button .ic{width:20px;height:20px;color:#F0CE98}
+.ribbon p{display:flex;flex:none;gap:clamp(28px,4vw,72px);width:max-content;padding:clamp(16px,2vw,30px) clamp(28px,4vw,72px) clamp(16px,2vw,30px) 0;font:400 clamp(1.75rem,1.1rem + 2.8vw,4rem)/1.1 var(--display);letter-spacing:-.01em;white-space:nowrap}
 .ribbon span:nth-child(even){color:#F0CE98}
 
 /* Client reviews */
@@ -571,7 +574,6 @@ h1,h2,h3,.saying p{letter-spacing:-.025em;-webkit-font-smoothing:auto}
   @keyframes zoom{from{transform:scale(1.12)}}
   @keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(-4px)}}
   @supports(animation-timeline:view()){
-    .ribbon p{animation:slide linear both;animation-timeline:view()}
     @keyframes slide{from{transform:translateX(4vw)}to{transform:translateX(-38%)}}
   }
 
@@ -606,3 +608,12 @@ h1,h2,h3,.saying p{letter-spacing:-.025em;-webkit-font-smoothing:auto}
 
 @media(prefers-reduced-motion:reduce){.runrow{overflow-x:auto}.runrow li[aria-hidden]{display:none}}
 @media print{.top,.sticky,form{display:none}}
+
+/* The word band never stops, unless the visitor pauses it or asks for less motion */
+@keyframes band{to{transform:translateX(-100%)}}
+@media(prefers-reduced-motion:no-preference){.ribbon p{animation:band 38s linear infinite}.ribbon.held p{animation-play-state:paused}}
+@media(prefers-reduced-motion:no-preference) and (max-width:899px){.ribbon p{animation-duration:24s}}
+
+/* About: a large portrait that runs to the edge of the window */
+.founder>img{width:calc(100% + 2*var(--edge));max-width:none;height:auto;margin-inline:calc(-1*var(--edge));aspect-ratio:4/5;object-fit:cover;object-position:50% 20%}
+@media(min-width:900px){.founder{grid-template-columns:minmax(0,.92fr) minmax(0,1fr);align-items:stretch}.founder>img{width:calc(100% + var(--edge));height:100%;min-height:680px;margin-right:0;aspect-ratio:auto}.founder>div{align-self:center;padding-block:clamp(24px,3vw,56px)}}
