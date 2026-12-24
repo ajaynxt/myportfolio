@@ -546,7 +546,7 @@ if (aiWidget && aiToggle && aiModal && aiMessages) {
 
     contact: `Connect directly with Ajay Saini:<br>
       • 📱 <strong>WhatsApp:</strong> <a href="https://wa.me/919929562585" target="_blank" rel="noopener noreferrer">+91 99295 62585</a><br>
-      • 📧 <strong>Email:</strong> <a href="mailto:ajayx3neha@gmail.com">ajayx3neha@gmail.com</a><br>
+      • 📧 <strong>Email:</strong> <a href="mailto:hello@ajaynxt.com">hello@ajaynxt.com</a><br>
       • 📸 <strong>Instagram:</strong> <a href="https://www.instagram.com/ajay_nxt_/" target="_blank" rel="noopener noreferrer">@ajay_nxt_</a><br>
       • 💼 <strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/ajaynxt/" target="_blank" rel="noopener noreferrer">linkedin.com/in/ajaynxt</a><br>
       • 📅 <strong>Book a Call:</strong> <a href="/#contact">Open the project enquiry form</a>`,
@@ -554,7 +554,7 @@ if (aiWidget && aiToggle && aiModal && aiMessages) {
     demos: `Ajay has built a live archive of <strong>28 specialized websites & live demos</strong>:<br><br>
       💼 <strong>Live Client Websites:</strong><br>
       • <a href="https://diamondrestaurants.com/" target="_blank" rel="noopener noreferrer">Diamond Restaurants (Live Client) ↗</a><br>
-      • <a href="https://weddingshedding.in/" target="_blank" rel="noopener noreferrer">Wedding Shedding (Live Client) ↗</a><br>• <a href="https://safarsathi.in/" target="_blank" rel="noopener noreferrer">Safar Sathi (Live Client) ↗</a><br>• <a href="https://anubhathakur.in/" target="_blank" rel="noopener noreferrer">Anubha Thakur Makeover (Live Client) ↗</a><br><br>
+      • <a href="https://weddingshedding.in/" target="_blank" rel="noopener noreferrer">Wedding Shedding (Live Client) ↗</a><br>• <a href="https://safarsathi.in/" target="_blank" rel="noopener noreferrer">Safar Sathi (Live Partner) ↗</a><br>• <a href="https://anubhathakur.in/" target="_blank" rel="noopener noreferrer">Anubha Thakur Makeover (Live Client) ↗</a><br><br>
       💍 <strong>Weddings & Film Services:</strong><br>
       • <a href="https://weddingshedding.in/" target="_blank" rel="noopener noreferrer">Wedding Shedding (Live Client) ↗</a> · <a href="https://wedding.ajaynxt.com/" target="_blank" rel="noopener noreferrer">Wedding Planner & Films ↗</a><br><br>
       🏢 <strong>Real Estate & Construction:</strong><br>

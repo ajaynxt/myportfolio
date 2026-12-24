@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
- <url><loc>https://ajaynxt.com/</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+ <url><loc>https://ajaynxt.com/</loc><lastmod>2026-12-24</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+ <url><loc>https://ajaynxt.com/pricing/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+ <url><loc>https://ajaynxt.com/reels/</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
  <url><loc>https://ajaynxt.com/projects.html</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
  <url><loc>https://ajaynxt.com/3d.html</loc><lastmod>2026-11-27</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
  <url><loc>https://ajaynxt.com/services/website-design/</loc><lastmod>2026-12-05</lastmod><priority>0.8</priority></url>
@@ -16,7 +18,7 @@
  <url><loc>https://ajaynxt.com/locations/delhi-ncr/</loc><lastmod>2026-11-27</lastmod><priority>0.7</priority></url>
  <url><loc>https://ajaynxt.com/locations/india/</loc><lastmod>2026-11-27</lastmod><priority>0.7</priority></url>
  <url><loc>https://ajaynxt.com/locations/worldwide/</loc><lastmod>2026-12-03</lastmod><priority>0.7</priority></url>
- <url><loc>https://ajaynxt.com/blog/</loc><lastmod>2026-11-28</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+ <url><loc>https://ajaynxt.com/blog/</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
  <url><loc>https://ajaynxt.com/blog/free-seo-tools/</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
  <url><loc>https://ajaynxt.com/blog/local-seo-checklist-india/</loc><lastmod>2026-11-27</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
  <url><loc>https://ajaynxt.com/blog/website-cost-india/</loc><lastmod>2026-11-28</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -107,4 +109,12 @@
  <url><loc>https://ajaynxt.com/vinyl.html</loc><lastmod>2026-12-21</lastmod></url>
  <url><loc>https://ajaynxt.com/wild.html</loc><lastmod>2026-12-21</lastmod></url>
  <url><loc>https://ajaynxt.com/zestwell.html</loc><lastmod>2026-12-21</lastmod></url>
+ <url><loc>https://ajaynxt.com/blog/website-redesign-checklist/</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+ <url><loc>https://ajaynxt.com/blog/ai-website-design/</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+ <url><loc>https://ajaynxt.com/blog/website-enquiries-checklist/</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+ <url><loc>https://ajaynxt.com/blog/google-ads-vs-meta-ads/</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+ <url><loc>https://ajaynxt.com/blog/ugc-video-brief/</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+ <url><loc>https://ajaynxt.com/blog/wedding-film-editing-guide/</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+ <url><loc>https://ajaynxt.com/blog/html-email-gmail-guide/</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+ <url><loc>https://ajaynxt.com/blog/instagram-reels-for-business/</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 </urlset>

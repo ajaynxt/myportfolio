@@ -26,14 +26,16 @@ const referrer=()=>{try{const u=new URL(document.referrer);return u.origin===loc
 const socialHosts={instagram:["instagram.com"],facebook:["facebook.com","fb.com","fb.watch"],linkedin:["linkedin.com"],pinterest:["pinterest.com","pin.it"],youtube:["youtube.com","youtu.be"],threads:["threads.net","threads.com"],x:["x.com","twitter.com"],tiktok:["tiktok.com"],behance:["behance.net"],dribbble:["dribbble.com"]};
 const socialEvents=Object.keys(socialHosts).map(k=>k+"_click");
 function socialPlatform(host){const h=host.toLowerCase();return Object.keys(socialHosts).find(k=>socialHosts[k].some(d=>h===d||h.endsWith("."+d)))||"";}
-const types=new Set([...socialEvents,"whatsapp_click","phone_click","email_click","enquiry_handoff","showcase_prompt_request","navigation_click","portfolio_item_click","related_service_click","enquiry_cta_click","ui_click","section_view","scroll_depth"]);
+const types=new Set([...socialEvents,"whatsapp_click","phone_click","email_click","enquiry_handoff","showcase_prompt_request","navigation_click","portfolio_item_click","related_service_click","contact_click","client_website_click","service_click","case_study_view","view_pricing","ui_click","section_view","scroll_depth"]);
 const contactMethods=new Set(["whatsapp","email","phone"]);
 const services=new Map([
  ["Website design & development","website_design"],["E-commerce website","ecommerce"],
  ["SEO / keyword research","seo"],["Digital marketing","digital_marketing"],
  ["Google Ads","google_ads"],["Google Ads / PPC","google_ads"],["Meta Ads","meta_ads"],["Meta Ads / Facebook & Instagram","meta_ads"],["Pinterest marketing / Ads","pinterest_marketing"],["Social media marketing","social_media"],["Social media & video editing","social_video"],["HTML email design & Gmail branding","email_design"],["UGC videos & Instagram reels","ugc"],["AI-assisted workflows","ai_workflows"],["White-label agency partnership","white_label"],
- ["AI workflows","ai_workflows"],["UGC video","ugc"],["Video editing","video_editing"],["Animation","animation"]
+ ["AI workflows","ai_workflows"],["UGC video","ugc"],["Video editing","video_editing"],["Animation","animation"],
+ ["Website or ecommerce","website_ecommerce"],["SEO and Google visibility","seo"],["Ads and growth","ads"],["Video and social content","video_social"],["Monthly marketing plan","monthly_marketing"],["Email marketing, Pinterest or AI","addons"],["White label for my agency","white_label"],["Not sure yet","unsure"]
 ]);
+const clientSites=new Set(["diamondrestaurants.com","weddingshedding.in","safarsathi.in","anubhathakur.in"]);
 const visibleSections=new Set(),depths=new Set();
 let observer=null,scheduled=false;
 const enabled=()=>started&&choice==="allow";
@@ -108,8 +110,10 @@ document.addEventListener("click",event=>{
  else if(u.protocol==="tel:"&&u.pathname.replace(/[^0-9]/g,"").endsWith("9929562585"))emit("phone_click",{...p,contact_method:"phone"});
  else if(u.protocol==="mailto:"&&["hello@ajaynxt.com","support@ajaynxt.com","ajayx3neha@gmail.com"].includes(u.pathname.toLowerCase()))emit("email_click",{...p,contact_method:"email"});
  else if(socialPlatform(u.hostname)&&["http:","https:"].includes(u.protocol))emit(socialPlatform(u.hostname)+"_click",p);
+ else if(clientSites.has(u.hostname.replace(/^www\./,"")))emit("client_website_click",p);
  else if(el.closest(".nx-j-card"))emit("related_service_click",p);
- else if(u.origin===location.origin&&u.pathname==="/"&&u.hash==="#contact")emit("enquiry_cta_click",p);
+ else if(el.closest("[data-service-card]")&&u.origin===location.origin&&u.pathname.startsWith("/services/"))emit("service_click",p);
+ else if(u.origin===location.origin&&u.pathname==="/"&&u.hash==="#contact")emit("contact_click",p);
  else if(el.closest("nav,header,.nx-mac-dock,.nx-j-actions,.nx-return-home,.nx-pp-links"))emit("navigation_click",p);
  else if(el.closest(".project-card,.design-card,.work-card,.nx-pp-card,.nx-market-card,.nx-ws-card,.nx-crazy-demo,.nx-hero-photo-selection,.compact-media-card,.nx-social-photo-card,[data-project-item]"))emit("portfolio_item_click",p);
  else emit("ui_click",p);
@@ -129,7 +133,7 @@ function observeSections(){
  if(!enabled()||!("IntersectionObserver" in window))return;
  if(!observer)observer=new IntersectionObserver(entries=>{
    if(!enabled())return;
-   for(const e of entries){const s=token(e.target.id);if(e.isIntersecting&&s&&!visibleSections.has(s)){visibleSections.add(s);emit("section_view",{ui_section:s});}}
+   for(const e of entries){const s=token(e.target.id);if(e.isIntersecting&&s&&!visibleSections.has(s)){visibleSections.add(s);emit("section_view",{ui_section:s});if(s==="pricing")emit("view_pricing",{ui_section:s});}}
  },{rootMargin:"0px 0px -25% 0px",threshold:0});
  document.querySelectorAll("main section[id],body > section[id],section[id]").forEach(el=>{if(token(el.id))observer.observe(el);});
 }
@@ -139,6 +143,7 @@ function start(){
  window.gtag("consent","update",consent("granted"));
  window.gtag("js",new Date());
  window.gtag("config",id,{send_page_view:true,allow_google_signals:false,allow_ad_personalization_signals:false,page_location:location.origin+safePath(location.pathname),page_referrer:referrer(),...campaign()});
+ const study=location.pathname.match(/^\/case-studies\/([a-z-]+)\/(?:index\.html)?$/);if(study)emit("case_study_view",{ui_element:study[1]});
  const tag=document.createElement("script");tag.async=true;tag.src="https://www.googletagmanager.com/gtag/js?id="+id;document.head.appendChild(tag);
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",observeSections,{once:true});else observeSections();
 }

@@ -60,7 +60,7 @@ function init(){
    const raw=anchor.getAttribute("href")||"";
    let url;try{url=new URL(raw,location.href);}catch{return;}
    if((url.hostname==="wa.me"&&url.pathname.replace(/\/$/,"")==="/919929562585")||(url.hostname==="api.whatsapp.com"&&url.searchParams.get("phone")==="919929562585"))window.ajaynxtPinterestLead("WhatsApp contact click");
-   else if(url.protocol==="mailto:"&&url.pathname.toLowerCase()==="ajayx3neha@gmail.com")window.ajaynxtPinterestLead("Email contact click");
+   else if(url.protocol==="mailto:"&&["hello@ajaynxt.com","support@ajaynxt.com","ajayx3neha@gmail.com"].includes(url.pathname.toLowerCase()))window.ajaynxtPinterestLead("Email contact click");
    else if(url.protocol==="tel:"&&url.pathname.replace(/[^0-9]/g,"").endsWith("9929562585"))window.ajaynxtPinterestLead("Phone contact click");
  },{capture:true,passive:true});
  const panel=document.createElement("section");panel.className="nx-pinterest-consent";panel.setAttribute("aria-label","Analytics and advertising preferences");panel.hidden=true;
@@ -76,8 +76,8 @@ function init(){
  const manage=document.createElement("button");manage.type="button";manage.className="nx-consent-manage";manage.textContent="Privacy preferences";manage.setAttribute("aria-expanded","false");
  const show=(detailed=false)=>{analytics.checked=analyticsChoice==="allow";ads.checked=choice==="allow";clarity.checked=clarityChoice==="allow";choices.hidden=!detailed;allow.hidden=!detailed;accept.hidden=detailed;custom.hidden=detailed;panel.hidden=false;manage.setAttribute("aria-expanded","true");};
  const hide=()=>{panel.hidden=true;manage.setAttribute("aria-expanded","false");};
- allow.addEventListener("click",()=>{const reload=(started&&!ads.checked)||(analyticsChoice==="allow"&&!analytics.checked)||(clarityStarted&&!clarity.checked);remember(ads.checked?"allow":"deny");saveAnalytics(analytics.checked?"allow":"deny");saveClarity(clarity.checked?"allow":"deny");if(reload){location.reload();return;}start();hide();manage.focus();});
- deny.addEventListener("click",()=>{const reload=started||analyticsChoice==="allow"||clarityStarted;remember("deny");saveAnalytics("deny");saveClarity("deny");if(reload){location.reload();return;}hide();manage.focus();});
+ allow.addEventListener("click",()=>{const reload=(started&&!ads.checked)||(analyticsChoice==="allow"&&!analytics.checked)||(clarityStarted&&!clarity.checked);remember(ads.checked?"allow":"deny");saveAnalytics(analytics.checked?"allow":"deny");saveClarity(clarity.checked?"allow":"deny");if(reload){location.reload();return;}start();hide();manage.focus({preventScroll:true});});
+ deny.addEventListener("click",()=>{const reload=started||analyticsChoice==="allow"||clarityStarted;remember("deny");saveAnalytics("deny");saveClarity("deny");if(reload){location.reload();return;}hide();manage.focus({preventScroll:true});});
  accept.addEventListener("click",()=>{remember("allow");saveAnalytics("allow");saveClarity("allow");start();hide();});custom.addEventListener("click",()=>{show(true);analytics.focus();});manage.addEventListener("click",()=>panel.hidden?show(true):hide());
  actions.append(deny,accept,allow);panel.append(title,info,actions,choices,custom,link);
  const footer=document.querySelector("footer");if(footer)footer.append(manage);else document.body.append(manage);
@@ -86,11 +86,12 @@ function init(){
 }
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
 })();
+/* Pages marked data-own-nav (home, pricing, reels) ship their own header and skip the three helpers below. */
 /* Shared navigation control loads independently of optional tracking choices. */
-(()=>{if(document.querySelector('script[src^="/back-to-top.js"]'))return;const script=document.createElement("script");script.src="/back-to-top.js?v=2";script.defer=true;document.head.append(script);})();
+(()=>{if(document.documentElement.hasAttribute("data-own-nav")||document.querySelector('script[src^="/back-to-top.js"]'))return;const script=document.createElement("script");script.src="/back-to-top.js?v=2";script.defer=true;document.head.append(script);})();
 
 /* Editorial animations are independent of analytics and advertising consent. */
-(()=>{if(document.querySelector('script[src="/editorial-motion.js"]'))return;const script=document.createElement("script");script.src="/editorial-motion.js";script.defer=true;document.head.append(script);})();
+(()=>{if(document.documentElement.hasAttribute("data-own-nav")||document.querySelector('script[src="/editorial-motion.js"]'))return;const script=document.createElement("script");script.src="/editorial-motion.js";script.defer=true;document.head.append(script);})();
 
 /* Global navigation is functional UI and is not gated on cookie consent. */
-(()=>{if(document.querySelector('script[src="/site-navigation.js"]'))return;const script=document.createElement("script");script.src="/site-navigation.js";script.defer=true;document.head.append(script);})();
+(()=>{if(document.documentElement.hasAttribute("data-own-nav")||document.querySelector('script[src="/site-navigation.js"]'))return;const script=document.createElement("script");script.src="/site-navigation.js";script.defer=true;document.head.append(script);})();

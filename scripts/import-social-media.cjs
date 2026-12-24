@@ -5,7 +5,7 @@ const sharp = require("sharp");
 const {load} = require("cheerio");
 const dir = "assets/social-media";
 async function getItems(){
-  const html=await fs.readFile("index.html","utf8");
+  const html=await fs.readFile("reels/index.html","utf8");
   const seen=new Set(),items=[];
   for(const m of html.matchAll(/data-reel-id="([A-Za-z0-9_-]{11})"[^>]*data-instagram-kind="(reel|p)"/g)){
     const id=m[1],kind=m[2],key=kind+":"+id;
