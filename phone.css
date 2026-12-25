@@ -1,0 +1,80 @@
+/* Homepage phone scene. phone.js adds .play, which pins the scene and turns the phone while the page scrolls.
+   Without the script, or with reduced motion, the phone stands still and all the words are readable. */
+.pscene{--glow:#8f1d33;position:relative;background:#14060a;color:var(--on-cocoa)}
+.pscene .pin{position:relative;display:grid;overflow:hidden;overflow:clip;padding:var(--space) var(--edge);gap:36px;isolation:isolate}
+.pscene .pin::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(46% 58% at 50% 56%,var(--glow),transparent 72%);opacity:.62;transition:opacity .4s}
+.pscene h2{color:var(--paper);font-size:clamp(2.1rem,1.2rem + 3.1vw,4.1rem);line-height:1.03}
+.pscene .lines p{margin-top:14px;max-width:36ch;font-size:1.0625rem}
+.pscene .lines h3{color:var(--paper);font-size:clamp(1.8rem,1.2rem + 2vw,3.1rem);line-height:1.06}
+.pscene .lines li+li{margin-top:26px}
+.pscene .lines .link{color:var(--champagne);margin-right:18px}
+.pscene .btn{margin-top:22px}
+
+/* The phone: one front, one back, and a stack of thin rims between them for the rounded metal edge */
+.rig{--u:clamp(7px,1.9vw,11px);position:relative;display:grid;place-items:center;font-size:var(--u);perspective:115em;min-height:62em}
+.phone,.phone>*,.fan img{grid-area:1/1}
+.phone{position:relative;width:29em;height:57.4em;transform-style:preserve-3d;transform:rotateX(4deg) rotateY(-24deg)}
+.phone>*{position:absolute;inset:0;border-radius:4.6em}
+.rim{border:.42em solid #a98a72;transform:translateZ(var(--z));backface-visibility:visible}
+.rim.lit{border-color:#e3c9ae}.rim.dim{border-color:#6e5444}
+.phone .side{inset:4.6em auto 4.6em 0;width:2.6em;border-radius:0;background:linear-gradient(90deg,#6e5444,#d9bda2 22%,#a98a72 50%,#d9bda2 78%,#6e5444)}
+.phone .side.l{transform:translateX(-1.3em) rotateY(-90deg)}
+.phone .side.r{left:auto;right:0;transform:translateX(1.3em) rotateY(90deg)}
+.phone .key{inset:16em auto auto 0;width:1em;height:6em;border-radius:.5em;background:linear-gradient(90deg,#7a5d4b,#ecd6bf,#7a5d4b);transform:translateX(-.66em) rotateY(-90deg)}
+.phone .key.b{top:23.5em}.phone .key.c{inset:18em 0 auto auto;height:9em;transform:translateX(.66em) rotateY(90deg)}
+.front,.back{overflow:hidden;backface-visibility:hidden}
+.front{transform:translateZ(1.32em);background:#060304;border:.42em solid #b99a80}
+.back{transform:rotateY(180deg) translateZ(1.32em);display:grid;place-items:center;border:.42em solid #b99a80;background:linear-gradient(125deg,#4b1521,#2b0b12 42%,#5a1a28 58%,#210709)}
+.back span{width:12em;height:12em;background:linear-gradient(120deg,#f0d6ae,#c08f58);-webkit-mask:url(/assets/brand/logo-mark.svg) center/contain no-repeat;mask:url(/assets/brand/logo-mark.svg) center/contain no-repeat}
+.back::before{content:"";position:absolute;left:2.4em;top:2.4em;width:6em;height:13em;border-radius:3em;background:radial-gradient(circle at 50% 24%,#0a0506 0 1.25em,#7a5d4b 1.3em 1.6em,transparent 1.65em),radial-gradient(circle at 50% 76%,#0a0506 0 1.25em,#7a5d4b 1.3em 1.6em,transparent 1.65em),#35101a;box-shadow:inset 0 0 0 .12em #7a3b48}
+.glass{position:absolute;inset:.75em;overflow:hidden;border-radius:3.5em;background:#000}
+.site{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--bar)}
+.site .stat{flex:none;height:4.4em;display:flex;align-items:center;justify-content:space-between;padding:.5em 2.2em 0;color:var(--ink,#fff);font:600 1.15em/1 var(--body)}
+.site .stat{font-size:1em}.site .stat b{font-size:1.2em;font-weight:600}
+.site .stat i{width:2em;height:1em;border:.12em solid;border-radius:.3em;background:linear-gradient(90deg,currentColor 72%,transparent 0) content-box;padding:.13em}
+.site img{flex:1;min-height:0;width:100%;object-fit:cover;object-position:top}
+.site .url{flex:none;height:6em;display:grid;place-items:center;background:#f3efeb;color:#2b1a1e;font-family:var(--body)}
+.site .url span{font-size:1.18em;font-weight:500;padding:.55em 1.5em;border-radius:2em;background:#fff}
+.front .eye{position:absolute;left:50%;top:1.55em;width:1.5em;height:1.5em;margin-left:-.75em;border-radius:50%;background:#050203;box-shadow:inset 0 0 0 .3em #17131c}
+.front .shine{position:absolute;inset:-20% -60%;background:linear-gradient(105deg,transparent 42%,rgb(255 255 255/.17) 48%,rgb(255 255 255/.06) 54%,transparent 60%);transform:translateX(var(--s,-18%));pointer-events:none}
+.rig .floor{grid-area:1/1;align-self:end;width:30em;height:4em;border-radius:50%;background:radial-gradient(closest-side,rgb(0 0 0/.75),transparent);transform:translateY(3em)}
+/* Six kinds of work, shown with real pieces: the cards come out of the screen one after another */
+.fan{position:absolute;inset:0;display:none;place-items:center;transform-style:preserve-3d;pointer-events:none}
+.job{grid-area:1/1;width:15.5em;overflow:hidden;border-radius:1.5em;background:#fffaf5;color:#2b0b12;box-shadow:0 1.6em 3em -.6em rgb(0 0 0/.7);opacity:0;font-family:var(--body)}
+.job p{display:flex;align-items:center;gap:.45em;margin:0;padding:.55em .8em;font-size:1.3em;font-weight:700;line-height:1.3}.job .ic{width:1.2em;height:1.2em;flex:none}
+.job img{width:100%;height:auto;aspect-ratio:var(--r,1.6);object-fit:cover;object-position:var(--at,50% 0)}
+.home{align-items:center;background:linear-gradient(170deg,#5a1424,#1c070c 70%)!important}
+.home .stat{align-self:stretch}.home time{margin-top:1.2em;color:#fff;font:400 6em/1 var(--display)}
+.home .notes{align-self:stretch;display:grid;gap:.9em;margin:auto 1.2em 2.6em}
+.home .note{padding:.75em 1em;border-radius:1.1em;background:rgb(255 250 245/.95);color:#2b0b12;font:400 1.2em/1.32 var(--body)}.home .note b{display:block}
+.play .home .note{opacity:0;transform:translateY(-2em) scale(.94);transition:opacity .4s,transform .55s var(--ease)}
+.play .home.ring .note{opacity:1;transform:none}.play .home.ring .note:nth-child(2){transition-delay:.18s}.play .home.ring .note:nth-child(1){transition-delay:.36s}
+.pscene .lines .small{font-size:.9375rem;opacity:.85}
+@media(min-width:900px){.pscene .pin{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:center}.pscene .pin::before{background:radial-gradient(38% 60% at 70% 54%,var(--glow),transparent 74%)}}
+
+/* Playing */
+.pscene.play{height:680svh}
+.play .pin{position:sticky;top:var(--header);height:calc(100svh - var(--header));padding-block:0;align-items:center}
+.pscene .words .link{white-space:nowrap}
+.play .words{display:grid;align-items:center}
+.play .words>*,.play .lines li{grid-area:1/1}
+.play .lines{display:grid}.play .lines li+li{margin:0}
+.play .words>div,.play .lines li{opacity:0;visibility:hidden;transform:translateY(26px);transition:opacity .4s,transform .55s var(--ease),visibility 0s .4s}
+.play .words .now{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.play .words .was{transform:translateY(-26px)}
+.play .rig{min-height:0;height:100%}
+.play .phone{will-change:transform}
+.play .fan{display:grid}
+.play .site{visibility:visible;transform:translateX(101%);transition:transform .6s cubic-bezier(.3,.8,.2,1)}
+.play .site.gone{transform:translateX(-34%)}.play .site.now{transform:none}
+.pscene .steps5{position:absolute;right:max(18px,calc(var(--edge)/2));top:50%;display:none;gap:10px;transform:translateY(-50%)}
+.play .steps5{display:grid;transition:opacity .3s}.play .steps5.off{opacity:0}.steps5 i{width:4px;height:22px;border-radius:2px;background:rgb(255 255 255/.22);transition:background .3s}.steps5 i.now{background:var(--champagne)}
+@media(max-width:899px){
+  .play .pin{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:0;padding-top:26px}
+  .play .words,.play .lines{align-items:start;align-content:start}.play .words{min-height:190px}
+  .pscene .lines h3{font-size:1.75rem}.pscene h2{font-size:clamp(1.9rem,8.6vw,2.5rem)}
+  .pscene .lines p{margin-top:8px;font-size:1rem;line-height:1.45}.pscene .btn{margin-top:14px}
+  .play .steps5{right:7px;top:62%}
+}
+@media(max-width:899px) and (max-height:700px){.play .pin{padding-top:16px}.play .words{min-height:0}.play .words .lead,.play .lines li>p:first-of-type{display:none}.play .lines p{margin-top:2px}.pscene .btn{margin-top:8px;min-height:44px;padding-block:8px}}
+@media(max-width:359px){.pscene .lines .link{margin-right:12px;font-size:.9rem}}
