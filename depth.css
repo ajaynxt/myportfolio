@@ -1,0 +1,24 @@
+/* Homepage depth. depth.js adds .depth, so without the script or with reduced motion the page stays flat. */
+.depth .hero{--px:0;--py:0}
+.depth .portrait img{transform:translate(calc(var(--px)*-14px),calc(var(--py)*-8px)) scale(1.045);transition:transform .5s var(--ease)}
+.depth .portrait figcaption{transform:translate(calc(var(--px)*12px),calc(var(--py)*7px));transition:transform .5s var(--ease)}
+
+/* Small project screens stand at an angle, like cards on a shelf, and turn to face you */
+.depth .heroworks>div{perspective:900px}
+.depth .heroworks img{border-radius:4px;transform:rotateY(calc(24deg + var(--px)*9deg)) rotateX(calc(var(--py)*-5deg));box-shadow:-1px 1px 0 #7d4b54,-2px 2px 0 #6b3f47,-3px 3px 0 #59323a,-4px 4px 0 #47252c,-16px 20px 26px -8px rgb(0 0 0/.6);transition:transform .45s var(--ease),outline-color .22s var(--ease)}
+.depth .heroworks a:is(:hover,:focus-visible) img{transform:rotateY(0) translateZ(46px)}
+
+/* Client screens: a computer screen leaning back in space with the phone in front of it */
+.depth .screens{--side:1;--p:1;--rx:0;--ry:0;transform-style:preserve-3d;transform:perspective(1500px) rotateX(calc(var(--p)*7deg + var(--ry)*-4deg)) rotateY(calc(var(--side)*(7deg + var(--p)*13deg) + var(--rx)*6deg));transition:transform .35s ease-out}
+.depth .shot{border-color:#3d1a22;border-radius:8px;box-shadow:calc(var(--side)*-1px) 1px 0 #6b4a50,calc(var(--side)*-2px) 2px 0 #5f3f45,calc(var(--side)*-3px) 3px 0 #53343a,calc(var(--side)*-4px) 4px 0 #47292f,calc(var(--side)*-5px) 5px 0 #3b1e24,calc(var(--side)*-6px) 6px 0 #2f141a,calc(var(--side)*-26px) 44px 60px -18px rgb(43 11 18/.5)}
+.depth .handset{transform:translateZ(80px);box-shadow:calc(var(--side)*-1px) 1px 0 #5b2c36,calc(var(--side)*-2px) 2px 0 #4d222b,calc(var(--side)*-3px) 3px 0 #3f1820,calc(var(--side)*-22px) 34px 44px -12px rgb(43 11 18/.62)}
+.depth.motion .screens.in .shot{clip-path:inset(-90px)}
+@media(min-width:900px){.depth .project:nth-child(even) .screens{--side:-1}}
+@media(max-width:899px){.depth .screens{transform:perspective(1100px) rotateX(calc(var(--p)*9deg)) rotateY(calc(var(--side)*(3deg + var(--p)*11deg)))}.depth .project:nth-child(even) .screens{--side:-1}.depth .handset{transform:translateZ(36px)}}
+
+/* Cards lean towards the pointer, with a soft light where it points */
+.depth .leans{--rx:0;--ry:0;transition:transform .35s ease-out,box-shadow .35s}
+.depth .leans.near{z-index:2;transform:perspective(1000px) rotateX(calc(var(--ry)*-7deg)) rotateY(calc(var(--rx)*8deg)) translateZ(14px);box-shadow:calc(var(--rx)*-18px) 30px 48px -18px rgb(20 4 8/.5)}
+.depth .leans::after{content:"";position:absolute;inset:0;z-index:3;opacity:0;pointer-events:none;background:radial-gradient(320px circle at calc(50% + var(--rx)*50%) calc(50% + var(--ry)*50%),rgb(255 255 255/.24),transparent 70%);transition:opacity .35s}
+.depth .leans.near::after{opacity:1}.depth .plan.leans::after{display:none}
+.depth .plan.leans{position:relative}
