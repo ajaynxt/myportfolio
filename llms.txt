@@ -58,9 +58,9 @@ The official website is https://ajaynxt.com/. Public service pages describe the 
 
 - [India services](https://ajaynxt.com/locations/india/)
 - [Rajasthan services](https://ajaynxt.com/locations/rajasthan/)
-- [Jaipur](https://ajaynxt.com/locations/jaipur/): Website design and SEO for Jaipur businesses.
-- [Sikar](https://ajaynxt.com/locations/sikar/): Website design and local SEO in Sikar.
-- [Delhi NCR](https://ajaynxt.com/locations/delhi-ncr/): Remote website design for Delhi NCR.
+- [Jaipur](https://ajaynxt.com/locations/jaipur/): Website design and digital marketing in Jaipur.
+- [Sikar](https://ajaynxt.com/locations/sikar/): Website design and digital marketing in Sikar.
+- [Delhi NCR](https://ajaynxt.com/locations/delhi-ncr/): Website design and digital marketing in Delhi NCR.
 - [USA](https://ajaynxt.com/locations/usa/): White-label web development for US agencies.
 - [Germany](https://ajaynxt.com/locations/germany/): Remote web development for German B2B companies.
 - [Worldwide services](https://ajaynxt.com/locations/worldwide/)
