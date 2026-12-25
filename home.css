@@ -17,27 +17,30 @@ h3,#services h3,#films .railtitle{font-size:clamp(1.375rem,1.15rem + .8vw,1.75re
 .nav a{font-weight:600}
 
 /* Hero: the photo leads */
-.hero{position:relative;overflow:visible;color:var(--text);background:radial-gradient(48% 60% at 4% 6%,#FFB7A6,transparent 74%),radial-gradient(40% 56% at 62% 0,#CFC9F6,transparent 76%),radial-gradient(60% 60% at 40% 108%,#fff,transparent 72%),#FBDEDB}
-.hero h1{max-width:8em;color:var(--cocoa);font-size:clamp(2.85rem,1.3rem + 5vw,5.8rem);font-weight:820;line-height:.97;letter-spacing:-.045em}
-.eyebrow,.season .eyebrow{color:var(--burgundy)}.eyebrow img{background:#fff}
+.hero{--h1:var(--cocoa);--tx:#4A2530;--ac:#8C1631;position:relative;overflow:visible;color:var(--tx);background:radial-gradient(52% 66% at 0 4%,#FF8B73,transparent 76%),radial-gradient(46% 62% at 60% -6%,#A79CF7,transparent 78%),radial-gradient(44% 52% at 30% 104%,#FFE3B8,transparent 76%),#FFC6BC}
+.hero h1{max-width:8em;color:var(--h1);font-size:clamp(2.85rem,1.3rem + 5vw,5.8rem);font-weight:820;line-height:.97;letter-spacing:-.045em}
+.eyebrow{color:var(--ac)}.eyebrow img{background:#fff}
 .hero .lead{max-width:44ch;font-size:clamp(1.0625rem,.95rem + .45vw,1.25rem)}
-.heroworks a{color:var(--cocoa);font-weight:600}.heroworks a:hover span{color:var(--burgundy)}
+.heroworks a{color:var(--h1);font-weight:600}.heroworks a:hover span{color:var(--ac)}
 .heroworks img{border-radius:12px;outline:0;box-shadow:0 0 0 1px rgb(255 255 255/.8),0 14px 24px -12px rgb(80 20 38/.55)}
 .heroworks a:hover img{outline:2px solid var(--burgundy)}
 .depth .heroworks img{border-radius:12px;box-shadow:-1px 1px 0 #e9c8c3,-2px 2px 0 #dfb8b3,-3px 3px 0 #d5a8a4,-14px 20px 26px -10px rgb(90 20 40/.5)}
-.portrait{border-radius:var(--round);background:#2a1416}
-.portrait::after,.season .portrait::after{background:linear-gradient(0deg,rgb(29 6 13/.6),transparent 30%)}
-.portrait figcaption{right:auto;left:clamp(16px,1.6vw,26px);bottom:clamp(16px,1.6vw,26px);padding:12px 20px;border-radius:24px;text-align:left;color:#fff;background:rgb(40 12 20/.42);box-shadow:inset 0 1px 0 rgb(255 255 255/.5),inset 0 0 0 1px rgb(255 255 255/.2);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5)}
+.portrait{overflow:visible;padding:clamp(8px,.8vw,12px);border-radius:calc(var(--round) + 10px);background:var(--frame);box-shadow:inset 0 1px 0 rgb(255 255 255/.8),0 40px 70px -40px rgb(70 10 30/.75)}
+.portrait .pic{position:relative;display:block;width:100%;height:100%;overflow:hidden;border-radius:var(--round);background:#2a1416}
+.portrait::after{display:none}
+.portrait figcaption{right:auto;left:clamp(24px,2.3vw,36px);bottom:clamp(24px,2.3vw,36px);padding:12px 20px;border-radius:24px;text-align:left;color:#fff;background:rgb(40 12 20/.42);box-shadow:inset 0 1px 0 rgb(255 255 255/.5),inset 0 0 0 1px rgb(255 255 255/.2);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5)}
 .portrait strong{color:#fff;font:700 1.25rem/1.25 var(--face);-webkit-text-stroke:0}
 @media(min-width:900px){
-  .hero{grid-template-columns:minmax(0,1fr) min(46vw,860px);gap:clamp(20px,3vw,56px);min-height:min(100svh,1000px);padding:12px 12px 0 0}
+  .hero{grid-template-columns:minmax(0,1fr) min(46vw,860px);gap:clamp(20px,3vw,56px);min-height:min(100svh,1000px);padding:0 clamp(16px,2vw,32px) 28px 0}.portrait{margin-top:98px}
   .hero-copy{padding-top:104px;padding-bottom:36px}
 }
 @media(min-width:900px) and (max-height:820px){.hero h1{font-size:clamp(2.6rem,8.4svh,4.6rem)}.hero .actions,.heroworks{margin-top:22px}}
-@media(max-width:899px){.hero-copy{padding-top:calc(var(--header) + 40px)}.heroworks{display:none}.portrait{width:auto;margin:0 12px;aspect-ratio:1/1.12}}
-.ribbon{background:none;color:var(--cocoa)}.ribbon p{padding-block:clamp(26px,3vw,46px);font-weight:760;letter-spacing:-.035em;font-size:clamp(1.25rem,.9rem + 1.1vw,1.9rem)}
+@media(max-width:899px){.hero-copy{padding-top:calc(var(--header) + 40px)}.heroworks{display:none}.portrait{width:auto;margin:0 12px 6px;aspect-ratio:1/1.12}}
+/* the moving strip of services wears the same frame as the photo */
+:root{--frame:linear-gradient(120deg,#FFB59C,#C42B4E 42%,#8F83F0 78%,#FFB59C)}
+.ribbon{margin:clamp(22px,2.4vw,36px) clamp(12px,2vw,32px) 0;border:clamp(4px,.4vw,6px) solid transparent;border-radius:999px;background:linear-gradient(var(--paper),var(--paper)) padding-box,var(--frame) border-box;color:var(--cocoa);box-shadow:0 26px 44px -32px rgb(70 10 30/.7)}.ribbon p{padding-block:clamp(16px,1.7vw,26px);font-weight:760;letter-spacing:-.035em;font-size:clamp(1.25rem,.9rem + 1.1vw,1.9rem)}
 .ribbon p span:nth-child(n){font:inherit;letter-spacing:inherit;-webkit-text-stroke:0;color:inherit}.ribbon p span:nth-child(3n+3){color:var(--burgundy)}
-.ribbon button{background:var(--paper)}.ribbon button .ic{color:var(--burgundy)}
+.ribbon button{width:58px;padding-right:6px;background:var(--paper)}.ribbon button .ic{color:var(--burgundy)}
 
 /* Phone scenes */
 .ph{position:relative;color:var(--text)}
@@ -125,12 +128,50 @@ dialog{border-radius:28px}
 @media(max-width:899px){.menu{border-radius:23px;min-height:46px;background:rgb(255 255 255/.6)}.js .nav{inset:calc(100% + 8px) 0 auto;padding:8px 22px 14px;border:0;border-radius:28px;background:#fff;box-shadow:0 24px 50px -20px rgb(60 10 26/.5)}.nav li:last-child a{border-bottom:0}html:not(.js) .top{margin-bottom:0;width:auto}}
 @media(prefers-reduced-transparency:reduce),(prefers-contrast:more){.top,.js .sticky.quick{background:#fff}}
 
-/* Christmas and New Year on the light hero */
-.festive{border-radius:0}.season .hero-copy{padding-top:clamp(180px,15vw,222px)}.flight{top:92px}@media(max-width:899px){.season .hero-copy{padding-top:176px}.flight{top:82px}}
-.festive .count{top:100px}.festive .count p{color:var(--burgundy);font-weight:760;font-size:clamp(1.5rem,1.2rem + 1vw,2.2rem)}.festive .count div{color:var(--cocoa)}.festive .count b{font-weight:750;border-radius:12px}
-.festive-stop{top:auto;bottom:12px;right:24px;border-radius:50%}
 .lab>.wrap:first-child .head{margin-bottom:0}
 .live.day .step .more{margin-top:0}
 .me strong{font-weight:760;letter-spacing:-.03em}
 .ph:not(.live) .poster{-webkit-mask:linear-gradient(90deg,transparent,#000 12% 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12% 88%,transparent)}
 main,.foot{overflow-x:clip}
+
+/* Season looks, on by date: Christmas to 25 December, 2027 coming soon to 31 December, Happy New Year 1 to 5 January */
+.hero-copy,.portrait{z-index:1}
+.festive{position:absolute;inset:0;overflow:hidden;pointer-events:none}.festive canvas{position:absolute;inset:0;width:100%;height:100%}
+.orna{position:absolute;z-index:2;pointer-events:none}.orna.crest{left:0;top:0;width:100%;max-width:none}
+.xmas .orna.crest{left:-7.5%;top:0;width:115%;margin-top:-8.6%}
+.season .portrait img.orna{height:auto;object-fit:contain;transform:none;animation:none;inset:auto;left:0;top:4px}
+.xmas .portrait img.orna{left:-7.5%;top:0}
+@media(prefers-reduced-motion:no-preference){.hangs img.orna{transform-origin:50% 0;animation:sway 6s ease-in-out infinite!important}@keyframes sway{50%{transform:skewX(1.6deg)}}}
+.festive-stop{position:absolute;right:clamp(26px,3.6vw,58px);bottom:clamp(40px,5vw,68px);z-index:4;display:grid;place-items:center;width:46px;height:46px;border:0;border-radius:50%;background:rgb(30 8 16/.6);cursor:pointer}.festive-stop .ic{width:20px;height:20px;color:#fff}
+@media(max-width:899px){.festive-stop{right:28px;bottom:32px}}
+.xmas{--frame:linear-gradient(150deg,#FFF1CF,#D9A549 28%,#8C5A1C 60%,#F3D48E)}
+.soon{--frame:linear-gradient(150deg,#FFF1CF,#E0AC52 28%,#8A5A20 58%,#F6DCA0)}
+.newyear{--frame:linear-gradient(150deg,#fff,#FFD37A 28%,#E0457B 62%,#8A63E6)}
+.xmas .hero,.soon .hero{--h1:#FFF8EC;--tx:#EFE3D4;--ac:#F3C877}
+.xmas .hero{background:radial-gradient(50% 64% at 0 0,#1F7A55,transparent 76%),radial-gradient(46% 60% at 58% 104%,#9A1F38,transparent 78%),radial-gradient(40% 50% at 66% 0,#14543D,transparent 80%),#0B3527}
+.soon .hero{background:radial-gradient(52% 66% at 0 0,#4B34B8,transparent 76%),radial-gradient(50% 62% at 62% 104%,#A12263,transparent 78%),#150C3B}
+.newyear .hero{--tx:#54202F;--ac:#9C1748;background:radial-gradient(52% 66% at 0 2%,#FFB02E,transparent 78%),radial-gradient(46% 62% at 62% -4%,#FF7FA6,transparent 78%),radial-gradient(50% 56% at 34% 106%,#FFF3C4,transparent 78%),#FFD98C}
+.xmas .hero .btn.line,.soon .hero .btn.line{color:#FFF8EC;border-color:rgb(255 248 236/.55);background:rgb(255 255 255/.1);box-shadow:inset 0 1px 0 rgb(255 255 255/.35)}.xmas .hero .btn.line:hover,.soon .hero .btn.line:hover{background:#FFF8EC;color:#2A0913}
+.xmas .hero .btn:not(.line),.soon .hero .btn:not(.line){background:linear-gradient(140deg,#FFEBBE,#E3AE52);border-color:#F3D48E;color:#2A0913}
+:is(.soon,.newyear) .heroworks{display:none}
+.xmas .hero-copy{padding-top:clamp(150px,13vw,200px)}
+.sky{position:absolute;left:0;right:0;top:80px;height:130px}.flight{position:absolute;left:0;top:14px;width:clamp(260px,25vw,380px)}
+.flight .sleigh{display:block;width:100%;height:auto;overflow:visible}.flight text{font-family:var(--face);font-weight:700;letter-spacing:-.02em}.sleigh .leg path{fill:none;stroke:#8A6245;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.fest{display:flex;flex-wrap:wrap;align-items:center;gap:14px clamp(18px,2vw,30px);margin-top:clamp(22px,2.4vw,34px)}
+.year{display:flex;width:clamp(232px,23vw,350px)}.year>span{position:relative;flex:1;aspect-ratio:7/10;margin-inline:-.8%}.year img{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 14px 12px rgb(20 0 20/.35))}
+.fest strong{display:block;color:var(--h1);font-weight:780;font-size:clamp(1.35rem,1.1rem + .9vw,1.95rem);letter-spacing:-.035em;line-height:1.05}
+.left{display:flex;gap:7px;margin-top:12px}.left span{display:grid;justify-items:center;min-width:58px;padding:8px 6px 7px;border-radius:15px;background:rgb(255 255 255/.12);box-shadow:inset 0 1px 0 rgb(255 255 255/.4),inset 0 0 0 1px rgb(255 255 255/.16);font-size:.8125rem;line-height:1.3}.left b{color:var(--h1);font-size:1.375rem;font-weight:780;font-variant-numeric:tabular-nums;line-height:1.1}
+.fest p{margin-top:8px;max-width:22ch;line-height:1.4}
+@keyframes up{0%,100%{transform:translateY(3%) rotate(-1.2deg)}50%{transform:translateY(-4%) rotate(1.4deg)}}
+@keyframes six{0%,22%{transform:none;opacity:1}38%,94%{transform:translateY(-90%) rotate(14deg);opacity:0}95%{transform:translateY(60%);opacity:0}100%{transform:none;opacity:1}}
+@keyframes seven{0%,24%{transform:translateY(80%) scale(.8);opacity:0}42%{transform:translateY(-5%) scale(1.04);opacity:1}48%,90%{transform:none;opacity:1}98%,100%{transform:translateY(-70%);opacity:0}}
+@keyframes sleigh{from{transform:translateX(-110%)}to{transform:translateX(56vw)}}@keyframes bob{50%{transform:translateY(-9px) rotate(-1.4deg)}}@keyframes trot{0%,100%{transform:rotate(16deg)}50%{transform:rotate(-20deg)}}@keyframes hello{50%{transform:rotate(17deg)}}@keyframes flap{50%{transform:skewY(2.4deg) scaleY(1.05)}}
+.year .old{opacity:0}
+@media(prefers-reduced-motion:no-preference){
+.year>span{animation:up 5.5s ease-in-out infinite}.year>span:nth-child(2){animation-delay:-1.3s}.year>span:nth-child(3){animation-delay:-2.6s}.year>span:nth-child(4){animation-delay:-3.9s}
+.year .old{animation:six 9s ease-in-out infinite}.year .old+img{animation:seven 9s ease-in-out infinite}
+.flight{animation:sleigh 17s linear .5s infinite both}
+.sleigh .ride{animation:bob 2.2s ease-in-out infinite;transform-origin:540px 120px}.sleigh .deer{transform-box:fill-box}.sleigh .leg{animation:trot .62s ease-in-out infinite;transform-origin:44px 106px}.sleigh .leg.b{animation-direction:reverse}.sleigh .d2 .leg{animation-delay:-.2s}.sleigh .wave{animation:hello .9s ease-in-out infinite;transform-origin:604px 74px}.sleigh .ribbonwave{animation:flap 1.7s ease-in-out infinite;transform-origin:372px 110px}
+:is(.held,.away) :is(.year *,.flight,.flight *,.orna){animation-play-state:paused!important}}
+@media(max-width:899px){.xmas .hero-copy{padding-top:172px}.sky{top:80px;overflow:hidden}@keyframes sleigh{from{transform:translateX(-110%)}to{transform:translateX(104vw)}}.xmas .portrait{margin-top:22px}.year{width:min(62vw,250px)}}
+@media(min-width:900px){.sky{right:auto;width:52vw;overflow:hidden}.xmas .portrait{margin-top:124px}}

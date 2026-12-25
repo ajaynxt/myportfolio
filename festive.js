@@ -1,36 +1,51 @@
-/* Season greetings on the homepage. Christmas: 20 to 26 December. New Year: 27 December to 3 January.
-   The page head loads this only on those days, so nothing has to be taken down by hand. */
+/* Season looks for the homepage hero, by the visitor's own date.
+   To 25 December: Christmas. 26 to 31 December: 2027 coming soon. 1 to 5 January: Happy New Year.
+   The page head sets the class and loads this file only on those days. To see one early, open /?xmas, /?soon or /?newyear. */
 (()=>{
-  const hero=document.querySelector(".hero");if(!hero)return;
-  const still=matchMedia("(prefers-reduced-motion:reduce)").matches,xmas=document.documentElement.classList.contains("xmas"),now=new Date;
-  const next=now.getMonth()===0?now.getFullYear():now.getFullYear()+1,arrived=now.getMonth()===0;
-  const box=document.createElement("div");box.className="festive"+(still?" held":"");
+  const hero=document.querySelector(".hero"),root=document.documentElement;if(!hero)return;
+  const still=matchMedia("(prefers-reduced-motion:reduce)").matches,forced=/[?&](xmas|soon|newyear)/.test(location.search),now=new Date;
+  const year=now.getFullYear()+(now.getMonth()===0&&!/[?&](xmas|soon|newyear)/.test(location.search)?0:now.getMonth()===11?1:0),target=new Date(year,0,1);
   const SLEIGH="<svg class=\"sleigh\" viewBox=\"0 0 1010 210\" role=\"img\" aria-label=\"Santa flies past with a ribbon that says Merry Christmas\"><g class=\"ribbonwave\"><path fill=\"#A5283F\" d=\"M24 78c60-22 120 16 190-2s110-8 160 4v64c-50-12-90-22-160-4S84 158 24 142l22-31z\"/><path fill=\"#C9405A\" d=\"M24 78c60-22 120 16 190-2s110-8 160 4v7c-50-12-90-22-160-4S86 101 27 85z\"/><path id=\"rb\" fill=\"none\" d=\"M56 128c52 10 96 6 158-8s104-6 156 4\"/><text fill=\"#FBF7F2\" font-size=\"42\"><textPath href=\"#rb\" startOffset=\"50%\" text-anchor=\"middle\">Merry Christmas<\/textPath><\/text><\/g><path fill=\"none\" stroke=\"#DDB678\" stroke-width=\"2.5\" d=\"M372 112c20 2 32 6 52 10\"/><g class=\"ride\"><path fill=\"none\" stroke=\"#C2253F\" stroke-width=\"3\" d=\"M640 118c50-34 100-40 170-44M640 126c80-10 160-20 300-52\"/><path fill=\"none\" stroke=\"#DDB678\" stroke-width=\"8\" stroke-linecap=\"round\" d=\"M432 186h206c26 0 38-16 34-34-2-10-14-12-18-3M470 184v-22M590 184v-22\"/><path fill=\"#6E4A33\" d=\"M438 78c-16-34 18-62 52-52 26 8 34 34 26 60l-10 28h-54z\"/><path fill=\"#8A6245\" d=\"M452 44c14-12 38-10 48 4-14 8-34 8-48-4z\"/><path fill=\"none\" stroke=\"#DDB678\" stroke-width=\"4\" d=\"M456 50c14 6 28 6 42 0\"/><g transform=\"translate(462 62)\"><path fill=\"#FBF7F2\" d=\"M0 24L14 0h9l7 12-5 9-7-12-10 15zM18 24V9l8-9 14 16V0h7v24h-7L25 8v16z\"/><\/g><rect x=\"506\" y=\"58\" width=\"30\" height=\"34\" fill=\"#DDB678\" transform=\"rotate(8 520 74)\"/><path stroke=\"#8F1D33\" stroke-width=\"5\" d=\"M523 57l-5 35M506 72l31 5\"/><path fill=\"#C2253F\" d=\"M542 120c-6-40 6-66 34-68 30-2 42 26 42 68z\"/><path fill=\"#FBF7F2\" d=\"M540 108h80v13h-80z\"/><path fill=\"#2B0B12\" d=\"M541 94h78v10h-78z\"/><rect x=\"571\" y=\"91\" width=\"17\" height=\"16\" fill=\"#DDB678\"/><g class=\"wave\"><path fill=\"none\" stroke=\"#C2253F\" stroke-width=\"18\" stroke-linecap=\"round\" d=\"M604 70c14-4 24-16 28-32\"/><path stroke=\"#FBF7F2\" stroke-width=\"20\" d=\"M630 40l3-9\"/><circle cx=\"635\" cy=\"20\" r=\"10\" fill=\"#2F6B4F\"/><\/g><path fill=\"none\" stroke=\"#C2253F\" stroke-width=\"17\" stroke-linecap=\"round\" d=\"M560 72c2 18 16 28 40 34\"/><circle cx=\"608\" cy=\"108\" r=\"9\" fill=\"#2F6B4F\"/><circle cx=\"582\" cy=\"38\" r=\"19\" fill=\"#F0BF9C\"/><path fill=\"#FBF7F2\" d=\"M561 36c-4 24 6 46 24 46s26-20 20-42c-6 5-12 7-20 6s-17-4-24-10z\"/><path fill=\"#fff\" d=\"M574 45c6-5 11-4 14 0 5-4 10-3 15 1-6 6-11 6-15 3-4 3-9 2-14-4z\"/><circle cx=\"590\" cy=\"34\" r=\"2.6\" fill=\"#2B0B12\"/><circle cx=\"600\" cy=\"35\" r=\"2.2\" fill=\"#2B0B12\"/><circle cx=\"597\" cy=\"41\" r=\"4\" fill=\"#E59A7C\"/><path fill=\"#C2253F\" d=\"M563 27c0-22 22-32 36-22 6 5 8 12 7 20-14-6-28-6-43 2z\"/><path fill=\"#C2253F\" d=\"M584 3c-20-6-40 2-46 20l10 3c4-6 12-8 20-6z\"/><path fill=\"none\" stroke=\"#FBF7F2\" stroke-width=\"9\" stroke-linecap=\"round\" d=\"M563 29c14-7 29-8 43-3\"/><circle cx=\"542\" cy=\"25\" r=\"8\" fill=\"#FBF7F2\"/><path fill=\"#8F1D33\" d=\"M416 88c-6 44 10 78 52 78h138c34 0 48-22 52-56-34 6-50 4-60 4H500c-34 0-40-28-84-26z\"/><path fill=\"none\" stroke=\"#DDB678\" stroke-width=\"6\" stroke-linecap=\"round\" d=\"M416 88c44-2 50 26 84 26h98c10 0 26 2 60-4\"/><path fill=\"none\" stroke=\"#DDB678\" stroke-width=\"3\" d=\"M470 146c12-14 28-14 34 0s-12 16-12 6M560 146c12-14 28-14 34 0s-12 16-12 6\"/><\/g><g transform=\"translate(712 0)\" class=\"deer d1\"><g class=\"leg a\"><path d=\"M34 112l-16 26-12 4M78 110l18 22 14 0\"/><\/g><g class=\"leg b\"><path d=\"M42 114l-4 30-10 6M70 112l4 30 11 5\"/><\/g><path fill=\"#8A5A3C\" d=\"M22 96c-4-14 8-24 26-24h26c10 0 14-8 20-22l16 4c-2 24-8 40-18 50-8 9-24 12-40 11-16 0-27-6-30-19z\"/><path fill=\"#8A5A3C\" d=\"M90 44c6-10 20-14 30-6l14 9c4 3 3 9-2 10l-16 3c-6 6-16 6-22 0-6-4-8-10-4-16z\"/><path fill=\"#F3E3CF\" d=\"M46 112c14 3 30 1 40-7-2 8-10 14-22 14-9 0-16-3-18-7zM20 92c-7-2-10-8-8-13 6 0 11 4 12 9z\"/><path fill=\"none\" stroke=\"#DDB678\" stroke-width=\"4\" stroke-linecap=\"round\" d=\"M100 36c-6-10-4-20 2-28M99 24l-11-7M110 35c0-10 5-18 13-22M113 23l-6-9\"/><path fill=\"#8A5A3C\" d=\"M92 42c-8-1-13-5-14-10 7-1 14 2 17 7z\"/><circle cx=\"118\" cy=\"44\" r=\"2.6\" fill=\"#2B0B12\"/><circle class=\"nose\" cx=\"135\" cy=\"51\" r=\"5\" fill=\"#E2334A\"/><path fill=\"none\" stroke=\"#C2253F\" stroke-width=\"5\" d=\"M88 62c6 4 14 6 20 4M56 73c-3 14-3 28 0 41\"/><circle cx=\"92\" cy=\"70\" r=\"4\" fill=\"#F6D58F\"/><\/g><g transform=\"translate(856 0)\" class=\"deer d2\"><g class=\"leg a\"><path d=\"M34 112l-16 26-12 4M78 110l18 22 14 0\"/><\/g><g class=\"leg b\"><path d=\"M42 114l-4 30-10 6M70 112l4 30 11 5\"/><\/g><path fill=\"#8A5A3C\" d=\"M22 96c-4-14 8-24 26-24h26c10 0 14-8 20-22l16 4c-2 24-8 40-18 50-8 9-24 12-40 11-16 0-27-6-30-19z\"/><path fill=\"#8A5A3C\" d=\"M90 44c6-10 20-14 30-6l14 9c4 3 3 9-2 10l-16 3c-6 6-16 6-22 0-6-4-8-10-4-16z\"/><path fill=\"#F3E3CF\" d=\"M46 112c14 3 30 1 40-7-2 8-10 14-22 14-9 0-16-3-18-7zM20 92c-7-2-10-8-8-13 6 0 11 4 12 9z\"/><path fill=\"none\" stroke=\"#DDB678\" stroke-width=\"4\" stroke-linecap=\"round\" d=\"M100 36c-6-10-4-20 2-28M99 24l-11-7M110 35c0-10 5-18 13-22M113 23l-6-9\"/><path fill=\"#8A5A3C\" d=\"M92 42c-8-1-13-5-14-10 7-1 14 2 17 7z\"/><circle cx=\"118\" cy=\"44\" r=\"2.6\" fill=\"#2B0B12\"/><circle class=\"nose\" cx=\"135\" cy=\"51\" r=\"5\" fill=\"#E2334A\"/><path fill=\"none\" stroke=\"#C2253F\" stroke-width=\"5\" d=\"M88 62c6 4 14 6 20 4M56 73c-3 14-3 28 0 41\"/><circle cx=\"92\" cy=\"70\" r=\"4\" fill=\"#F6D58F\"/><\/g><\/svg>";
-  box.innerHTML='<div class="lights" aria-hidden="true"><i></i><i></i></div>'+(xmas?'<div class="snow" aria-hidden="true"></div><div class="sky"><div class="flight">'+SLEIGH+"</div></div>":'<canvas aria-hidden="true"></canvas><div class="count"><p>'+(arrived?"Happy New Year":"New Year is coming")+'</p><div><b>'+next+'</b><span></span></div></div>');
-  hero.prepend(box);
-  const eye=hero.querySelector(".eyebrow");if(eye)eye.lastChild.textContent=xmas?"Merry Christmas from AJAYNXT":arrived?"Happy "+next+" from AJAYNXT":"See you in "+next+", from AJAYNXT";
-  let on=!still,seen=true;
-  if(xmas){
-    const snow=box.querySelector(".snow");
-    for(let i=0;i<(innerWidth<700?18:34);i++){const f=document.createElement("i"),z=2+Math.random()*4;f.style.cssText=`left:${(Math.random()*100).toFixed(1)}%;width:${z.toFixed(1)}px;height:${z.toFixed(1)}px;opacity:${(.35+Math.random()*.5).toFixed(2)};animation-duration:${(9+Math.random()*10).toFixed(1)}s;animation-delay:-${(Math.random()*18).toFixed(1)}s;--x:${(Math.random()*90-45).toFixed(0)}px`;snow.append(f);}
-  }else{
-    /* time left, once a minute */
-    const out=box.querySelector(".count span"),tell=()=>{const m=Math.max(0,Math.floor((new Date(next,0,1)-new Date)/6e4)),d=Math.floor(m/1440),h=Math.floor(m%1440/60),s=(n,w)=>`${n} ${w}${n===1?"":"s"}`;out.textContent=arrived||!m?"Make it your best year online":d?s(d,"day")+" "+s(h,"hour")+" to go":s(h,"hour")+" "+s(m%60,"minute")+" to go";};
-    tell();setInterval(tell,6e4);
-    /* fireworks: small gold, red and ivory bursts near the top */
-    if(!still){
-      const c=box.querySelector("canvas"),g=c.getContext("2d"),COL=["#F6D58F","#E2334A","#FBF7F2","#DDB678"];let W,H,P=[],wait=0,last=0;
-      const fit=()=>{const r=Math.min(devicePixelRatio||1,1.5);W=hero.clientWidth;H=Math.min(hero.clientHeight,520);c.width=W*r;c.height=H*r;c.style.height=H+"px";g.setTransform(r,0,0,r,0,0);};
-      fit();addEventListener("resize",fit);
-      const burst=()=>{const x=W*(.08+Math.random()*.84),y=90+Math.random()*(W<900?60:150),n=30+Math.random()*18|0,k=COL[Math.random()*4|0],v=55+Math.random()*55;for(let i=0;i<n;i++){const a=i/n*6.283,s=v*(.75+Math.random()*.35);P.push([x,y,Math.cos(a)*s,Math.sin(a)*s,0,1.1+Math.random()*.6,k]);}};
-      const step=t=>{requestAnimationFrame(step);const d=Math.min(.05,(t-last)/1e3||0);last=t;if(!on||!seen)return;wait-=d;if(wait<0){burst();wait=.9+Math.random()*1.3;}g.clearRect(0,0,W,H);
-        P=P.filter(p=>(p[4]+=d)<p[5]);for(const p of P){p[0]+=p[2]*d;p[1]+=p[3]*d;p[2]*=1-1.1*d;p[3]=p[3]*(1-1.1*d)+38*d;const f=1-p[4]/p[5];g.globalAlpha=f*.9;g.strokeStyle=p[6];g.lineWidth=1.8;g.beginPath();g.moveTo(p[0],p[1]);g.lineTo(p[0]-p[2]*.09,p[1]-p[3]*.09);g.stroke();}g.globalAlpha=1;};
-      requestAnimationFrame(step);
+  const A="/assets/season/",$=(s,r=hero)=>r.querySelector(s),eye=$(".eyebrow"),word=eye.lastChild.textContent,frame=$(".portrait");
+  let kind="",on=!still,seen=true,box,parts=[],clock=0,draw=0;
+  const pic=(n,c="")=>`<img src="${A}${n}.webp" alt="" class="${c}" decoding="async">`;
+  const digits=(col,old)=>`<div class="year" aria-hidden="true">${[...String(year)].map((d,i)=>`<span>${old&&i===3?pic(col+"-"+(+d+9)%10,"old"):""}${pic(col+"-"+d)}</span>`).join("")}</div>`;
+  const wear=k=>{
+    kind=k;clearInterval(clock);for(const p of parts)p.remove();parts=[];root.classList.remove("xmas","soon","newyear");root.classList.add("season",k);
+    box=document.createElement("div");box.className="festive";box.setAttribute("aria-hidden","true");box.innerHTML="<canvas></canvas>"+(k==="xmas"?`<div class="sky"><div class="flight">${SLEIGH}</div></div>`:"");hero.prepend(box);parts.push(box);
+    const top=document.createElement("img");top.className="orna crest";top.alt="";top.src=A+(k==="xmas"?"garland":k==="soon"?"hang-gold":"hang-rose")+".webp";top.width=1200;top.height=496;frame.append(top);frame.classList.toggle("hangs",k!=="xmas");parts.push(top);
+    eye.lastChild.textContent=k==="xmas"?"Merry Christmas from AJAYNXT":word;
+    if(k!=="xmas"){
+      const f=document.createElement("div");f.className="fest";
+      f.innerHTML=k==="soon"?`${digits("gold",true)}<div><strong>${year}, coming soon</strong><div class="left" role="timer" aria-label="Time left until ${year}"><span><b></b>days</span><span><b></b>hours</span><span><b></b>min</span><span><b></b>sec</span></div></div>`:`${digits("rose")}<div><strong>Happy New Year ${year}</strong><p>Make this the year your business looks its best.</p></div>`;
+      $(".actions").after(f);parts.push(f);
+      if(k==="soon"){const b=[...f.querySelectorAll("b")],tick=()=>{const s=Math.floor((target-new Date)/1000);if(s<=0){if(!forced)wear("newyear");return;}[s/86400,s%86400/3600,s%3600/60,s%60].forEach((v,i)=>{const t=String(Math.floor(v)).padStart(2,"0");if(b[i].textContent!==t)b[i].textContent=t;});};tick();clock=setInterval(tick,1000);}
     }
-  }
+    if(!still)scene();
+  };
+  /* One small drawing behind the words: snow, rising gold dust, or fireworks and confetti. */
+  const scene=()=>{
+    const c=$("canvas",box),g=c.getContext("2d"),small=innerWidth<900,me=++draw,rnd=(a,b)=>a+Math.random()*(b-a);let W,H,last=0,wait=.3,P=[];
+    const fit=()=>{const r=Math.min(devicePixelRatio||1,1.5);W=hero.clientWidth;H=hero.clientHeight;c.width=W*r;c.height=H*r;g.setTransform(r,0,0,r,0,0);};fit();
+    const ro=new ResizeObserver(()=>me===draw?fit():ro.disconnect());ro.observe(hero);
+    const dot=(col,s=32)=>{const d=document.createElement("canvas");d.width=d.height=s;const q=d.getContext("2d"),z=q.createRadialGradient(s/2,s/2,0,s/2,s/2,s/2);z.addColorStop(0,col[0]);z.addColorStop(.3,col[1]);z.addColorStop(1,"rgba(255,255,255,0)");q.fillStyle=z;q.fillRect(0,0,s,s);return d;};
+    const snow=dot(["rgba(255,255,255,1)","rgba(255,255,255,.75)"]),gold=dot(["rgba(255,248,220,1)","rgba(255,205,110,.55)"]);
+    const COL=["#E0457B","#8A63E6","#FFFFFF","#D9361F","#F28A1C"];
+    if(kind!=="newyear")for(let i=0;i<(small?34:78);i++)P.push({x:Math.random(),y:Math.random(),z:Math.random(),p:rnd(0,7)});
+    else for(let i=0;i<(small?22:46);i++)P.push({x:Math.random(),y:Math.random(),z:Math.random(),p:rnd(0,7),k:COL[i%5]});
+    let F=[];const burst=()=>{const x=W*(small?rnd(.1,.9):rnd(.04,.5)),y=rnd(80,small?170:H*.42),n=small?34:52,k=COL[Math.random()*2|0],v=rnd(90,170);for(let i=0;i<n;i++){const a=i/n*6.283,s=v*rnd(.55,1);F.push([x,y,Math.cos(a)*s,Math.sin(a)*s,0,rnd(1,1.7),i%4?k:"#fff"]);}};
+    const step=t=>{if(me!==draw)return;requestAnimationFrame(step);if(!on||!seen||document.hidden){last=t;return;}if(t-last<30)return;const d=Math.min(.06,(t-last)/1e3);last=t;g.clearRect(0,0,W,H);
+      for(const p of P){
+        if(kind==="xmas"){p.y+=d*(.035+p.z*.06);if(p.y>1.02){p.y=-.03;p.x=Math.random();}const s=4+p.z*p.z*13;g.globalAlpha=.35+p.z*.55;g.drawImage(snow,p.x*W+Math.sin(t/1700+p.p)*16-s/2,p.y*H-s/2,s,s);}
+        else if(kind==="soon"){p.y-=d*(.018+p.z*.04);if(p.y<-.03){p.y=1.02;p.x=Math.random();}const s=4+p.z*p.z*18;g.globalAlpha=(.25+.75*Math.abs(Math.sin(t/900+p.p*3)))*.8;g.drawImage(gold,p.x*W+Math.sin(t/2300+p.p)*18-s/2,p.y*H-s/2,s,s);}
+        else{p.y+=d*(.05+p.z*.05);if(p.y>1.03){p.y=-.03;p.x=Math.random();}g.save();g.translate(p.x*W+Math.sin(t/900+p.p)*20,p.y*H);g.rotate(t/900+p.p);g.scale(1,Math.cos(t/420+p.p*2));g.globalAlpha=.85;g.fillStyle=p.k;const s=5+p.z*6;g.fillRect(-s/2,-s/3.4,s,s/1.7);g.restore();}}
+      if(kind==="newyear"){wait-=d;if(wait<0){burst();wait=rnd(.7,1.6);}F=F.filter(p=>(p[4]+=d)<p[5]);g.lineWidth=2.2;g.lineCap="round";for(const p of F){p[0]+=p[2]*d;p[1]+=p[3]*d;p[2]*=1-1.3*d;p[3]=p[3]*(1-1.3*d)+46*d;g.globalAlpha=(1-p[4]/p[5]);g.strokeStyle=p[6];g.beginPath();g.moveTo(p[0],p[1]);g.lineTo(p[0]-p[2]*.11,p[1]-p[3]*.11);g.stroke();}}
+      g.globalAlpha=1;};requestAnimationFrame(step);
+  };
+  wear(root.classList.contains("xmas")?"xmas":root.classList.contains("soon")?"soon":"newyear");
   if(still)return;
   const b=document.createElement("button");b.type="button";b.className="festive-stop";
-  const draw=()=>{b.setAttribute("aria-label",on?"Pause the season animation":"Play the season animation");b.innerHTML=`<svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#${on?"pause":"play"}"/></svg>`;};
-  b.addEventListener("click",()=>{on=!on;box.classList.toggle("held",!on);draw();});draw();hero.append(b);
-  if("IntersectionObserver"in window)new IntersectionObserver(([e])=>{seen=e.isIntersecting;box.classList.toggle("away",!seen);}).observe(hero);
+  const face=()=>{b.setAttribute("aria-label",on?"Pause the season animation":"Play the season animation");b.innerHTML=`<svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#${on?"pause":"play"}"/></svg>`;};
+  b.addEventListener("click",()=>{on=!on;hero.classList.toggle("held",!on);face();});face();hero.append(b);
+  if("IntersectionObserver"in window)new IntersectionObserver(([e])=>{seen=e.isIntersecting;hero.classList.toggle("away",!seen);}).observe(hero);
 })();
