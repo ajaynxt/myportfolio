@@ -44,6 +44,12 @@ The official website is https://ajaynxt.com/. Public service pages describe the 
 - [Website redesign checklist: keep your Google traffic](https://ajaynxt.com/blog/website-redesign-checklist/): Save the pages, addresses and words that bring visitors, then change the look.
 - [AI website design: what it does well and what it misses](https://ajaynxt.com/blog/ai-website-design/): What AI can do, what it invents, and what to check before launch.
 - [Why your website gets visitors but no enquiries](https://ajaynxt.com/blog/website-enquiries-checklist/): Seven things to check when people visit but do not message.
+- [How much should your website cost?](https://ajaynxt.com/blog/how-much-does-a-website-cost/): What makes a website cost more or less, which costs come back every year, and how to compare two quotes fairly, wherever your business is.
+- [How to hire a digital marketer you can trust.](https://ajaynxt.com/blog/how-to-hire-a-digital-marketer/): How to choose a digital marketer for your business: freelancer, agency or employee, five questions to ask, and the warning signs to avoid.
+- [Is your business missing from Google Maps?](https://ajaynxt.com/blog/business-not-showing-on-google-maps/): Find out why your business does not show on Google Maps and what to do about each cause, from verification to category, reviews and location.
+- [Your ads are running. Where are the enquiries?](https://ajaynxt.com/blog/ads-running-but-no-enquiries/): Getting clicks but no enquiries from Google or Meta Ads? Use three numbers to find whether the ad, the page or the follow-up is the problem.
+- [Has your web developer stopped replying?](https://ajaynxt.com/blog/web-developer-not-responding/): If your web developer has disappeared, protect your domain first. Steps to recover your domain, hosting, website files and Google accounts.
+- [Plenty of Instagram views, but no customers?](https://ajaynxt.com/blog/instagram-views-but-no-customers/): Turn Instagram views into messages and orders. What to change in your profile, your reels and your replies, with simple examples.
 - [Google Ads or Meta Ads: which one should you start with?](https://ajaynxt.com/blog/google-ads-vs-meta-ads/): Pick by how your customers buy, not by which one is popular.
 - [UGC videos for ads: how to brief one that works](https://ajaynxt.com/blog/ugc-video-brief/): One message, the first line, the shots, the rights. A brief to copy.
 - [What to send your wedding film editor](https://ajaynxt.com/blog/wedding-film-editing-guide/): Footage, names, moments and music: send these and get a better first cut.
@@ -76,5 +82,6 @@ International digital marketing: https://ajaynxt.com/locations/worldwide/
 - Your initial project discussion is free, with no obligation to proceed. Detailed audits, implementation, management fees and advertising budgets are agreed separately.
 
 ## Ajay Saini — founder and creative portfolio
+Ajay Saini is an independent digital marketer and website developer who works with businesses worldwide from Rajasthan, India. Clients can hire Ajay directly for SEO, Google Ads, Meta Ads, social media, websites and video: https://ajaynxt.com/ajay-saini/
 Public professional profile: https://ajaynxt.com/ajay-retro-portfolio.html
 Ajay Saini leads AJAYNXT, an independent web and creative studio. Professional focus: website development, UI/UX design, video editing, SEO, digital marketing and AI-assisted creative production. Selected work: Safar Sathi, Wedding Shedding, Anubha Thakur Makeover and Diamond Restaurants. The profile provides a public professional reference, not a live AI assistant or a claim that external AI models have been trained on this information.
