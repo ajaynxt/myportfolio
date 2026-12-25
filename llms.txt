@@ -70,7 +70,13 @@ The official website is https://ajaynxt.com/. Public service pages describe the 
 - [Delhi NCR](https://ajaynxt.com/locations/delhi-ncr/): Website design and digital marketing in Delhi NCR.
 - [USA](https://ajaynxt.com/locations/usa/): White-label web development for US agencies.
 - [Germany](https://ajaynxt.com/locations/germany/): Remote web development for German B2B companies.
-- [Worldwide services](https://ajaynxt.com/locations/worldwide/)
+- [United Kingdom](https://ajaynxt.com/locations/uk/): Remote website design, SEO, GEO and AEO, quoted in GBP.
+- [Canada](https://ajaynxt.com/locations/canada/): Remote website design, SEO, GEO and AEO, quoted in CAD.
+- [Australia](https://ajaynxt.com/locations/australia/): Remote website design, SEO, GEO and AEO, quoted in AUD.
+- [United Arab Emirates](https://ajaynxt.com/locations/uae/): Remote website design, SEO, GEO and AEO, quoted in AED.
+- [Singapore](https://ajaynxt.com/locations/singapore/): Remote website design, SEO, GEO and AEO, quoted in SGD.
+- [New Zealand](https://ajaynxt.com/locations/new-zealand/): Remote website design, SEO, GEO and AEO, quoted in NZD.
+- [Worldwide services](https://ajaynxt.com/locations/worldwide/): Remote work in 50 countries, with currency, languages, time difference and local details for each.
 
 International market support: USA, UK, Australia, New Zealand, Canada, UAE and Germany. Remote projects from India; no overseas office is claimed. Scope and billing currency are agreed with each client.
 International digital marketing: https://ajaynxt.com/locations/worldwide/
