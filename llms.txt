@@ -11,6 +11,7 @@ The official website is https://ajaynxt.com/. Public service pages describe the 
 - [Meta Ads](https://ajaynxt.com/services/meta-ads/): Facebook and Instagram advertising.
 - [SEO services](https://ajaynxt.com/services/seo/): Local, technical and on-page search optimisation.
 - [SEO keyword research](https://ajaynxt.com/services/seo-keyword-research/): Search intent and competitor research.
+- [AI search optimization, GEO and AEO](https://ajaynxt.com/services/ai-search-optimization/): Helping AI tools find, read and correctly describe a business.
 - [AI content creation](https://ajaynxt.com/services/ai-content/): AI-assisted copy, scripts and content planning with human review.
 - [UGC and video editing](https://ajaynxt.com/services/video-editing/): Creator-style videos, reels, Shorts and editing.
 - [Social media marketing](https://ajaynxt.com/services/social-media/): Social creatives and content strategy.
