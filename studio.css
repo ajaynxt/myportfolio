@@ -698,3 +698,6 @@ h1,h2,h3,.saying p{letter-spacing:-.025em;-webkit-font-smoothing:auto}
   .js .sticky:not(.show){transform:translateY(160%)}
 }
 @media(prefers-reduced-transparency:reduce),(prefers-contrast:more){.top,.js .sticky{background:var(--paper);-webkit-backdrop-filter:none;backdrop-filter:none}.on-cocoa .btn.line{background:var(--cocoa)}}
+/* The large footer name is decoration: it must not cover the social buttons and links around it */
+.foot .wordmark{pointer-events:none}
+.foot .socials{position:relative;z-index:1}
