@@ -17,6 +17,8 @@ The official website is https://ajaynxt.com/. Public service pages describe the 
 - [Pinterest marketing](https://ajaynxt.com/services/pinterest-marketing/): Pin creatives, visual search and paid campaigns.
 - [Website design](https://ajaynxt.com/services/website-design/): Responsive websites and landing pages.
 - [E-commerce](https://ajaynxt.com/services/ecommerce/): Online stores and product experiences.
+- [SEO-friendly website design and development](https://ajaynxt.com/services/seo-web-development/): Websites planned and built with search in mind.
+- [HTML email templates and Gmail signatures](https://ajaynxt.com/services/email-design/): Email template and signature design.
 - [AI workflows](https://ajaynxt.com/services/ai-workflows/): AI-assisted business workflows.
 
 ## Portfolio
@@ -26,6 +28,7 @@ The official website is https://ajaynxt.com/. Public service pages describe the 
 - [Projects](https://ajaynxt.com/projects.html): Client work and concept websites, separately identified.
 - [UI/UX Showcase](https://ajaynxt.com/showcase.html): Interactive 3D, motion and website design concepts. Concepts are not client endorsements or commercial offers.
 - [Case studies](https://ajaynxt.com/case-studies/): Selected project descriptions.
+- [Anubha Thakur Makeover case study](https://ajaynxt.com/case-studies/anubha-thakur/): Makeup artist website.
 - Live client work includes [Diamond Restaurants](https://ajaynxt.com/case-studies/diamond-restaurants/), [Wedding Shedding](https://ajaynxt.com/case-studies/wedding-shedding/) and Anubha Thakur Makeover (https://anubhathakur.in/). Partner project: [Safar Sathi](https://ajaynxt.com/case-studies/safar-sathi/). These are project examples, not claims of guaranteed business results.
 - Business software: staff management web and Android app for Srijan Bhog Pvt. Ltd. (Diamond Restaurants). Details: https://ajaynxt.com/#project-staff-app
 - [3D portfolio](https://ajaynxt.com/3d.html): Interactive portfolio experience.
@@ -33,6 +36,10 @@ The official website is https://ajaynxt.com/. Public service pages describe the 
 ## Resources and contact
 
 - [Blog](https://ajaynxt.com/blog/): Website planning, SEO and performance articles.
+- [Website cost in India](https://ajaynxt.com/blog/website-cost-india/): Static and dynamic website costs.
+- [Local SEO checklist for small businesses in India](https://ajaynxt.com/blog/local-seo-checklist-india/): Local search basics to check.
+- [Website speed optimisation checklist](https://ajaynxt.com/blog/website-speed-basics/): What to check on a slow website.
+- [30+ free SEO tools](https://ajaynxt.com/blog/free-seo-tools/): A guide to free SEO tools.
 - [Website redesign checklist: keep your Google traffic](https://ajaynxt.com/blog/website-redesign-checklist/): Save the pages, addresses and words that bring visitors, then change the look.
 - [AI website design: what it does well and what it misses](https://ajaynxt.com/blog/ai-website-design/): What AI can do, what it invents, and what to check before launch.
 - [Why your website gets visitors but no enquiries](https://ajaynxt.com/blog/website-enquiries-checklist/): Seven things to check when people visit but do not message.
@@ -42,6 +49,7 @@ The official website is https://ajaynxt.com/. Public service pages describe the 
 - [HTML emails and Gmail signatures that look right](https://ajaynxt.com/blog/html-email-gmail-guide/): Width, size, images, dark mode and a signature that stays clean.
 - [Instagram Reels for a small business: what to post](https://ajaynxt.com/blog/instagram-reels-for-business/): Five reels any shop can film, and a week you can keep up.
 - [Tools](https://ajaynxt.com/tools/): Public business and website planning resources.
+- [On-page SEO HTML checker](https://ajaynxt.com/tools/on-page-seo-checker/): Free tool that checks pasted page HTML.
 - [Contact](https://ajaynxt.com/#contact): Project enquiries and service scope. Business enquiries: hello@ajaynxt.com.
 - [Privacy](https://ajaynxt.com/privacy/): Website privacy information.
 - [XML sitemap](https://ajaynxt.com/sitemap.xml): Public canonical page inventory.
@@ -50,6 +58,11 @@ The official website is https://ajaynxt.com/. Public service pages describe the 
 
 - [India services](https://ajaynxt.com/locations/india/)
 - [Rajasthan services](https://ajaynxt.com/locations/rajasthan/)
+- [Jaipur](https://ajaynxt.com/locations/jaipur/): Website design and digital marketing in Jaipur.
+- [Sikar](https://ajaynxt.com/locations/sikar/): Website design and digital marketing in Sikar.
+- [Delhi NCR](https://ajaynxt.com/locations/delhi-ncr/): Website design and digital marketing in Delhi NCR.
+- [USA](https://ajaynxt.com/locations/usa/): White-label web development for US agencies.
+- [Germany](https://ajaynxt.com/locations/germany/): Remote web development for German B2B companies.
 - [Worldwide services](https://ajaynxt.com/locations/worldwide/)
 
 International market support: USA, UK, Australia, New Zealand, Canada, UAE and Germany. Remote projects from India; no overseas office is claimed. Scope and billing currency are agreed with each client.
