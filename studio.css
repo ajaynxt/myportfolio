@@ -641,45 +641,6 @@ h1,h2,h3,.saying p{letter-spacing:-.025em;-webkit-font-smoothing:auto}
 .saying{text-align:center}.saying p{max-width:none;margin-inline:auto;font-size:clamp(1.875rem,1rem + 3.4vw,4rem);text-wrap:balance}
 .media .name{overflow-wrap:anywhere}
 
-/* Christmas and New Year, homepage only */
-.season .hero{position:relative}.season .hero-copy{padding-top:clamp(150px,13.5vw,196px)}
-.festive{position:absolute;inset:0;z-index:2;overflow:hidden;pointer-events:none}
-.lights,.lights i{position:absolute;left:0;right:0;top:0;height:78px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 78'%3E%3Cpath d='M0 8Q120 84 240 8' fill='none' stroke='%232F6B4F' stroke-width='5'/%3E%3Cpath d='M4 8l7 13M12 9l-6 12' stroke='%233F7A5B' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M18 17l-7 13M26 18l6 12' stroke='%233F7A5B' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M34 25l7 13M42 26l-6 12' stroke='%233F7A5B' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M52 31l-7 13M60 32l6 12' stroke='%233F7A5B' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M70 35l7 13M78 36l-6 12' stroke='%233F7A5B' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M88 38l-7 13M96 39l6 12' stroke='%233F7A5B' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M104 39l7 13M112 40l-6 12' stroke='%233F7A5B' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M120 39l-7 13M128 40l6 12' stroke='%233F7A5B' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M136 39l7 13M144 40l-6 12' stroke='%233F7A5B' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M152 38l-7 13M160 39l6 12' stroke='%233F7A5B' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M170 35l7 13M178 36l-6 12' stroke='%233F7A5B' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M188 31l-7 13M196 32l6 12' stroke='%233F7A5B' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M206 25l7 13M214 26l-6 12' stroke='%233F7A5B' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M222 17l-7 13M230 18l6 12' stroke='%233F7A5B' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M234 8l7 13M242 9l-6 12' stroke='%233F7A5B' stroke-width='3' stroke-linecap='round'/%3E%3Cg opacity='.55' fill='%23E2334A'%3E%3Cellipse cx='18' cy='37' rx='5.5' ry='8'/%3E%3C/g%3E%3Cg opacity='.55' fill='%23F6D58F'%3E%3Cellipse cx='52' cy='51' rx='5.5' ry='8'/%3E%3C/g%3E%3Cg opacity='.55' fill='%235FA37F'%3E%3Cellipse cx='88' cy='58' rx='5.5' ry='8'/%3E%3C/g%3E%3Cg opacity='.55' fill='%23FBF7F2'%3E%3Cellipse cx='120' cy='59' rx='5.5' ry='8'/%3E%3C/g%3E%3Cg opacity='.55' fill='%23E2334A'%3E%3Cellipse cx='152' cy='58' rx='5.5' ry='8'/%3E%3C/g%3E%3Cg opacity='.55' fill='%23F6D58F'%3E%3Cellipse cx='188' cy='51' rx='5.5' ry='8'/%3E%3C/g%3E%3Cg opacity='.55' fill='%235FA37F'%3E%3Cellipse cx='222' cy='37' rx='5.5' ry='8'/%3E%3C/g%3E%3Cg fill='%23C2253F'%3E%3Cpath d='M0 8L-20 -2V22ZM0 8L20 -2V22Z'/%3E%3Ccircle cy='8' r='6'/%3E%3C/g%3E%3Cg transform='translate(240 0)' fill='%23C2253F'%3E%3Cpath d='M0 8L-20 -2V22ZM0 8L20 -2V22Z'/%3E%3Ccircle cy='8' r='6'/%3E%3C/g%3E%3C/svg%3E") 0 0/240px 78px repeat-x}
-.lights i:first-child{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 78'%3E%3Cg fill='%23E2334A'%3E%3Ccircle cx='18' cy='37' r='15' opacity='.28'/%3E%3Cellipse cx='18' cy='37' rx='5.5' ry='8'/%3E%3C/g%3E%3Cg fill='%235FA37F'%3E%3Ccircle cx='88' cy='58' r='15' opacity='.28'/%3E%3Cellipse cx='88' cy='58' rx='5.5' ry='8'/%3E%3C/g%3E%3Cg fill='%23E2334A'%3E%3Ccircle cx='152' cy='58' r='15' opacity='.28'/%3E%3Cellipse cx='152' cy='58' rx='5.5' ry='8'/%3E%3C/g%3E%3Cg fill='%235FA37F'%3E%3Ccircle cx='222' cy='37' r='15' opacity='.28'/%3E%3Cellipse cx='222' cy='37' rx='5.5' ry='8'/%3E%3C/g%3E%3C/svg%3E")}.lights i:last-child{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 78'%3E%3Cg fill='%23F6D58F'%3E%3Ccircle cx='52' cy='51' r='15' opacity='.28'/%3E%3Cellipse cx='52' cy='51' rx='5.5' ry='8'/%3E%3C/g%3E%3Cg fill='%23FBF7F2'%3E%3Ccircle cx='120' cy='59' r='15' opacity='.28'/%3E%3Cellipse cx='120' cy='59' rx='5.5' ry='8'/%3E%3C/g%3E%3Cg fill='%23F6D58F'%3E%3Ccircle cx='188' cy='51' r='15' opacity='.28'/%3E%3Cellipse cx='188' cy='51' rx='5.5' ry='8'/%3E%3C/g%3E%3C/svg%3E")}
-.lights.side{display:none}
-.snow i{position:absolute;top:-10px;border-radius:50%;background:#fff}
-.sky{position:absolute;left:0;right:0;top:0;height:240px;overflow:hidden}
-.flight{position:absolute;left:0;top:64px;width:clamp(430px,42vw,640px)}
-.flight .sleigh{display:block;width:100%;height:auto;overflow:visible}.flight text{font-family:var(--script)}
-.sleigh .leg path{fill:none;stroke:#6E4A33;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
-.festive-stop{position:absolute;right:0;top:0;z-index:4;display:grid;place-items:center;width:46px;height:46px;border:0;background:var(--cocoa);cursor:pointer}.festive-stop .ic{width:20px;height:20px}
-@keyframes fly{0%{transform:translate(-100%,12px)}50%{transform:translate(calc(var(--sky)/2 - 50%),0)}100%{transform:translate(var(--sky),8px)}}
-@keyframes bob{50%{transform:translateY(-9px) rotate(-1.4deg)}}
-@keyframes trot{0%,100%{transform:rotate(16deg)}50%{transform:rotate(-20deg)}}
-@keyframes hello{50%{transform:rotate(17deg)}}
-@keyframes flap{50%{transform:skewY(2.4deg) scaleY(1.05)}}
-@keyframes glow{0%,45%{opacity:1}55%,100%{opacity:.12}}
-@keyframes fall{to{transform:translate(var(--x),105vh)}}
-@media(prefers-reduced-motion:no-preference){
-  .flight{--sky:100vw;animation:fly 15s linear .6s infinite both}
-  .sleigh .ride{animation:bob 2.2s ease-in-out infinite;transform-origin:540px 120px}
-  .sleigh .deer{transform-box:fill-box}.sleigh .leg{animation:trot .62s ease-in-out infinite;transform-origin:44px 106px}.sleigh .leg.b{animation-direction:reverse}.sleigh .d2 .leg{animation-delay:-.2s}
-  .sleigh .wave{animation:hello .9s ease-in-out infinite;transform-origin:604px 74px}
-  .sleigh .ribbonwave{animation:flap 1.7s ease-in-out infinite;transform-origin:372px 110px}
-  .lights i:first-child{animation:glow 1.8s linear infinite}.lights i:last-child{animation:glow 1.8s linear -.9s infinite}
-  .snow i{animation:fall 14s linear infinite}
-  .festive:is(.held,.away) *{animation-play-state:paused!important}
-}
-@media(prefers-reduced-motion:reduce){.flight{left:auto;right:4vw}.snow{display:none}}
-@media(max-width:899px){.season .hero-copy{padding-top:158px}.lights,.lights i{height:59px;background-size:180px 59px}.flight{top:50px}.festive .count{top:62px}}
-@media(min-width:900px){.sky{right:auto;width:61vw;-webkit-mask:linear-gradient(90deg,#000 90%,transparent);mask:linear-gradient(90deg,#000 90%,transparent)}.flight{--sky:61vw}}
-.festive canvas{position:absolute;left:0;top:0;width:100%}
-.festive .count{position:absolute;left:var(--edge);top:86px;display:flex;flex-wrap:wrap;align-items:center;gap:0 20px}
-.festive .count p{color:var(--champagne);font:400 clamp(2rem,1.5rem + 1.7vw,3.25rem)/1 var(--script);-webkit-text-stroke:.017em currentColor}
-.festive .count div{display:flex;align-items:center;gap:12px;color:var(--paper);font-weight:600}
-.festive .count b{padding:7px 13px;background:var(--burgundy);color:#fff;font:400 1.375rem/1 var(--tech);letter-spacing:-.03em}
-@media(max-width:899px){.newyear .hero-copy{padding-top:178px}.festive .count{top:66px;gap:8px 16px}}
-
 /* Service pictures on the homepage */
 .service .pic{width:100%;height:auto;border-radius:16px}
 @media(min-width:900px){.service:has(.pic){grid-template-columns:minmax(0,300px) minmax(0,1fr) 290px;grid-template-rows:auto 1fr;row-gap:12px}.service:has(.pic) .pic{grid-area:1/1/3/2}.service:has(.pic) h3{grid-area:1/2;max-width:none;display:flex;align-items:center;gap:14px}.service:has(.pic) h3 .ic.big{width:40px;height:40px;margin:0}.service:has(.pic) .what{grid-area:2/2}.service:has(.pic) .start{grid-area:1/3/3/4}}
