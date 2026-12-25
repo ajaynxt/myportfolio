@@ -71,6 +71,7 @@ main[id] .split .head h2{font-family:var(--page)}
 .faq .answer>:first-child{margin-top:0}.faq .answer p+p{margin-top:12px}
 section.ask{display:grid;gap:22px clamp(29px,4.32vw,75px)}
 section.ask h2{font-family:var(--script);font-size:clamp(2.64rem,1.716rem + 2.496vw,3.9rem);line-height:1;letter-spacing:0;-webkit-text-stroke:.017em currentColor}
+section.ask h2 .brandname{font:800 .74em/1 Manrope,Arial,sans-serif;letter-spacing:-.045em;-webkit-text-stroke:0;white-space:nowrap;margin:0 .06em}section.ask h2 .brandname span{color:#D9A27F}
 section.ask p{max-width:56ch;margin-top:12px}section.ask p:first-child{margin-top:0}section.ask .actions{margin-top:22px}
 @media(min-width:900px){section.ask{grid-template-columns:minmax(0,.9fr) minmax(0,1fr);align-items:center}}
 .filmsec :is(h2,.railtitle){font-family:var(--script);letter-spacing:0;-webkit-text-stroke:.017em currentColor}
