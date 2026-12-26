@@ -1,7 +1,7 @@
 /* Inner pages: services, places, guides, case studies, tools */
-[data-kind=services]{--page:Cormorant,"Display Fallback",Georgia,serif}
-[data-kind=locations]{--page:Italiana,"Display Fallback",Georgia,serif}
-[data-kind=blog],[data-kind=case-studies],[data-kind=privacy]{--page:Fraunces,"Display Fallback",Georgia,serif}
+[data-kind=services]{--page:var(--display)}
+[data-kind=locations]{--page:var(--display)}
+[data-kind=blog],[data-kind=case-studies],[data-kind=privacy]{--page:var(--display)}
 [data-kind=tools]{--page:var(--tech)}
 .ihero{display:grid;gap:clamp(28px,5vw,40px);padding:clamp(22px,2.88vw,40px) var(--edge) clamp(35px,4.32vw,63px)}
 .ihero h1{max-width:16ch;color:var(--paper);font-family:var(--page);font-size:clamp(2.09rem,1.17rem + 2.886vw,3.705rem);line-height:1.04;letter-spacing:-.02em}
@@ -30,7 +30,7 @@
 .topic{display:grid;gap:14px clamp(29px,4.32vw,75px);padding:clamp(24px,2.736vw,42px) 0;border-top:1px solid var(--rule)}
 .topics>.topic:first-child{padding-top:0;border-top:0}
 .topic h2{font-family:var(--page);font-size:clamp(1.65rem,1.092rem + 1.482vw,2.34rem);line-height:1.1}
-[data-kind=tools] .topic h2,.toolbox h2{font-family:var(--tech);font-size:clamp(1.21rem,.858rem + .858vw,1.56rem);line-height:1.25;letter-spacing:-.04em}
+[data-kind=tools] .topic h2,.toolbox h2{font-family:var(--display);font-size:clamp(1.6rem,1.1rem + 1.2vw,2.2rem);line-height:1.15;letter-spacing:-.02em}
 .topic h2 .ic{display:block;width:44px;height:44px;margin-bottom:14px}
 .topic>div>:first-child{margin-top:0}
 .topic :is(p,ul,ol,div,table){margin-top:14px;max-width:70ch}
@@ -70,11 +70,11 @@ main[id] .split .head h2{font-family:var(--page)}
 .split .faq+p{margin-top:22px}.split .head p{margin-top:14px}
 .faq .answer>:first-child{margin-top:0}.faq .answer p+p{margin-top:12px}
 section.ask{display:grid;gap:22px clamp(29px,4.32vw,75px)}
-section.ask h2{font-family:var(--script);font-size:clamp(2.64rem,1.716rem + 2.496vw,3.9rem);line-height:1;letter-spacing:0;-webkit-text-stroke:.017em currentColor}
-section.ask h2 .brandname{font:800 .74em/1 Manrope,Arial,sans-serif;letter-spacing:-.045em;-webkit-text-stroke:0;white-space:nowrap;margin:0 .06em}section.ask h2 .brandname span{color:#D9A27F}
+section.ask h2{font-family:var(--display);font-size:clamp(2.1rem,1.3rem + 2.4vw,3.4rem);line-height:1.08;letter-spacing:0;-webkit-text-stroke:0}
+section.ask h2 .brandname{font:800 .86em/1 Manrope,Arial,sans-serif;letter-spacing:-.045em;-webkit-text-stroke:0;white-space:nowrap;margin:0 .06em}section.ask h2 .brandname span{color:#D9A27F}
 section.ask p{max-width:56ch;margin-top:12px}section.ask p:first-child{margin-top:0}section.ask .actions{margin-top:22px}
 @media(min-width:900px){section.ask{grid-template-columns:minmax(0,.9fr) minmax(0,1fr);align-items:center}}
-.filmsec :is(h2,.railtitle){font-family:var(--script);letter-spacing:0;-webkit-text-stroke:.017em currentColor}
+.filmsec :is(h2,.railtitle){font-family:var(--script);letter-spacing:0;-webkit-text-stroke:0}
 .filmsec h2{font-size:clamp(2.86rem,1.638rem + 3.432vw,4.875rem);line-height:.95}.filmsec .railtitle{font-size:clamp(1.87rem,1.404rem + .936vw,2.2425rem)}
 .filmsec .mk{font:800 .52em/1 Manrope,Arial,sans-serif;letter-spacing:-.045em;-webkit-text-stroke:0}
 .toolbox{padding-bottom:0}.toolbox:last-of-type{padding-bottom:var(--space)}
@@ -87,9 +87,9 @@ section.ask p{max-width:56ch;margin-top:12px}section.ask p:first-child{margin-to
 
 @media(max-width:519px){.ihero .actions,section.ask .actions{display:grid}.ihero .actions .btn,section.ask .actions .btn{width:100%}}
 [data-kind=lab] :is(.ihero h1,.design :is(h2,h3),.parts h2,.head h2),[data-kind=lab],[data-kind=tools]{--page:var(--tech)}
-[data-kind=work],[data-kind=lost]{--page:Fraunces,"Display Fallback",Georgia,serif}
+[data-kind=work],[data-kind=lost]{--page:var(--display)}
 [data-kind=lab] .ihero h1{font-size:clamp(1.65rem,.936rem + 2.028vw,2.73rem);line-height:1.14;letter-spacing:-.045em}
-[data-kind=lab] .head h2{font-family:var(--tech);letter-spacing:-.045em;font-size:clamp(1.43rem,.936rem + 1.482vw,2.145rem);line-height:1.18}
+[data-kind=lab] .head h2{font-family:var(--display);letter-spacing:-.02em;font-size:clamp(1.9rem,1.2rem + 1.9vw,2.9rem);line-height:1.1}
 .ivis.duo{position:relative;padding:0 0 13% 0}.ivis.duo img:first-child{width:82%}.ivis.duo img:nth-child(2){position:absolute;right:0;top:34%;width:58%;box-shadow:0 18px 44px #0007}
 .ivis.duo figcaption{position:absolute;left:0;bottom:0}
 /* Catalogue */
@@ -124,7 +124,7 @@ section.ask p{max-width:56ch;margin-top:12px}section.ask p:first-child{margin-to
 #nx-ws-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:clamp(14px,1.7vw,26px)}
 /* Work rows: the client tools */
 .work{display:grid;gap:26px clamp(29px,4.32vw,75px)}
-.workhead h2{margin-top:12px;font-family:var(--tech);font-size:clamp(1.32rem,.858rem + 1.326vw,1.95rem);line-height:1.2;letter-spacing:-.045em}
+.workhead h2{margin-top:12px;font-family:var(--display);font-size:clamp(1.8rem,1.1rem + 1.8vw,2.7rem);line-height:1.1;letter-spacing:-.02em}
 .workbody>*{max-width:640px}.workbody :is(p,ol){margin-top:14px}.workbody p:first-child{margin-top:0}
 .workbody label{display:block;margin-top:18px;color:var(--cocoa);font-weight:600}
 .workbody :is(input:not([type=checkbox]),select){display:block;width:100%;min-height:54px;margin-top:6px;padding:0 14px;border:1px solid var(--field);border-radius:3px;background:#fff;color:var(--cocoa);font:inherit}
@@ -132,7 +132,7 @@ section.ask p{max-width:56ch;margin-top:12px}section.ask p:first-child{margin-to
 .workbody fieldset label{display:flex;align-items:center;gap:12px;min-height:46px;margin:0;border-bottom:1px solid var(--rule);font-weight:500}
 .workbody input[type=checkbox]{width:22px;height:22px;accent-color:var(--burgundy)}
 .workbody .btn{margin-top:18px}.workbody .actions{margin-top:0}
-.estimate{margin-top:24px;padding:18px 0;border-block:1px solid var(--cocoa)}.estimate .amount{color:var(--burgundy);font:600 clamp(2.2rem,1.56rem + 1.95vw,3.12rem)/1.1 var(--tech);letter-spacing:-.055em}
+.estimate{margin-top:24px;padding:18px 0;border-block:1px solid var(--cocoa)}.estimate .amount{color:var(--burgundy);font:600 clamp(2.2rem,1.56rem + 1.95vw,3.12rem)/1.1 var(--display);letter-spacing:-.02em}
 .workbody ol{padding-left:22px;list-style:decimal}.workbody ol li{padding:5px 0}.file-grid{display:grid;gap:34px}
 .workbody small a{color:var(--burgundy);font-weight:600}
 @media(min-width:900px){.work{grid-template-columns:minmax(0,.7fr) minmax(0,1fr)}}
@@ -157,7 +157,7 @@ section.ask p{max-width:56ch;margin-top:12px}section.ask p:first-child{margin-to
 @media(min-width:760px){.packs{grid-template-columns:repeat(3,minmax(0,1fr))}}
 /* SEO checker */
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.stat{margin:0!important;padding-top:12px;border-top:1px solid var(--cocoa)}
-.stat strong{display:block;color:var(--burgundy);font:600 clamp(1.54rem,1.014rem + 1.404vw,2.145rem)/1.1 var(--tech);letter-spacing:-.05em}.stat span{display:block;margin-top:6px;font-size:.9375rem}
+.stat strong{display:block;color:var(--burgundy);font:400 clamp(1.9rem,1.2rem + 1.7vw,2.7rem)/1.1 var(--display);letter-spacing:-.02em}.stat span{display:block;margin-top:6px;font-size:.9375rem}
 /* 404 */
 .lost li a{display:flex;align-items:center;gap:16px;padding:16px 0;border-bottom:1px solid var(--rule);color:var(--cocoa);font-size:clamp(1.0687rem,.88rem + .44vw,1.265rem);text-decoration:none}.lost li a[hidden]{display:none}.lost li a:hover{color:var(--burgundy)}.lost .ic{width:28px;height:28px}
 .seek{margin-top:24px;max-width:420px}.path code{overflow-wrap:anywhere;color:var(--champagne);font-family:var(--body);font-weight:600}
@@ -258,3 +258,7 @@ section.ask p{max-width:56ch;margin-top:12px}section.ask p:first-child{margin-to
 @media(min-width:640px){.topic .pics{grid-template-columns:repeat(2,minmax(0,1fr))}.topic .pics.one{grid-template-columns:none}.pics.one li{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:26px;align-items:center}.topic .pics.one p{margin:0}}
 .picfig img{border-radius:14px}
 .topic ul.dont li::before{-webkit-mask:none;mask:none;background:linear-gradient(45deg,transparent 43%,var(--burgundy) 43% 57%,transparent 57%),linear-gradient(-45deg,transparent 43%,var(--burgundy) 43% 57%,transparent 57%);width:14px;height:14px;transform:none}
+
+/* Marcellus needs room: small titles are a step larger, tiny ones use the text face */
+.design h3{font-size:1.4375rem;line-height:1.2}[data-kind=work] .cat .design h3{font-size:1.375rem}
+.subject,.parts h3{font-family:var(--body);font-weight:650;letter-spacing:-.01em}

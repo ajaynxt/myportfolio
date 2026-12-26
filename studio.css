@@ -1,24 +1,17 @@
 /* AJAYNXT studio design system. Used by /, /pricing/ and /reels/. */
 @font-face{font-family:Manrope;src:url(/assets/fonts/manrope-logo.woff2) format("woff2");font-weight:200 800;font-display:swap}
-@font-face{font-family:"DM Sans";src:url(/assets/fonts/dm-sans-latin.woff2) format("woff2");font-weight:100 1000;font-display:swap}
-@font-face{font-family:Fraunces;src:url(/assets/fonts/fraunces.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:Pinyon;src:url(/assets/fonts/pinyon.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:Unbounded;src:url(/assets/fonts/unbounded.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:Cormorant;src:url(/assets/fonts/cormorant.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Bodoni Italic";src:url(/assets/fonts/bodoni-italic.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:Poiret;src:url(/assets/fonts/poiret.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:Italiana;src:url(/assets/fonts/italiana-latin.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Display Fallback";src:local("Georgia"),local("Times New Roman");size-adjust:92%;line-gap-override:0%}
-@font-face{font-family:"DM Sans Fallback";src:local("Arial");size-adjust:104%;ascent-override:95%;descent-override:30%;line-gap-override:0%}
+@font-face{font-family:Marcellus;src:url(/assets/fonts/marcellus.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Hanken;src:url(/assets/fonts/hanken-grotesk.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Hanken Fallback";src:local("Arial");size-adjust:100%;ascent-override:100%;descent-override:30%;line-gap-override:0%}
 :root{
   --paper:#FBF7F2;--cocoa:#2B0B12;--ground:#2B0B12;--burgundy:#8F1D33;--burgundy-deep:#6E1426;--champagne:#DDB678;--stone:#F2E6D9;--text:#5A4246;
   --rule:#DFCDBD;--field:#93777A;--on-cocoa:#EBD9D2;
-  --display:Fraunces,"Display Fallback",Georgia,serif;--script:Pinyon,"Display Fallback",cursive;--tech:Unbounded,var(--body-stack);--deco:Poiret,var(--body-stack);--body-stack:"DM Sans","DM Sans Fallback",Arial,sans-serif;--body:"DM Sans","DM Sans Fallback",Arial,sans-serif;
+  --display:Marcellus,Georgia,serif;--script:var(--display);--tech:var(--display);--deco:var(--display);--body-stack:Hanken,"Hanken Fallback",Arial,sans-serif;--body:var(--body-stack);
   --gutter:clamp(20px,4.4vw,64px);--wide:1312px;--edge:max(var(--gutter),calc((100vw - var(--wide))/2));
   --space:clamp(52px,6vw,96px);--header:72px;--ease:cubic-bezier(.2,.7,.2,1)
 }
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header) + 12px);-webkit-text-size-adjust:100%}
+html{font-synthesis:style;scroll-behavior:smooth;scroll-padding-top:calc(var(--header) + 12px);-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--text);font:400 1rem/1.6 var(--body);-webkit-font-smoothing:antialiased}
 img,video,svg{display:block;max-width:100%;height:auto}
 a{color:inherit}
@@ -476,12 +469,8 @@ dialog a{color:var(--burgundy)}
 /* A typeface for each kind of work */
 h1,h2,h3,.saying p{letter-spacing:-.025em;-webkit-font-smoothing:auto}
 .hero h1{letter-spacing:-.035em}
-/* The finest faces get a slightly heavier stroke so they stay sharp on ordinary screens */
-.hero .script,#films :is(h2,.railtitle),#contact h2,.portrait strong,.ribbon span:nth-child(5){-webkit-text-stroke:.017em currentColor}
-#month h2,.month strong,#resources :is(h2,.guidehead),.ribbon span:nth-child(10){-webkit-text-stroke:.03em currentColor}
-#places h2,.places,.ribbon span:nth-child(6){-webkit-text-stroke:.018em currentColor}
 .hero .script{display:block;margin:.02em 0 -.12em -.04em;padding:0 .1em .12em .04em;color:var(--champagne);font-family:var(--script);font-size:1.3em;line-height:.95;letter-spacing:0}
-#services :is(h2,h3){font-family:Cormorant,"Display Fallback",Georgia,serif;font-size:clamp(2.2rem,1.326rem + 2.34vw,3.51rem)}
+#services :is(h2,h3){font-family:var(--display);font-size:clamp(2.2rem,1.326rem + 2.34vw,3.51rem)}
 #services h3{font-size:clamp(1.87rem,1.248rem + 1.638vw,2.73rem)}
 .lab h2,#process :is(h2,h3){font-family:var(--tech);font-size:clamp(1.43rem,.858rem + 1.716vw,2.34rem);line-height:1.2;letter-spacing:-.045em}
 #process h3{font-size:clamp(1.0687rem,.924rem + .352vw,1.21rem)}
@@ -490,17 +479,17 @@ h1,h2,h3,.saying p{letter-spacing:-.025em;-webkit-font-smoothing:auto}
 #films h2{font-size:clamp(2.86rem,1.638rem + 3.432vw,4.875rem);line-height:.95}
 #films .mk{font:800 .52em/1 Manrope,Arial,sans-serif;letter-spacing:-.045em}
 #films .railtitle{font-size:clamp(1.87rem,1.404rem + .936vw,2.2425rem);line-height:1.1}
-#industries h2,.trades li a{font-family:"Bodoni Italic","Display Fallback",Georgia,serif;letter-spacing:-.015em}
+#industries h2,.trades li a{font-family:var(--display);letter-spacing:-.015em}
 #month h2,.month strong,#resources :is(h2,.guidehead){font-family:var(--deco);letter-spacing:-.02em}
-#places h2,.places{font-family:Italiana,"Display Fallback",Georgia,serif;letter-spacing:-.01em}
+#places h2,.places{font-family:var(--display);letter-spacing:-.01em}
 #contact h2{font-family:var(--script);font-size:clamp(2.64rem,1.716rem + 2.496vw,3.9rem);line-height:.98;letter-spacing:0}
 .portrait strong{font-family:var(--script);font-size:2.125rem;letter-spacing:0}
 .ribbon span{align-self:center}
 .ribbon span:nth-child(1),.ribbon span:nth-child(8){font-family:var(--tech);font-size:.74em}
 .ribbon span:nth-child(3n+3){font:800 .92em/1.1 Manrope,Arial,sans-serif;letter-spacing:-.045em}
 .ribbon span:nth-child(5){font-family:var(--script);font-size:1.3em;letter-spacing:0}
-.ribbon span:nth-child(6){font-family:Italiana,Georgia,serif}
-.ribbon span:is(:nth-child(4),:nth-child(9)){font-family:"Bodoni Italic",Georgia,serif;font-size:1em}
+.ribbon span:nth-child(6){font-family:var(--display)}
+.ribbon span:is(:nth-child(4),:nth-child(9)){font-family:var(--display);font-size:1em}
 .ribbon span:nth-child(10){font-family:var(--deco)}
 
 /* Icons: one family, two tones */
@@ -618,7 +607,7 @@ h1,h2,h3,.saying p{letter-spacing:-.025em;-webkit-font-smoothing:auto}
 .me{display:flex;flex-direction:column;margin:0 calc(-1*var(--edge))}
 .founder .me img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 0}
 .me figcaption{display:grid;gap:4px 24px;padding:20px var(--edge) 0}
-.me strong{color:var(--burgundy);font:400 clamp(2.2rem,1.56rem + 1.248vw,2.73rem)/1 var(--script);-webkit-text-stroke:.017em currentColor}
+.me strong{color:var(--burgundy);font:400 clamp(2.2rem,1.56rem + 1.248vw,2.73rem)/1 var(--script);-webkit-text-stroke:0}
 .me span{max-width:44ch;color:var(--cocoa);font-size:clamp(1.0094rem,.88rem + .264vw,1.045rem);line-height:1.5}
 @media(min-width:900px){.founder{grid-template-columns:minmax(0,.92fr) minmax(0,1fr);align-items:stretch}.me{margin-right:0}.founder .me img{flex:1 1 640px;min-height:0;aspect-ratio:auto}.me figcaption{padding-right:0}.founder>div{align-self:center;padding-block:clamp(19px,2.16vw,40px)}}
 @media(min-width:1200px){.me figcaption{grid-template-columns:auto minmax(0,1fr);align-items:center}}
