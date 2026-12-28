@@ -9,3 +9,24 @@ const io=new IntersectionObserver(l=>{for(const e of l)if(e.isIntersecting){cons
   import("/home-phones.js?v=1").then(m=>m[s.dataset.scene](s)).then(()=>s.classList.add("ready")).catch(()=>s.classList.remove("live"));}},{rootMargin:"120% 0px"});
 addEventListener("load",()=>setTimeout(()=>scenes.forEach(s=>io.observe(s)),200));
 })();
+/* Four pillars. They rise once, then each one plays its little scene in turn. Without scripts or with less motion, all four show finished. */
+(()=>{
+  const box=document.querySelector("[data-pillars]");
+  if(!box||!("IntersectionObserver"in window)||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  const all=[...box.querySelectorAll("li")],hold=box.querySelector(".hold"),fine=matchMedia("(hover:hover)").matches;
+  let at=-1,held=false;
+  const show=n=>{at=n%all.length;all.forEach((l,i)=>{l.classList.toggle("on",i===at);if(i<=at)l.classList.remove("next");});};
+  const off=v=>box.classList.toggle("off",v||document.hidden);
+  let near=false;
+  all.forEach((l,i)=>{
+    l.classList.add("next");
+    l.querySelector(".tide").addEventListener("animationend",()=>{if(i===at)show(at+1);});
+    if(fine)l.addEventListener("pointerenter",()=>{if(at>=0&&!held&&i!==at&&!box.querySelector(".next"))show(i);});
+  });
+  box.classList.add("wait");hold.hidden=false;
+  hold.addEventListener("click",()=>{held=!held;box.classList.toggle("held",held);hold.textContent=held?"Play the movement":"Pause the movement";});
+  const io=new IntersectionObserver(l=>{for(const e of l)near=e.isIntersecting;off(!near);
+    if(near&&at<0){box.classList.remove("wait");box.classList.add("go");show(0);}},{threshold:.12});
+  io.observe(box);
+  document.addEventListener("visibilitychange",()=>off(!near));
+})();
