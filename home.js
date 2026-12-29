@@ -1,3 +1,5 @@
+/* These parts of the homepage now live on their own page, so old links to them still arrive. */
+if(["#people","#industries","#month","#places","#resources"].includes(location.hash)&&!document.querySelector(location.hash))location.replace("/explore/"+location.hash);
 /* Homepage phones. The 3D file is fetched only when a phone scene is close, and each scene draws only while it is on screen.
    Without WebGL, with reduced motion or with data saving on, the still picture and all the text stay in place. */
 (()=>{"use strict";
