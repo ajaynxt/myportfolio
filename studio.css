@@ -405,13 +405,12 @@ textarea{min-height:132px;resize:vertical}
 .agree{display:grid;grid-template-columns:24px 1fr;gap:12px;align-items:center}
 .agree input{width:24px;height:24px;margin:0;accent-color:var(--burgundy)}
 
-/* Mobile WhatsApp action. Hidden while the menu, privacy choices, contact form or hero button is on screen. */
+/* Mobile WhatsApp action. Hidden while the menu, contact form or hero button is on screen. */
 .sticky{display:none}
 @media(max-width:760px){
   .js .sticky{position:fixed;inset:auto 0 0;z-index:900;display:block;padding:8px max(12px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left));background:var(--paper);border-top:1px solid var(--rule);transform:translateY(110%);visibility:hidden;transition:transform .28s var(--ease),visibility 0s .28s}
   .js .sticky.show{transform:none;visibility:visible;transition:transform .28s var(--ease)}
   .sticky .btn{width:100%;min-height:48px}
-  body:has(.nx-pinterest-consent:not([hidden])) .sticky{display:none!important}
   body{padding-bottom:calc(66px + env(safe-area-inset-bottom,0px));background:var(--cocoa)}
   main,.top{background-color:var(--paper)}
 }
@@ -420,7 +419,17 @@ textarea{min-height:132px;resize:vertical}
 .nx-pinterest-consent strong,.nx-pinterest-consent .nx-consent-actions button,.nx-pinterest-consent .nx-consent-custom,.nx-pinterest-consent a{color:var(--burgundy)!important}
 .nx-pinterest-consent p{color:var(--text)!important}
 .nx-pinterest-consent .nx-consent-actions button{border-radius:3px!important;border-color:var(--field)!important;background:var(--paper)!important}
-@media(max-width:760px){.nx-pinterest-consent{bottom:calc(12px + env(safe-area-inset-bottom,0px))!important;font-size:.8125rem!important}}
+/* On phones the first choice is a short strip, so it never covers the hero buttons. The contact bar stays usable below it. */
+@media(max-width:760px){
+  .nx-pinterest-consent{left:12px!important;right:12px!important;width:auto!important;bottom:calc(8px + env(safe-area-inset-bottom,0px))!important;padding:9px 12px!important;font-size:.75rem!important;line-height:1.35!important}
+  .nx-pinterest-consent:not([hidden]):has(.nx-privacy-choices[hidden]){display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:8px}
+  .nx-pinterest-consent:has(.nx-privacy-choices[hidden]) strong{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .nx-pinterest-consent p{grid-column:1/-1;margin:0 0 6px!important}
+  .nx-pinterest-consent a{font-size:inherit!important}
+  .nx-pinterest-consent .nx-consent-actions{grid-column:2;grid-row:2;margin:0}
+  .nx-pinterest-consent .nx-consent-custom{grid-column:1;grid-row:2;min-height:44px;padding:0 6px 0 0}
+  body:has(.sticky.show) .nx-pinterest-consent{bottom:calc(78px + env(safe-area-inset-bottom,0px))!important;max-height:calc(100dvh - 160px)}
+}
 
 /* Inner pages that use this system */
 .page{padding-block:clamp(29px,3.6vw,58px) clamp(22px,2.88vw,40px)}
