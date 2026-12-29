@@ -6,7 +6,7 @@ if(!scenes.length||!("IntersectionObserver"in window)||matchMedia("(prefers-redu
 try{if(!document.createElement("canvas").getContext("webgl2"))return;}catch{return;}
 for(const s of scenes)s.classList.add("live");
 const io=new IntersectionObserver(l=>{for(const e of l)if(e.isIntersecting){const s=e.target;io.unobserve(s);
-  import("/home-phones.js?v=2").then(m=>m[s.dataset.scene](s)).then(()=>s.classList.add("ready")).catch(()=>s.classList.remove("live"));}},{rootMargin:"120% 0px"});
+  import("/home-phones.js?v=3").then(m=>m[s.dataset.scene](s)).then(()=>s.classList.add("ready")).catch(()=>s.classList.remove("live"));}},{rootMargin:"120% 0px"});
 /* Start on the first scroll or touch, or once the first screen has been quiet for a while. */
 let begun=false;const begin=()=>{if(!begun){begun=true;scenes.forEach(s=>io.observe(s));}};
 addEventListener("load",()=>{for(const t of["scroll","touchstart","keydown"])addEventListener(t,begin,{passive:true,once:true});if(scrollY>0)begin();setTimeout(begin,2500);});

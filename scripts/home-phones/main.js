@@ -21,7 +21,7 @@ function base(root,o){const cvs=$('canvas',root),r=new THREE.WebGLRenderer({canv
   r.render(s,cam);const show=k===N-1&&Math.abs(S.cur-(N-1))<.12;spots.forEach((e,i)=>{e.hidden=!show;if(show){const y=SPOTS[i][0],P=(u,v)=>{const q=new THREE.Vector3((u/786-.5)*3.39,(.5-v/1704)*7.37,.22).applyMatrix4(S.last.matrixWorld).project(cam);return[(q.x+1)/2*S.w,(1-q.y)/2*S.h];};const a=P(44,y),b=P(742,y+150);Object.assign(e.style,{left:a[0]+'px',top:a[1]+'px',width:b[0]-a[0]+'px',height:b[1]-a[1]+'px'});}});
   if(S.cur!==S.want)kick();};
  const kick=()=>{if(!raf)raf=requestAnimationFrame(tick);};S.kick=kick;S.size=size;addEventListener('scroll',()=>{last=performance.now()-16;kick();},{passive:true});addEventListener('resize',size,{passive:true});
- setInterval(()=>{if(!S.on||document.hidden)return;o.tick();kick();},1000);read();size();return S;}
+ setInterval(()=>{if(!S.on||S.hold||S.cur<0||document.hidden)return;o.tick();kick();},1000);read();size();return S;}
 export async function night(root){await font();const[logo,face,reelImg,first,...pics]=await Promise.all([get('logo'),get('face'),get('p_reel'),front(),...['f1','post1','mail','reel','f3','post2'].map(k=>get(k))]);
  const scr=[first,first,still(reelImg,'#fff'),contact({base:'#2a0710',blobs:BL,face})];let P,G=[],glow;const TAU=Math.PI*2,L=scr.length-1;
  // x y z rx ry rz for each step, then the same for narrow screens
