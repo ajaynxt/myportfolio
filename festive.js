@@ -26,7 +26,7 @@
   const digits=(col,old)=>{const was=String(year-1);return `<div class="year" aria-hidden="true">${[...String(year)].map((d,i)=>`<span>${old&&was[i]!==d?pic(col+"-"+was[i],"old"):""}${pic(col+"-"+d)}</span>`).join("")}</div>`;};
   const wear=id=>{
     const [look,night,wish,line]=DAYS[id],L=LOOK[look];kind=look;clearInterval(clock);for(const p of parts)p.remove();parts=[];
-    root.className=root.className.replace(/\b(season|dusk|look-[\w-]+)\b/g," ").replace(/\s+/g," ").trim()+" season look-"+look+(night?" dusk":"");
+    root.className=root.className.replace(/\b(season|worn|dusk|look-[\w-]+)\b/g," ").replace(/\s+/g," ").trim()+" season look-"+look+(night?" dusk":"")+" worn";
     box=document.createElement("div");box.className="festive";box.setAttribute("aria-hidden","true");box.innerHTML="<canvas></canvas>"+(look==="xmas"?`<div class="sky"><div class="flight">${SLEIGH}</div></div>`:"");hero.prepend(box);parts.push(box);
     const top=document.createElement("img");top.className="orna crest";top.alt="";top.width=1200;top.height=496;top.src=L[0]?A+L[0]+".webp":bunting(FLAGS[look]||L[2]);frame.append(top);frame.classList.toggle("hangs",L[0]&&!/garland|toran/.test(L[0]));parts.push(top);
     eye.lastChild.textContent=look==="xmas"?"Merry Christmas from AJAYNXT":word;

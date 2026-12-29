@@ -576,22 +576,22 @@ h1,h2,h3,.saying p{letter-spacing:-.025em;-webkit-font-smoothing:auto}
     @keyframes light{from{color:#84646A}}
   }
 
-  .motion .head h2{transition:clip-path .6s var(--ease),transform .6s var(--ease);clip-path:inset(-10% -4% -20%)}
+  .motion .head h2{transition:clip-path .43s var(--ease),transform .43s var(--ease);clip-path:inset(-10% -4% -20%)}
   .motion .head:not(.in) h2{clip-path:inset(-10% -4% 100%);transform:translateY(.55em)}
-  .motion .screens .shot{transition:clip-path .7s var(--ease);clip-path:inset(0)}
+  .motion .screens .shot{transition:clip-path .5s var(--ease);clip-path:inset(0)}
   .motion .screens:not(.in) .shot{clip-path:inset(0 100% 0 0)}
   .motion .project:nth-child(even) .screens:not(.in) .shot{clip-path:inset(0 0 0 100%)}
-  .motion .handset{transition:transform .6s var(--ease) .25s,opacity .35s .25s}
+  .motion .handset{transition:transform .43s var(--ease) .18s,opacity .25s .18s}
   .motion .screens:not(.in) .handset{transform:translateY(90px) scale(.94);opacity:0}
-  .motion .service h3{transition:clip-path .55s var(--ease),transform .55s var(--ease);clip-path:inset(-10% -4% -20%)}
+  .motion .service h3{transition:clip-path .4s var(--ease),transform .4s var(--ease);clip-path:inset(-10% -4% -20%)}
   .motion .service:not(.in) h3{clip-path:inset(-10% 100% -20% -4%);transform:translateX(-18px)}
-  .motion .rail>*{transition:transform .6s var(--ease),opacity .4s}
+  .motion .rail>*{transition:transform .43s var(--ease),opacity .29s}
   .motion .rail:not(.in)>*{transform:translateX(110px);opacity:0}
-  .motion .rail>:nth-child(2){transition-delay:.09s}.motion .rail>:nth-child(3){transition-delay:.18s}.motion .rail>:nth-child(4){transition-delay:.27s}.motion .rail>:nth-child(n+5){transition-delay:.36s}
-  .motion .founder .me img{transition:clip-path .7s var(--ease);clip-path:inset(0)}
+  .motion .rail>:nth-child(2){transition-delay:.06s}.motion .rail>:nth-child(3){transition-delay:.13s}.motion .rail>:nth-child(4){transition-delay:.19s}.motion .rail>:nth-child(n+5){transition-delay:.26s}
+  .motion .founder .me img{transition:clip-path .5s var(--ease);clip-path:inset(0)}
   .motion .founder:not(.in) .me img{clip-path:inset(0 0 100%)}
-  .motion .steps li>*{transition:transform .5s var(--ease),opacity .4s}
-  .motion .steps li:nth-child(2)>*{transition-delay:.18s}.motion .steps li:nth-child(3)>*{transition-delay:.36s}.motion .steps li:nth-child(4)>*{transition-delay:.54s}
+  .motion .steps li>*{transition:transform .36s var(--ease),opacity .29s}
+  .motion .steps li:nth-child(2)>*{transition-delay:.13s}.motion .steps li:nth-child(3)>*{transition-delay:.26s}.motion .steps li:nth-child(4)>*{transition-delay:.39s}
   .motion .steps:not(.seen) li>*{transform:translateY(18px);opacity:0}
 }
 

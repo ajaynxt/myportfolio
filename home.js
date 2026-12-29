@@ -6,8 +6,10 @@ if(!scenes.length||!("IntersectionObserver"in window)||matchMedia("(prefers-redu
 try{if(!document.createElement("canvas").getContext("webgl2"))return;}catch{return;}
 for(const s of scenes)s.classList.add("live");
 const io=new IntersectionObserver(l=>{for(const e of l)if(e.isIntersecting){const s=e.target;io.unobserve(s);
-  import("/home-phones.js?v=1").then(m=>m[s.dataset.scene](s)).then(()=>s.classList.add("ready")).catch(()=>s.classList.remove("live"));}},{rootMargin:"120% 0px"});
-addEventListener("load",()=>setTimeout(()=>scenes.forEach(s=>io.observe(s)),200));
+  import("/home-phones.js?v=2").then(m=>m[s.dataset.scene](s)).then(()=>s.classList.add("ready")).catch(()=>s.classList.remove("live"));}},{rootMargin:"120% 0px"});
+/* Start on the first scroll or touch, or once the first screen has been quiet for a while. */
+let begun=false;const begin=()=>{if(!begun){begun=true;scenes.forEach(s=>io.observe(s));}};
+addEventListener("load",()=>{for(const t of["scroll","touchstart","keydown"])addEventListener(t,begin,{passive:true,once:true});if(scrollY>0)begin();setTimeout(begin,2500);});
 })();
 /* Four pillars. They rise once, then each one plays its little scene in turn. Without scripts or with less motion, all four show finished. */
 (()=>{
@@ -29,4 +31,10 @@ addEventListener("load",()=>setTimeout(()=>scenes.forEach(s=>io.observe(s)),200)
     if(near&&at<0){box.classList.remove("wait");box.classList.add("go");show(0);}},{threshold:.12});
   io.observe(box);
   document.addEventListener("visibilitychange",()=>off(!near));
+})();
+/* Lay out the whole page once the first screen is done, or at once when someone moves. */
+(()=>{const root=document.documentElement,full=()=>root.classList.remove("lite");
+if(!root.classList.contains("lite"))return;
+for(const t of["scroll","pointerdown","keydown"])addEventListener(t,full,{passive:true,once:true,capture:true});
+addEventListener("load",()=>setTimeout(()=>(window.requestIdleCallback||setTimeout)(full,{timeout:1500}),500));
 })();

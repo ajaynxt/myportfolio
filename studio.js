@@ -39,13 +39,13 @@ for(const box of document.querySelectorAll("[data-rail]")){
   rail.addEventListener("scroll",sync,{passive:true});addEventListener("resize",sync,{passive:true});sync();
 }
 
-/* A part opens together with its pictures, never as an empty frame. A slow file holds it back for a second at most. */
-const ready=t=>Promise.race([Promise.all([...t.querySelectorAll("img")].slice(0,4).map(i=>{i.loading="eager";return i.decode().catch(()=>{});})),new Promise(f=>setTimeout(f,1000))]);
+/* A part opens together with its pictures, never as an empty frame. A slow file holds it back for under half a second. */
+const ready=t=>Promise.race([Promise.all([...t.querySelectorAll("img")].slice(0,4).map(i=>{i.loading="eager";return i.decode().catch(()=>{});})),new Promise(f=>setTimeout(f,400))]);
 
 /* Once the first screen is done, the rest of the pictures are fetched quietly, in page order, before anyone scrolls to them. */
 addEventListener("load",()=>{
   const net=navigator.connection;if(net&&(net.saveData||/(^|-)2g$/.test(net.effectiveType||"")))return;
-  const queue=[...document.querySelectorAll('img[loading="lazy"],video[data-poster]')];
+  const queue=[...document.querySelectorAll('img[loading="lazy"],video[data-poster]')].filter(e=>getComputedStyle(e.closest(".heroworks")||e).display!=="none");
   const one=async()=>{for(let e;(e=queue.shift());){
     if(e.tagName==="VIDEO"){const i=new Image();i.src=e.dataset.poster;await i.decode().catch(()=>{});if(!e.poster)e.poster=e.dataset.poster;}
     else{e.loading="eager";if(!e.complete)await Promise.race([e.decode().catch(()=>{}),new Promise(f=>setTimeout(f,4000))]);}
