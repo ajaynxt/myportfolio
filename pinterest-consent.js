@@ -65,8 +65,8 @@ function init(){
  },{capture:true,passive:true});
  const panel=document.createElement("section");panel.className="nx-pinterest-consent";panel.setAttribute("aria-label","Analytics and advertising preferences");panel.hidden=true;
  const title=document.createElement("strong");title.textContent="Your privacy choices";
- const info=document.createElement("p");info.textContent="Optional analytics, session recordings and advertising cookies help us improve this site. Choose which services to allow.";
- const link=document.createElement("a");link.href="/privacy/";link.textContent="Privacy notice";
+ const info=document.createElement("p");info.textContent="Optional analytics, session recordings and advertising cookies help us improve this site. ";
+ const link=document.createElement("a");link.href="/privacy/";link.textContent="Privacy notice";info.append(link);
  const actions=document.createElement("div");actions.className="nx-consent-actions";
  const allow=document.createElement("button"),deny=document.createElement("button");allow.type=deny.type="button";allow.textContent="Save choices";deny.textContent="Reject all";
  const analytics=document.createElement("input"),ads=document.createElement("input"),clarity=document.createElement("input");analytics.type=ads.type=clarity.type="checkbox";
@@ -79,7 +79,7 @@ function init(){
  allow.addEventListener("click",()=>{const reload=(started&&!ads.checked)||(analyticsChoice==="allow"&&!analytics.checked)||(clarityStarted&&!clarity.checked);remember(ads.checked?"allow":"deny");saveAnalytics(analytics.checked?"allow":"deny");saveClarity(clarity.checked?"allow":"deny");if(reload){location.reload();return;}start();hide();manage.focus({preventScroll:true});});
  deny.addEventListener("click",()=>{const reload=started||analyticsChoice==="allow"||clarityStarted;remember("deny");saveAnalytics("deny");saveClarity("deny");if(reload){location.reload();return;}hide();manage.focus({preventScroll:true});});
  accept.addEventListener("click",()=>{remember("allow");saveAnalytics("allow");saveClarity("allow");start();hide();});custom.addEventListener("click",()=>{show(true);analytics.focus();});manage.addEventListener("click",()=>panel.hidden?show(true):hide());
- actions.append(deny,accept,allow);panel.append(title,info,actions,choices,custom,link);
+ actions.append(deny,accept,allow);panel.append(title,info,actions,choices,custom);
  const footer=document.querySelector("footer");if(footer)footer.append(manage);else document.body.append(manage);
  document.body.append(panel);
  if(choice==="allow")start();startClarity();if(!["allow","deny"].includes(choice)||!["allow","deny"].includes(analyticsChoice)||!["allow","deny"].includes(clarityChoice))show();
